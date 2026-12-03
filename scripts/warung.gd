@@ -2,14 +2,15 @@ extends Control
 
 const CUSTOMER_POOL := [
 	{"name": "Nini Onah", "greet": "Wilujeng enjing! Beli ini ya, uang pas.", "color": "#8BC34A"},
-	{"name": "Pak RT", "greet": "Permisi, mau belanja keperluan rumah.", "color": "#8D6E63"},
-	{"name": "Ibu Ani", "greet": "Beli yang ini dong, uangnya pas ya!", "color": "#EC407A"},
-	{"name": "Bang Ojek", "greet": "Numpang jajan bentar sebelum narik!", "color": "#43A047"},
+	{"name": "Bu Ida", "greet": "Mau belanja nih, uangnya pas ya!", "color": "#EC407A"},
+	{"name": "Abah Karta", "greet": "Pagi! Pesan yang ini ya, langsung pas.", "color": "#8D6E63"},
+	{"name": "Kang Hasan", "greet": "Wilujeng enjing! Beli keperluan dapur ya.", "color": "#43A047"},
+	{"name": "Nini Eha", "greet": "Mau masak nih, ada yang kurang...", "color": "#AB47BC"},
+	{"name": "Bang Ojek", "greet": "Numpang jajan bentar sebelum narik!", "color": "#2E7D32"},
 	{"name": "Anak Sekolah", "greet": "Beli jajan dong, ini uang pasnya.", "color": "#42A5F5"},
 	{"name": "Mas Kantoran", "greet": "Halo, mau beli cepat ya, uang pas.", "color": "#5C6BC0"},
 	{"name": "Kang Tukang", "greet": "Haus nih, beli ini ya!", "color": "#FB8C00"},
 	{"name": "Mbak Kos", "greet": "Stok anak kos habis, beli ini ya!", "color": "#26A69A"},
-	{"name": "Pak Haji", "greet": "Assalamualaikum, belanja sebentar ya.", "color": "#66BB6A"},
 ]
 
 # Antrean pembeli: {uid, name, greet, color, items: [{id, qty, filled}], patience, max_patience, auto_progress}
@@ -20,10 +21,16 @@ var _paused: bool = false
 var _day_ended: bool = false
 var _active_auto_uid: int = -1
 var _low_stock_warned: bool = false
+var _rain_event_done: bool = false
+var _rain_trigger_hour: float = 11.2
+var _sales_since_tip: int = 0
 
-# 3D World
+# 3D World & Asset Cache
 var _world_3d: Warung3DWorld
 var _icon_cache: Dictionary = {}
+var _kresek_tex: Texture2D
+var _kresek_rect: TextureRect
+var _fx_layer: Control
 
 # Referensi HUD
 var _lbl_clock: Label
@@ -35,9 +42,13 @@ var _lbl_profit: Label
 var _energy_bar: ProgressBar
 var _btn_auto_pill: Button
 
+# Banner Notifikasi Grup Warga RT 05 (Hujan / Info)
+var _rt_banner: PanelContainer
+var _rt_banner_title: Label
+var _rt_banner_body: Label
+var _rt_banner_timer: float = 0.0
+
 # Referensi Panel Produk Kiri & Kanan
-var _dapur_grid: GridContainer
-var _minuman_grid: GridContainer
 var _stock_badges: Dictionary = {}
 var _price_badges: Dictionary = {}
 var _tile_buttons: Dictionary = {}
@@ -61,6 +72,7 @@ var _modal_layer: Control
 
 func _ready() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
+	_rain_trigger_hour = randf_range(10.2, 13.8)
 	_preload_icons()
 	_build_ui()
 	GameState.state_changed.connect(_refresh_all)
@@ -85,6 +97,8 @@ func _preload_icons() -> void:
 		var path: String = str(GameState.products[pid]["icon"])
 		if ResourceLoader.exists(path):
 			_icon_cache[pid] = load(path)
+	if ResourceLoader.exists("res://assets/icons/kresek.svg"):
+		_kresek_tex = load("res://assets/icons/kresek.svg")
 
 func _build_ui() -> void:
 	# 1. FULLSCREEN 3D ISOMETRIC WARUNG VIEWPORT
@@ -101,18 +115,17 @@ func _build_ui() -> void:
 	_world_3d = Warung3DWorld.new()
 	sv.add_child(_world_3d)
 
-	# 2. TOP HUD BAR (Gaya Warung Simulator Landscape)
+	# 2. TOP HUD BAR
 	var top_bar := PanelContainer.new()
 	top_bar.set_anchors_preset(Control.PRESET_TOP_WIDE)
-	top_bar.offset_bottom = 78
+	top_bar.offset_bottom = 76
 	top_bar.add_theme_stylebox_override("panel", UiTheme.make_panel(Color(0.08, 0.06, 0.04, 0.72), 0, Color(0, 0, 0, 0), 0, 18, 8))
 	add_child(top_bar)
 
 	var top_row := HBoxContainer.new()
-	top_row.add_theme_constant_override("separation", 18)
+	top_row.add_theme_constant_override("separation", 16)
 	top_bar.add_child(top_row)
 
-	# Jam & Hari
 	var time_v := VBoxContainer.new()
 	time_v.add_theme_constant_override("separation", 0)
 	top_row.add_child(time_v)
@@ -121,7 +134,6 @@ func _build_ui() -> void:
 	_lbl_day_weather = UiTheme.make_label("HARI 1 • ☀ CERAH", 13, Color("#FFE0B2"))
 	time_v.add_child(_lbl_day_weather)
 
-	# Reputasi Warung
 	var rep_v := VBoxContainer.new()
 	rep_v.add_theme_constant_override("separation", 2)
 	top_row.add_child(rep_v)
@@ -129,14 +141,13 @@ func _build_ui() -> void:
 	_lbl_stars = UiTheme.make_label("★★★★★ (4.7)", 18, UiTheme.COL_ACCENT_GOLD)
 	rep_v.add_child(_lbl_stars)
 
-	# Energi
 	var en_v := VBoxContainer.new()
-	en_v.custom_minimum_size = Vector2(130, 0)
+	en_v.custom_minimum_size = Vector2(128, 0)
 	en_v.add_theme_constant_override("separation", 5)
 	top_row.add_child(en_v)
 	en_v.add_child(UiTheme.make_label("ENERGI", 12, Color("#FFE0B2")))
 	_energy_bar = ProgressBar.new()
-	_energy_bar.custom_minimum_size = Vector2(125, 16)
+	_energy_bar.custom_minimum_size = Vector2(124, 16)
 	_energy_bar.max_value = 100.0
 	_energy_bar.value = 100.0
 	_energy_bar.show_percentage = false
@@ -144,18 +155,16 @@ func _build_ui() -> void:
 	_energy_bar.add_theme_stylebox_override("fill", UiTheme.make_panel(UiTheme.COL_ACCENT_GOLD, 6, Color(0, 0, 0, 0), 0, 0, 0))
 	en_v.add_child(_energy_bar)
 
-	# Level Warung
 	var lv_panel := PanelContainer.new()
 	lv_panel.add_theme_stylebox_override("panel", UiTheme.make_panel(Color(0.24, 0.17, 0.08, 0.88), 10, UiTheme.COL_ACCENT_GOLD, 1, 12, 4))
 	top_row.add_child(lv_panel)
-	_lbl_level = UiTheme.make_label("LV 1 • LABA: Rp 0", 15, UiTheme.COL_ACCENT_GOLD)
+	_lbl_level = UiTheme.make_label("LV 1 • Waroeng Berkah", 15, UiTheme.COL_ACCENT_GOLD)
 	lv_panel.add_child(_lbl_level)
 
 	var spacer := Control.new()
 	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	top_row.add_child(spacer)
 
-	# Saldo Kas Besar
 	var cash_v := VBoxContainer.new()
 	cash_v.add_theme_constant_override("separation", 0)
 	top_row.add_child(cash_v)
@@ -164,7 +173,6 @@ func _build_ui() -> void:
 	_lbl_profit = UiTheme.make_label("Laba Hari Ini: Rp 0", 13, Color("#C8E6C9"), HORIZONTAL_ALIGNMENT_RIGHT)
 	cash_v.add_child(_lbl_profit)
 
-	# Pill Auto Melayani + Menu Hamburger
 	_btn_auto_pill = Button.new()
 	_btn_auto_pill.custom_minimum_size = Vector2(128, 44)
 	_btn_auto_pill.pressed.connect(_open_settings_menu)
@@ -181,36 +189,30 @@ func _build_ui() -> void:
 	var left_panel := _create_shelf_panel("DAPUR & RUMAH TANGGA", "dapur")
 	left_panel.anchor_left = 0.0
 	left_panel.anchor_right = 0.0
-	left_panel.anchor_top = 0.0
-	left_panel.anchor_bottom = 0.0
 	left_panel.offset_left = 18
-	left_panel.offset_top = 92
+	left_panel.offset_top = 88
 	left_panel.offset_right = 382
-	left_panel.offset_bottom = 358
+	left_panel.offset_bottom = 354
 	add_child(left_panel)
 
 	# 4. PANEL KANAN TRANSLUCENT: MINUMAN & CAMILAN
 	var right_panel := _create_shelf_panel("MINUMAN & CAMILAN", "minuman")
 	right_panel.anchor_left = 1.0
 	right_panel.anchor_right = 1.0
-	right_panel.anchor_top = 0.0
-	right_panel.anchor_bottom = 0.0
 	right_panel.offset_left = -382
-	right_panel.offset_top = 92
+	right_panel.offset_top = 88
 	right_panel.offset_right = -18
-	right_panel.offset_bottom = 358
+	right_panel.offset_bottom = 354
 	add_child(right_panel)
 
 	# 5. STICKY NOTE PESANAN (TENGAH ATAS)
 	_order_card = PanelContainer.new()
 	_order_card.anchor_left = 0.5
 	_order_card.anchor_right = 0.5
-	_order_card.anchor_top = 0.0
-	_order_card.anchor_bottom = 0.0
 	_order_card.offset_left = -168
-	_order_card.offset_top = 92
+	_order_card.offset_top = 88
 	_order_card.offset_right = 168
-	_order_card.offset_bottom = 335
+	_order_card.offset_bottom = 322
 	_order_card.add_theme_stylebox_override("panel", UiTheme.make_panel(Color("#FFF59D"), 12, Color("#F9A825"), 2, 14, 10))
 	add_child(_order_card)
 
@@ -257,36 +259,52 @@ func _build_ui() -> void:
 	_order_serve_btn = Button.new()
 	_order_serve_btn.text = "✅ Layani Uang Pas"
 	_order_serve_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_order_serve_btn.custom_minimum_size = Vector2(0, 38)
+	_order_serve_btn.custom_minimum_size = Vector2(0, 36)
 	UiTheme.style_button(_order_serve_btn, UiTheme.COL_ACCENT_GREEN, Color.WHITE, 10, 14)
 	_order_serve_btn.pressed.connect(_on_serve_front_pressed)
 	o_btns.add_child(_order_serve_btn)
 
 	_order_reject_btn = Button.new()
 	_order_reject_btn.text = "✕"
-	_order_reject_btn.custom_minimum_size = Vector2(40, 38)
+	_order_reject_btn.custom_minimum_size = Vector2(40, 36)
 	UiTheme.style_button(_order_reject_btn, UiTheme.COL_ACCENT_RED, Color.WHITE, 10, 15)
 	_order_reject_btn.pressed.connect(_on_reject_front_pressed)
 	o_btns.add_child(_order_reject_btn)
 
-	# 6. SUBTITLE DIALOG PELANGGAN (BAWAH TENGAH)
+	# 6. KANTONG KRESEK HITAM INTERAKTIF (TENGAH BAWAH SEPERTI DI VIDEO)
+	_kresek_rect = TextureRect.new()
+	_kresek_rect.texture = _kresek_tex
+	_kresek_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_kresek_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	_kresek_rect.anchor_left = 0.5
+	_kresek_rect.anchor_right = 0.5
+	_kresek_rect.anchor_top = 1.0
+	_kresek_rect.anchor_bottom = 1.0
+	_kresek_rect.offset_left = -64
+	_kresek_rect.offset_right = 64
+	_kresek_rect.offset_top = -196
+	_kresek_rect.offset_bottom = -74
+	_kresek_rect.pivot_offset = Vector2(64, 96)
+	_kresek_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_kresek_rect)
+
+	# 7. SUBTITLE DIALOG PELANGGAN
 	var dialog_panel := PanelContainer.new()
 	dialog_panel.anchor_left = 0.5
 	dialog_panel.anchor_right = 0.5
 	dialog_panel.anchor_top = 1.0
 	dialog_panel.anchor_bottom = 1.0
-	dialog_panel.offset_left = -280
-	dialog_panel.offset_top = -132
-	dialog_panel.offset_right = 280
-	dialog_panel.offset_bottom = -84
+	dialog_panel.offset_left = -290
+	dialog_panel.offset_top = -246
+	dialog_panel.offset_right = 290
+	dialog_panel.offset_bottom = -202
 	dialog_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	dialog_panel.add_theme_stylebox_override("panel", UiTheme.make_panel(Color(0.08, 0.06, 0.04, 0.72), 12, Color(1, 1, 1, 0.15), 1, 16, 6))
+	dialog_panel.add_theme_stylebox_override("panel", UiTheme.make_panel(Color(0.06, 0.05, 0.04, 0.72), 12, Color(1, 1, 1, 0.16), 1, 14, 5))
 	add_child(dialog_panel)
-
-	_dialog_lbl = UiTheme.make_label("Menunggu pembeli datang ke warung...", 16, Color.WHITE, HORIZONTAL_ALIGNMENT_CENTER)
+	_dialog_lbl = UiTheme.make_label("Menunggu pembeli datang ke warung...", 15, Color.WHITE, HORIZONTAL_ALIGNMENT_CENTER)
 	dialog_panel.add_child(_dialog_lbl)
 
-	# 7. BOTTOM ACTION DOCK (KULAKAN, STOK, LABA, UPGRADE, MISI)
+	# 8. BOTTOM ACTION DOCK
 	var dock := HBoxContainer.new()
 	dock.anchor_left = 0.0
 	dock.anchor_right = 1.0
@@ -294,8 +312,8 @@ func _build_ui() -> void:
 	dock.anchor_bottom = 1.0
 	dock.offset_left = 22
 	dock.offset_right = -22
-	dock.offset_top = -72
-	dock.offset_bottom = -12
+	dock.offset_top = -68
+	dock.offset_bottom = -10
 	dock.add_theme_constant_override("separation", 12)
 	add_child(dock)
 
@@ -310,7 +328,7 @@ func _build_ui() -> void:
 		var b := Button.new()
 		b.text = str(t[0])
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		b.custom_minimum_size = Vector2(0, 56)
+		b.custom_minimum_size = Vector2(0, 54)
 		UiTheme.style_button(b, t[2], Color.WHITE, 14, 16)
 		b.pressed.connect(func():
 			SoundManager.play_click()
@@ -318,7 +336,33 @@ func _build_ui() -> void:
 		)
 		dock.add_child(b)
 
-	# Toast
+	# Layer animasi item terbang masuk kresek
+	_fx_layer = Control.new()
+	_fx_layer.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_fx_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_fx_layer)
+
+	# Banner Grup Warga RT 05 (WhatsApp-style notif saat hujan)
+	_rt_banner = PanelContainer.new()
+	_rt_banner.visible = false
+	_rt_banner.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_rt_banner.anchor_left = 0.5
+	_rt_banner.anchor_right = 0.5
+	_rt_banner.offset_left = -290
+	_rt_banner.offset_right = 290
+	_rt_banner.offset_top = 12
+	_rt_banner.offset_bottom = 78
+	_rt_banner.add_theme_stylebox_override("panel", UiTheme.make_panel(Color(0.08, 0.25, 0.16, 0.95), 14, Color("#66BB6A"), 2, 16, 8))
+	add_child(_rt_banner)
+	var rtv := VBoxContainer.new()
+	rtv.add_theme_constant_override("separation", 2)
+	_rt_banner.add_child(rtv)
+	_rt_banner_title = UiTheme.make_label("💬 GRUP WARGA RT 05 - PAK RT", 14, Color("#A5D6A7"))
+	rtv.add_child(_rt_banner_title)
+	_rt_banner_body = UiTheme.make_label("Bapak-ibu, hujan turun cukup deras! Mie & Kopi makin dicari.", 14, Color.WHITE)
+	rtv.add_child(_rt_banner_body)
+
+	# Toast Notification
 	_toast_panel = PanelContainer.new()
 	_toast_panel.visible = false
 	_toast_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -326,8 +370,8 @@ func _build_ui() -> void:
 	_toast_panel.anchor_right = 0.5
 	_toast_panel.offset_left = -240
 	_toast_panel.offset_right = 240
-	_toast_panel.offset_top = 84
-	_toast_panel.offset_bottom = 126
+	_toast_panel.offset_top = 82
+	_toast_panel.offset_bottom = 122
 	_toast_panel.add_theme_stylebox_override("panel", UiTheme.make_panel(Color("#1B5E20"), 12, UiTheme.COL_ACCENT_GOLD, 2, 16, 8))
 	add_child(_toast_panel)
 	_toast_lbl = UiTheme.make_label("", 15, Color.WHITE, HORIZONTAL_ALIGNMENT_CENTER)
@@ -359,11 +403,6 @@ func _create_shelf_panel(title: String, category: String) -> PanelContainer:
 	grid.add_theme_constant_override("v_separation", 6)
 	v.add_child(grid)
 
-	if category == "dapur":
-		_dapur_grid = grid
-	else:
-		_minuman_grid = grid
-
 	for pid in GameState.products.keys():
 		var p: Dictionary = GameState.products[pid]
 		if str(p["cat"]) != category:
@@ -371,7 +410,7 @@ func _create_shelf_panel(title: String, category: String) -> PanelContainer:
 		var tile := Button.new()
 		tile.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		tile.size_flags_vertical = Control.SIZE_EXPAND_FILL
-		tile.custom_minimum_size = Vector2(104, 102)
+		tile.custom_minimum_size = Vector2(104, 100)
 		UiTheme.style_button(tile, Color(0.2, 0.16, 0.12, 0.78), Color.WHITE, 10, 12)
 		tile.pressed.connect(_on_product_tile_pressed.bind(pid))
 		grid.add_child(tile)
@@ -385,7 +424,7 @@ func _create_shelf_panel(title: String, category: String) -> PanelContainer:
 		tile.add_child(tv)
 
 		var tex := TextureRect.new()
-		tex.custom_minimum_size = Vector2(52, 52)
+		tex.custom_minimum_size = Vector2(50, 50)
 		tex.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		tex.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		tex.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -402,7 +441,6 @@ func _create_shelf_panel(title: String, category: String) -> PanelContainer:
 		tv.add_child(price_l)
 		_price_badges[pid] = price_l
 
-		# Badge stok lingkaran di pojok kanan atas tile
 		var sb := Label.new()
 		sb.text = str(int(p["stock"]))
 		sb.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -422,11 +460,56 @@ func _create_shelf_panel(title: String, category: String) -> PanelContainer:
 
 	return panel
 
+func _animate_kresek_pack(pid: String) -> void:
+	# Pantulan kresek hitam
+	if _kresek_rect != null:
+		var tw := create_tween()
+		tw.tween_property(_kresek_rect, "scale", Vector2(1.18, 0.86), 0.08)
+		tw.tween_property(_kresek_rect, "scale", Vector2(0.95, 1.08), 0.08)
+		tw.tween_property(_kresek_rect, "scale", Vector2(1.0, 1.0), 0.09)
+
+	# Ikon barang terbang dari rak menuju kresek
+	if _icon_cache.has(pid) and _tile_buttons.has(pid) and _kresek_rect != null:
+		var src_btn: Button = _tile_buttons[pid]
+		var fly := TextureRect.new()
+		fly.texture = _icon_cache[pid]
+		fly.custom_minimum_size = Vector2(48, 48)
+		fly.size = Vector2(48, 48)
+		fly.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		fly.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		fly.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		fly.global_position = src_btn.global_position + src_btn.size * 0.3
+		_fx_layer.add_child(fly)
+
+		var dst := _kresek_rect.global_position + Vector2(36, 20)
+		var ftw := create_tween()
+		ftw.set_parallel(true)
+		ftw.tween_property(fly, "global_position", dst, 0.24).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+		ftw.tween_property(fly, "scale", Vector2(0.45, 0.45), 0.24)
+		ftw.chain().tween_callback(fly.queue_free)
+
+func _trigger_rain_event() -> void:
+	_rain_event_done = true
+	if GameState.weather == "Hujan":
+		return
+	GameState.weather = "Hujan"
+	_rt_banner_title.text = "💬 GRUP WARGA RT 05 - PAK RT"
+	_rt_banner_body.text = "Bapak-ibu, hujan turun cukup deras! Mie Goreng & Kopi lebih dicari."
+	_rt_banner.visible = true
+	_rt_banner_timer = 5.5
+	SoundManager.play_customer()
+	_refresh_all()
+
 func _process(delta: float) -> void:
 	if _toast_timer > 0.0:
 		_toast_timer -= delta
 		if _toast_timer <= 0.0:
 			_toast_panel.visible = false
+
+	if _rt_banner_timer > 0.0:
+		_rt_banner_timer -= delta
+		if _rt_banner_timer <= 0.0:
+			_rt_banner.visible = false
 
 	if _paused or _day_ended:
 		return
@@ -439,6 +522,13 @@ func _process(delta: float) -> void:
 		return
 
 	_lbl_clock.text = GameState.format_clock()
+
+	# Event hujan dinamis + notifikasi Grup Warga RT 05
+	if not _rain_event_done and GameState.current_hour >= _rain_trigger_hour:
+		if randf() < 0.72:
+			_trigger_rain_event()
+		else:
+			_rain_event_done = true
 
 	# Spawn pembeli acak
 	_spawn_timer -= delta
@@ -509,6 +599,8 @@ func _process_auto_serve(delta: float) -> void:
 
 	if float(c["auto_progress"]) >= duration:
 		_active_auto_uid = -1
+		for entry in c["items"]:
+			_animate_kresek_pack(str(entry["id"]))
 		_serve_customer_by_uid(uid, true)
 
 func _spawn_customer() -> void:
@@ -518,8 +610,13 @@ func _spawn_customer() -> void:
 	var chosen_ids: Array = []
 	var order_items: Array = []
 
-	for _i in range(item_count):
-		var pid: String = str(product_keys[randi() % product_keys.size()])
+	for idx in range(item_count):
+		var pid := ""
+		# Saat hujan, Mie Goreng & Kopi Sachet jauh lebih dicari!
+		if idx == 0 and GameState.weather == "Hujan" and randf() < 0.65:
+			pid = "indomie" if randf() < 0.55 else "kopi"
+		else:
+			pid = str(product_keys[randi() % product_keys.size()])
 		if pid in chosen_ids:
 			continue
 		chosen_ids.append(pid)
@@ -555,6 +652,7 @@ func _on_product_tile_pressed(pid: String) -> void:
 			entry["filled"] = int(entry["filled"]) + 1
 			matched = true
 			SoundManager.play_click()
+			_animate_kresek_pack(pid)
 			break
 
 	if not matched:
@@ -562,7 +660,6 @@ func _on_product_tile_pressed(pid: String) -> void:
 		_show_toast("Pembeli tidak memesan %s!" % str(GameState.products[pid]["name"]), true)
 		return
 
-	# Cek apakah semua item pesanan sudah terisi
 	var all_done := true
 	for entry in front["items"]:
 		if int(entry["filled"]) < int(entry["qty"]):
@@ -573,12 +670,15 @@ func _on_product_tile_pressed(pid: String) -> void:
 		_serve_customer_by_uid(int(front["uid"]), false)
 	else:
 		_rebuild_order_card()
+		_refresh_shelf_tiles()
 
 func _on_serve_front_pressed() -> void:
 	if _queue.is_empty():
 		return
 	var front: Dictionary = _queue[0]
 	if GameState.has_stock_for_order(front["items"]):
+		for entry in front["items"]:
+			_animate_kresek_pack(str(entry["id"]))
 		_serve_customer_by_uid(int(front["uid"]), false)
 	else:
 		SoundManager.play_click()
@@ -596,10 +696,84 @@ func _serve_customer_by_uid(uid: int, is_auto: bool) -> void:
 	for i in range(_queue.size()):
 		if int(_queue[i]["uid"]) == uid:
 			var c: Dictionary = _queue[i]
-			if GameState.process_sale(str(c["name"]), c["items"], is_auto):
+			var cname: String = str(c["name"])
+			var item_cnt: int = c["items"].size()
+			if GameState.process_sale(cname, c["items"], is_auto):
 				_queue.remove_at(i)
 				_sync_queue_views()
+				_sales_since_tip += 1
+				# Popup Bonus Tip Pelanggan saat bermain manual
+				if not is_auto and item_cnt >= 2 and _sales_since_tip >= 3 and randf() < 0.65:
+					_sales_since_tip = 0
+					_open_tip_popup(cname)
 			return
+
+func _open_tip_popup(customer_name: String) -> void:
+	_paused = true
+	var dim := ColorRect.new()
+	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
+	dim.color = Color(0.03, 0.05, 0.04, 0.72)
+	dim.mouse_filter = Control.MOUSE_FILTER_STOP
+	_modal_layer.add_child(dim)
+
+	var center := CenterContainer.new()
+	center.set_anchors_preset(Control.PRESET_FULL_RECT)
+	dim.add_child(center)
+
+	var card := PanelContainer.new()
+	card.custom_minimum_size = Vector2(560, 0)
+	card.add_theme_stylebox_override("panel", UiTheme.make_panel(Color("#1A1A1A"), 18, UiTheme.COL_ACCENT_GOLD, 2, 24, 20))
+	center.add_child(card)
+
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 14)
+	card.add_child(v)
+
+	v.add_child(UiTheme.make_label("%s MAU KASIH TIP!" % customer_name.to_upper(), 23, UiTheme.COL_ACCENT_GOLD, HORIZONTAL_ALIGNMENT_CENTER))
+	var msg := UiTheme.make_label(
+		"\"Belanjaan saya banyak nih. Tolong dibungkus yang rapi ya, yang berat di bawah. Nanti ada tip sampai Rp 5.000!\"",
+		17,
+		Color.WHITE,
+		HORIZONTAL_ALIGNMENT_CENTER
+	)
+	msg.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	v.add_child(msg)
+
+	var btns := HBoxContainer.new()
+	btns.add_theme_constant_override("separation", 14)
+	v.add_child(btns)
+
+	var b_skip := Button.new()
+	b_skip.text = "Nanti saja"
+	b_skip.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	b_skip.custom_minimum_size = Vector2(0, 48)
+	UiTheme.style_button(b_skip, Color("#37474F"), Color.WHITE, 12, 17)
+	b_skip.pressed.connect(func():
+		SoundManager.play_click()
+		dim.queue_free()
+		_paused = false
+	)
+	btns.add_child(b_skip)
+
+	var b_pack := Button.new()
+	b_pack.text = "🛍 Bungkus Rapi! (+Tip)"
+	b_pack.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	b_pack.custom_minimum_size = Vector2(0, 48)
+	UiTheme.style_button(b_pack, UiTheme.COL_ACCENT_GOLD, Color("#1A1A1A"), 12, 17)
+	b_pack.pressed.connect(func():
+		var tip := randi_range(3, 5) * 1000
+		GameState.cash += tip
+		GameState.today_revenue += tip
+		GameState.save_game()
+		SoundManager.play_cash()
+		if _world_3d != null:
+			_world_3d.trigger_sale_fx(tip)
+		_show_toast("Tip dari %s: +%s!" % [customer_name, UiTheme.format_rp(tip)], false)
+		dim.queue_free()
+		_paused = false
+		_refresh_all()
+	)
+	btns.add_child(b_pack)
 
 func _sync_queue_views() -> void:
 	if _world_3d != null:
@@ -615,14 +789,14 @@ func _rebuild_order_card() -> void:
 
 	if _queue.is_empty():
 		_order_title_lbl.text = "📌 PESANAN"
-		_order_list_box.add_child(UiTheme.make_label("Belum ada pembeli di kasir.", 14, Color("#6D4C41"), HORIZONTAL_ALIGNMENT_CENTER))
+		_order_list_box.add_child(UiTheme.make_label("Menunggu pembeli...", 15, Color("#6D4C41"), HORIZONTAL_ALIGNMENT_CENTER))
 		_order_patience_bar.value = 0
 		_order_auto_lbl.visible = false
 		_order_auto_bar.visible = false
 		_order_serve_btn.disabled = true
 		_order_serve_btn.text = "Menunggu Pembeli..."
 		_order_reject_btn.disabled = true
-		_dialog_lbl.text = "Warung %s buka! Menunggu pembeli datang..." % GameState.warung_name
+		_dialog_lbl.text = "Menunggu pembeli datang ke %s..." % GameState.warung_name
 		return
 
 	var front: Dictionary = _queue[0]
@@ -691,7 +865,7 @@ func _refresh_shelf_tiles() -> void:
 		if _tile_buttons.has(pid):
 			var btn: Button = _tile_buttons[pid]
 			if wanted_ids.has(pid):
-				UiTheme.style_button(btn, Color(0.18, 0.42, 0.25, 0.92), Color.WHITE, 10, 12)
+				UiTheme.style_button(btn, Color(0.18, 0.44, 0.25, 0.94), Color.WHITE, 10, 12)
 			else:
 				UiTheme.style_button(btn, Color(0.2, 0.16, 0.12, 0.78), Color.WHITE, 10, 12)
 
@@ -727,6 +901,8 @@ func _on_auto_serve_changed(_enabled: bool) -> void:
 	_refresh_all()
 
 func _on_sale_completed(customer_name: String, total_price: int, is_auto: bool) -> void:
+	if _world_3d != null:
+		_world_3d.trigger_sale_fx(total_price)
 	var prefix := "🤖 Auto: " if is_auto else "✅ "
 	_show_toast("%s%s bayar pas %s" % [prefix, customer_name, UiTheme.format_rp(total_price)], false)
 
@@ -1167,6 +1343,8 @@ func _trigger_end_day() -> void:
 		_clear_modals()
 		_day_ended = false
 		_paused = false
+		_rain_event_done = false
+		_rain_trigger_hour = randf_range(10.2, 13.8)
 		_spawn_timer = 1.2
 		_refresh_all()
 		_spawn_customer()

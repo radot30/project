@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="bag" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#37474F"/>
+      <stop offset="45%" stop-color="#1C2428"/>
+      <stop offset="100%" stop-color="#0D1113"/>
+    </linearGradient>
+  </defs>
+  <!-- Left & right handles -->
+  <path d="M28 46 L32 18 Q34 10 42 14 L46 38 Z" fill="#1F292E" stroke="#546E7A" stroke-width="2"/>
+  <path d="M100 46 L96 18 Q94 10 86 14 L82 38 Z" fill="#1F292E" stroke="#546E7A" stroke-width="2"/>
+  <!-- Bag body -->
+  <path d="M24 44 L44 38 Q64 48 84 38 L104 44 L112 108 Q112 118 98 120 L30 120 Q16 118 16 108 Z" fill="url(#bag)" stroke="#455A64" stroke-width="2.5"/>
+  <!-- Crinkle highlights -->
+  <path d="M36 56 L48 82 L34 106" fill="none" stroke="#607D8B" stroke-width="2.5" opacity="0.45"/>
+  <path d="M88 54 L76 80 L94 104" fill="none" stroke="#607D8B" stroke-width="2.5" opacity="0.4"/>
+  <path d="M54 58 L66 76 L58 108" fill="none" stroke="#90A4AE" stroke-width="2" opacity="0.35"/>
+</svg>
