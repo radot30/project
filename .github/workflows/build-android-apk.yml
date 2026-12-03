@@ -107,5 +107,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: waroeng-simulator-apk
-          path: build/${APK_NAME}
+          path: build/${{ env.APK_NAME }}
           if-no-files-found: error
