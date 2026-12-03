@@ -1,0 +1,35 @@
+{
+"_keterangan": "Hasil alam yang didapat Pak Misran di luar warung (8 Nov 2026): ikan dari mini-game memancing (scripts/minigame/mg_mancing.gd) dan buah dari mini-game petik buah (scripts/minigame/mg_petik.gd), keduanya di area sawah. Disimpan di GameState.hasil_alam {id: jumlah} dan tampil di aplikasi Tas di HP. harga = harga jual per satuan di peta Pasar nanti (GameState.jual_hasil_alam). peluang = bobot kemunculan (makin kecil makin langka; jenis biasa berjumlah 100). legendaris = peluang dalam PERSEN per ikan yang menyambar, diundi terpisah, tidak ikut bonus lemparan jauh dan tidak ikut digandakan iklan x2. jendela = detik untuk mengetuk saat pelampung tenggelam (ikan langka lebih gesit). Keseimbangan 8 Nov (keputusan user): bebas tiap hari, energi 20% per mancing & 15% per petik; rata-rata sekali mancing ~Rp10rb, sekali petik ~Rp9rb.",
+"ikan": {
+	"wader": {"nama": "Ikan wader", "satuan": "ekor", "harga": 500, "peluang": 51, "jendela": 0.8, "warna": "#c9d3d6", "ikon": "res://assets/hasil_alam/wader.png"},
+	"mujair": {"nama": "Ikan mujair", "satuan": "ekor", "harga": 1500, "peluang": 27, "jendela": 0.75, "warna": "#6b7a62", "ikon": "res://assets/hasil_alam/mujair.png"},
+	"nila": {"nama": "Ikan nila", "satuan": "ekor", "harga": 2000, "peluang": 13.5, "jendela": 0.7, "warna": "#8a9aa0", "ikon": "res://assets/hasil_alam/nila.png"},
+	"lele": {"nama": "Ikan lele", "satuan": "ekor", "harga": 3000, "peluang": 5.5, "jendela": 0.6, "warna": "#4a4640", "ikon": "res://assets/hasil_alam/lele.png"},
+	"gabus": {"nama": "Ikan gabus", "satuan": "ekor", "harga": 5000, "peluang": 2.2, "jendela": 0.5, "warna": "#6e5a3e", "ikon": "res://assets/hasil_alam/gabus.png"},
+	"baung": {"nama": "Ikan baung", "satuan": "ekor", "harga": 10000, "peluang": 0.8, "jendela": 0.42, "warna": "#7a8f9c", "ikon": "res://assets/hasil_alam/baung.png"},
+	"dewa": {"nama": "Ikan dewa", "satuan": "ekor", "harga": 100000, "legendaris": 0.6, "jendela": 0.3, "warna": "#f6cf5a", "ikon": "res://assets/hasil_alam/dewa.png"}
+},
+"buah": {
+	"jambu": {"nama": "Jambu air", "satuan": "buah", "harga": 500, "peluang": 45, "warna": "#e0384a", "ikon": "res://assets/hasil_alam/jambu.png"},
+	"sawo": {"nama": "Sawo", "satuan": "buah", "harga": 700, "peluang": 25, "warna": "#9a6a3e", "ikon": "res://assets/hasil_alam/sawo.png"},
+	"mangga": {"nama": "Mangga", "satuan": "buah", "harga": 1000, "peluang": 20, "warna": "#f2b632", "ikon": "res://assets/hasil_alam/mangga.png"},
+	"kelapa": {"nama": "Kelapa", "satuan": "buah", "harga": 1500, "peluang": 0, "warna": "#e89a2c", "ikon": "res://assets/hasil_alam/kelapa.png"},
+	"alpukat": {"nama": "Alpukat", "satuan": "buah", "harga": 2000, "peluang": 10, "warna": "#3f6b2a", "ikon": "res://assets/hasil_alam/alpukat.png"}
+},
+"_pohon": "7 Nov 2026 (permintaan user): petik buah bukan lagi mini-game berwaktu. Tiap jenis buah punya pohon sendiri di kebun (scripts/minigame/mg_petik.gd). jumlah = buah di pohon, hari_tumbuh = hari dari dipetik sampai matang lagi (+-15%). Buah matang menunggu dipanen (tidak busuk). Waktu & energi petik hanya berkurang kalau ada buah yang dipetik.",
+"pohon": {
+	"kelapa": {"buah": "kelapa", "nama": "Kelapa", "jumlah": 5, "hari_tumbuh": 4, "_catatan": "7 Nov malam: menggantikan pohon sawo (di latar sawah ada pohon kelapa); sawo tetap ada di data supaya isi Tas lama tetap bisa dijual."},
+	"jambu": {"buah": "jambu", "nama": "Jambu air", "jumlah": 8, "hari_tumbuh": 2},
+	"mangga": {"buah": "mangga", "nama": "Mangga", "jumlah": 5, "hari_tumbuh": 4},
+	"alpukat": {"buah": "alpukat", "nama": "Alpukat", "jumlah": 4, "hari_tumbuh": 5}
+},
+"_aturan": "26 Nov (form 531/569/610 + izin user, ikan dewa TETAP): wader 55->51, nila 12,5->13,5, lele 4->5,5, gabus 1,2->2,2, baung 0,3->0,8 (rata-rata nilai per ikan ~Rp1.740 -> ~Rp1.885). 21 Nov (user: ikan mahal sedikit lebih sering): wader 60->55, nila 10->12,5, lele 2,5->4, gabus 0,4->1,2, baung 0,1->0,3, dewa 0,5%->0,6% (rata-rata nilai per ikan ~Rp1.510 -> ~Rp1.740). 16 Nov (masukan Threads): energi per lemparan 5% -> 3%. 7 Nov malam (permintaan user): mancing tanpa batas waktu, tiap lemparan energi -5% & 3 menit game; petik buah tanpa energi; energi harian turun lebih lambat.",
+"aturan": {
+	"energi_per_lempar": 3,
+	"menit_per_lempar": 3,
+	"jam_mancing": [6.0, 20.0],
+	"menit_petik": 20,
+	"energi_petik": 0,
+	"jam_petik": [6.0, 18.0]
+}
+}

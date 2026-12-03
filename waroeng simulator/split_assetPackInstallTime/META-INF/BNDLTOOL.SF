@@ -1,0 +1,4471 @@
+Signature-Version: 1.0
+Created-By: 1.0 (Android)
+SHA1-Digest-Manifest: TGqYQVJxyAWcT6qIPZQmJ4twIEI=
+X-Android-APK-Signed: 2, 3
+
+Name: AndroidManifest.xml
+SHA1-Digest: vwAkC11U2hvRvCYbYFbzf4qWYAw=
+
+Name: assets/.godot/exported/133200997/export-219f8857b4768835ccd44a8c
+ 0ef1e75b-tema.res
+SHA1-Digest: 9SsIWhfG/E4/ew6wCnDadgbtUGc=
+
+Name: assets/.godot/exported/133200997/export-223c5091569d508c1d3c20b8
+ 5b5f1e4a-pengaturan.scn
+SHA1-Digest: E8+WLHjxk26vTUnIoYGF8vH7xm4=
+
+Name: assets/.godot/exported/133200997/export-54163b18972ee4acfa242507
+ 0ce7a80c-warung.scn
+SHA1-Digest: 0dtHM+r/SQrN9BeKoip4QBmJYJ4=
+
+Name: assets/.godot/exported/133200997/export-aa3f5c97579d5c748215bbb2
+ e364ddeb-intro.scn
+SHA1-Digest: JUzYUktojiPOYSdYRZCrqHQj/Z0=
+
+Name: assets/.godot/exported/133200997/export-c2c33d9405db814107d72ced
+ 1d26314f-pilih_penjaga.scn
+SHA1-Digest: HuhvqKU48vBeJxW5u/hc90aAHNA=
+
+Name: assets/.godot/exported/133200997/export-cba97038829d8b3639f68ace
+ b4348f9a-jelajah.scn
+SHA1-Digest: ocujUJXcoMDZO6l+4EWWR/p2SM0=
+
+Name: assets/.godot/exported/133200997/export-d5d11fa42cbd401b63ec1072
+ 23acaedd-placeholder.scn
+SHA1-Digest: 9WyU2iSkEzRMPBMZYenOOCDlSeg=
+
+Name: assets/.godot/exported/133200997/export-ea5c6ad4629af728dc514cef
+ de332394-main_menu.scn
+SHA1-Digest: txUXLGYgfVU+gRfjUyT6ZC9dHgg=
+
+Name: assets/.godot/global_script_class_cache.cfg
+SHA1-Digest: zPKtjxV40SLUqwodQH87sbPWK+o=
+
+Name: assets/.godot/imported/BebasNeue.ttf-8d7575a0d398b6410df325c6bae
+ c709c.fontdata
+SHA1-Digest: eUgYzPXIWLBkY/P+NjsaogjmZWo=
+
+Name: assets/.godot/imported/Casual2_Male.gltf-ca3208e5f7cabadcd9730ea
+ b32a2d58c.scn
+SHA1-Digest: QkqmA9LSiq2p1DPMSenGQCpg9Ck=
+
+Name: assets/.godot/imported/Casual_Female.gltf-773adf8cd87a4b2f236634
+ adac97e1fb.scn
+SHA1-Digest: wZPn105prXeUh3hM37vlbavRBlY=
+
+Name: assets/.godot/imported/Casual_Male.gltf-c9f2a03ac7212f9ab82bbd18
+ 0394ddad.scn
+SHA1-Digest: 9K57le/QpYxLQmLuFTmFOnJ15Fg=
+
+Name: assets/.godot/imported/Fredoka.ttf-dd654245a3167bf3ba1e926c423d0
+ 9e7.fontdata
+SHA1-Digest: Jqm6ApbtP8Cq/tPUeybn2aRR5aU=
+
+Name: assets/.godot/imported/Nunito.ttf-9d04c42bcbff1df09d6e0e5af2f471
+ e4.fontdata
+SHA1-Digest: 0F8t0W2YUsPL1XMffJNZu1uGZzM=
+
+Name: assets/.godot/imported/PatrickHand.ttf-e501dc5f17e7d6ecc290529e9
+ e1d7d4d.fontdata
+SHA1-Digest: QoE6z6IYgFjZya+7ud7dAfXlyac=
+
+Name: assets/.godot/imported/Suit_Male.gltf-badd4b94fef0844d5cb47d0bcf
+ 36003e.scn
+SHA1-Digest: YQUAHax3NziZMEg/tUn34NX54Us=
+
+Name: assets/.godot/imported/Worker_Male.gltf-ad74df0ba82ffb44b8b350d6
+ b17abdeb.scn
+SHA1-Digest: d3fLgoDYXQD7f+63nPeOU4QDR7k=
+
+Name: assets/.godot/imported/adu_detak.ogg-d96cc81e096ac94ce6cf340fb4d
+ 9ac99.oggvorbisstr
+SHA1-Digest: rE6SvYkV5txwSzsHDwXBScXkVRk=
+
+Name: assets/.godot/imported/adu_disalip.ogg-40ae7b4149e109d422ecaa1ea
+ 03e3a5c.oggvorbisstr
+SHA1-Digest: FiRJ0B6oCfIya2Z7WgZmTI8/5fw=
+
+Name: assets/.godot/imported/adu_habis.ogg-44ac33c6b133e573d9ebcc67a78
+ c104c.oggvorbisstr
+SHA1-Digest: ibOMOtfK5X1ZRUxqeAZHFl/iRFo=
+
+Name: assets/.godot/imported/adu_hitung.ogg-593963107303053aeda41bf88f
+ f2e5cd.oggvorbisstr
+SHA1-Digest: HBA6HCFi3ehjXgd8KvRoFe1D7dk=
+
+Name: assets/.godot/imported/adu_kalah.ogg-88412160d3d743a6760aed0f32c
+ f0a1e.oggvorbisstr
+SHA1-Digest: sXHgzp2s7rtUDXRFEqxuT4sJg38=
+
+Name: assets/.godot/imported/adu_ketemu.ogg-a392a83d99fc104d4b82da8184
+ 4555c0.oggvorbisstr
+SHA1-Digest: 5gqibR2vkUiMTLDui+hHszgt/QQ=
+
+Name: assets/.godot/imported/adu_laris.svg-d29cb0a177bee51730e2fb2308a
+ 9aec3.ctex
+SHA1-Digest: XbzFRuy8qAS2w9gyisn16aG+V/Q=
+
+Name: assets/.godot/imported/adu_menang.ogg-873d770c03fa691f865b2c5d3f
+ e8f3c4.oggvorbisstr
+SHA1-Digest: PjFMh0gumLU2qRY8a6ZFqfOgr6A=
+
+Name: assets/.godot/imported/adu_mulai.ogg-e650a2e45b6ea57b03640974677
+ 96b4d.oggvorbisstr
+SHA1-Digest: PulxSwE2SO/kD2nEmRYqOG7mE8E=
+
+Name: assets/.godot/imported/adu_salip.ogg-c467ad517802b34bb9aee5d18d6
+ b7ac4.oggvorbisstr
+SHA1-Digest: DEeR6Am1X1bhMeplVbAmm0uyNyc=
+
+Name: assets/.godot/imported/adu_tik.ogg-a88574503a7c55892b36e8525aafc
+ fbc.oggvorbisstr
+SHA1-Digest: eBXKfqQAErwOkQdaHrZQ0exF94U=
+
+Name: assets/.godot/imported/adu_vs.ogg-4460360058eb0baf3add5ca829b298
+ 7c.oggvorbisstr
+SHA1-Digest: +0ea1Qz923uKm0fhlDvc+PyPTqU=
+
+Name: assets/.godot/imported/adu_whoosh.ogg-deaded4b3c628bcf2cc4365589
+ 4ec670.oggvorbisstr
+SHA1-Digest: 63Loo+hBY0LDBgbG6673Y1n7Ulw=
+
+Name: assets/.godot/imported/adzan.wav-b1cfe2258d38108c4012fd3cdef383e
+ d.sample
+SHA1-Digest: fTZwjPxzf+QgOhk2VcRdEWnZM1Q=
+
+Name: assets/.godot/imported/agen.png-6cab3f31b1f6530f74047ec426389fbd
+ .ctex
+SHA1-Digest: W26+JeIPzcYo2dyzhJdJBbRkKHM=
+
+Name: assets/.godot/imported/agus.png-539760253fb445d925b7e39533a839d6
+ .ctex
+SHA1-Digest: IRTYitp4T/d3G44azMj2tTN5upk=
+
+Name: assets/.godot/imported/agus.png-8b8b89834d8b74e3c09c19e2ace56486
+ .ctex
+SHA1-Digest: sxcTbFg9i4BWtCij+04ZYwSVYN8=
+
+Name: assets/.godot/imported/air_mineral.png-ea0ce56888a05a01977e9442c
+ 022d151.ctex
+SHA1-Digest: pxf1gLE6K0Xvf+SW/ZvqvHBgxzw=
+
+Name: assets/.godot/imported/alpukat.png-f6077d59412ed4f74d6e59458d49e
+ 02e.ctex
+SHA1-Digest: nOT2oDk80L4I+IHJuNlmgpDrNwA=
+
+Name: assets/.godot/imported/alpukat.svg-35a0df0df65337d02b996246a4df7
+ bcd.ctex
+SHA1-Digest: eF5Mh7eCND08+NIjJWg08WKbQXI=
+
+Name: assets/.godot/imported/ambience_malam.ogg-18872778d1ecea8b1e69f1
+ bc0638df34.oggvorbisstr
+SHA1-Digest: Md6n6rJBIXQAmXaeRblM+cuHZKY=
+
+Name: assets/.godot/imported/ambience_siang.ogg-f61c6147d03a0eb7071be0
+ 1ce2635cb4.oggvorbisstr
+SHA1-Digest: GLhC9fZYfRZEnmrR6YQFXLMvzCA=
+
+Name: assets/.godot/imported/ambulans.ogg-95cab45dfc73e544c1dba29795d6
+ 3293.oggvorbisstr
+SHA1-Digest: cyUhjrn0HljtFNjBrwzi7yPrjFo=
+
+Name: assets/.godot/imported/angkot.glb-c07770542e1da9ba2837358e0d59f5
+ 8a.scn
+SHA1-Digest: y4pH995pnbikN6CxqwRhf6CQKig=
+
+Name: assets/.godot/imported/angkot_0.jpg-1b51345cb216e02bd922d3a5cc7c
+ 7163.ctex
+SHA1-Digest: 3D5zqk1vKwvW0Wqd8TJk+a2TBKU=
+
+Name: assets/.godot/imported/angkot_1.jpg-dc1de3524474273bbcb507cccc41
+ 96c0.ctex
+SHA1-Digest: DKYkozxsPQuLcG9Gze178tyjFS8=
+
+Name: assets/.godot/imported/angkot_2.jpg-c8a0ec9ec8276047284e570db155
+ 3ea8.ctex
+SHA1-Digest: SHSVNslfqH6Q2YD9OwFaqVVbm6g=
+
+Name: assets/.godot/imported/antre.png-425b262f947a3a5b89a3c7bef9eaa79
+ 9.ctex
+SHA1-Digest: P3JABimJoiVcw2AGY59G89H6eBM=
+
+Name: assets/.godot/imported/area_kamar_baru.png-4b752ba550ff50026e9bd
+ b7ae8495837.ctex
+SHA1-Digest: Qd13KBEKqmrl3dNLlZMIuZA8Jfc=
+
+Name: assets/.godot/imported/area_kamar_baru_malam.png-d5ba8b1247e1399
+ ee01bf7de5986972a.ctex
+SHA1-Digest: hhpNzlkNK8KL94CAQ08KgML3auw=
+
+Name: assets/.godot/imported/area_kamar_malam.png-facc0bac7f0390498bb2
+ 0f34e975a0f4.ctex
+SHA1-Digest: EmG3ucOSyTLFUy5bHt9ukmRgrr0=
+
+Name: assets/.godot/imported/area_kamar_siang.png-a7319c1a825b4dd50797
+ 88fed75c9255.ctex
+SHA1-Digest: ZQZ+EI2/qOjZzHN2JjCftRXCpoM=
+
+Name: assets/.godot/imported/area_masjid.png-3fb4d05e95520d814fa3b2400
+ 15c8abc.ctex
+SHA1-Digest: 2wECZnSAIi+0VPHNaU43fdi2PyA=
+
+Name: assets/.godot/imported/area_masjid_basah.png-37a7b197c3456447510
+ b0f417ba27a81.ctex
+SHA1-Digest: W7o0Hoz6O1OggxjGfT0C33NmckM=
+
+Name: assets/.godot/imported/area_masjid_malam.png-eafe8c3794967dd2ac0
+ 96a799fffc556.ctex
+SHA1-Digest: ltq2yELocxsyr9uwfIpwshQFpq4=
+
+Name: assets/.godot/imported/area_masjid_malam_basah.png-428b2ef937c9f
+ c8e70bcce49354aea86.ctex
+SHA1-Digest: laJtf9vVqZcbYsrzOGTuJHZZxUQ=
+
+Name: assets/.godot/imported/area_pasar.png-74319acedc1e8de5126c355ca9
+ 4e967d.ctex
+SHA1-Digest: ZIAsIMHynJI+qn7a5sIGZajlhtA=
+
+Name: assets/.godot/imported/area_pasar_basah.png-51b1fcf2291ddad3eb09
+ bd40293423d4.ctex
+SHA1-Digest: lJndbTx7oEZtGen+HM5Jp16ob0A=
+
+Name: assets/.godot/imported/area_pasar_malam.png-3de11aef863e96fa5bcf
+ 12543d5e8789.ctex
+SHA1-Digest: +Mo2R79iWmwU/Za0BKOf51BJRNA=
+
+Name: assets/.godot/imported/area_pasar_malam_basah.png-9dddb5b524a0be
+ c5fa88200b54141ebd.ctex
+SHA1-Digest: zrfYePTSsYwrvEdKkploC4y6eT0=
+
+Name: assets/.godot/imported/area_pesantren.png-42800526299e5459c3bf8d
+ 9eec70197a.ctex
+SHA1-Digest: tc/Aeu8z9+gchXTLrhFizhTDICI=
+
+Name: assets/.godot/imported/area_pesantren_basah.png-02f2ea995e97cba6
+ f05ddb24458d4f91.ctex
+SHA1-Digest: MQyEMCRPVS7ledgRomS3Pkpk860=
+
+Name: assets/.godot/imported/area_pesantren_malam.png-676cf4bec4aed316
+ e2655c1ec34ac19b.ctex
+SHA1-Digest: rR00+no5E3W/bvy9wzDW1B3qA2s=
+
+Name: assets/.godot/imported/area_pesantren_malam_basah.png-b6f206c62a
+ 812b10b5073564afef500d.ctex
+SHA1-Digest: ySgBWOzC+R7ICyyCEQc5ETuyn0s=
+
+Name: assets/.godot/imported/area_rumah.png-d83e454e0fd1e6144a0ad12604
+ 06370c.ctex
+SHA1-Digest: 9W3/QvILSiX/Xrk1CiZsgE3FvaQ=
+
+Name: assets/.godot/imported/area_rumah_basah.png-288e1e6807e16874dc70
+ e4c0624143c1.ctex
+SHA1-Digest: eQK35MWaZB24+VQjBfKTm8QDmnI=
+
+Name: assets/.godot/imported/area_rumah_malam.png-1b9a699edb0acb0cf43f
+ b117423a1cbd.ctex
+SHA1-Digest: h1F4IEbztxp/9unDO8d8YDbX3Lc=
+
+Name: assets/.godot/imported/area_rumah_malam_basah.png-773ee84b9b271b
+ 90f2c7dcfebd6f722f.ctex
+SHA1-Digest: HUvIpOkDOGHSmiafkVwYumtHbRY=
+
+Name: assets/.godot/imported/area_sawah.png-d8caac1a95bb70d89e07fa5bc2
+ 013f0e.ctex
+SHA1-Digest: eNqJVzdk9+vAbRhAPD2ed49IooE=
+
+Name: assets/.godot/imported/area_sawah_basah.png-8186c16b69791f47adcc
+ 091288cd1f0d.ctex
+SHA1-Digest: hxch0R4Bn2cOrFfUBh3oVnXHb8Q=
+
+Name: assets/.godot/imported/area_sawah_basah_kabur.png-6011b7ad82ce8c
+ a66b139b9e4ab8237f.ctex
+SHA1-Digest: Pck5dYGnt+P4nENDVy5j0Ktdm3E=
+
+Name: assets/.godot/imported/area_sawah_kabur.png-ac26a1fb04dcdb4b66cb
+ 33873c9c5edf.ctex
+SHA1-Digest: qAfeSIbKyzHONEGPbUf01SrX0rA=
+
+Name: assets/.godot/imported/area_sawah_malam.png-7152ffc5de405ca49e04
+ 7a4898141725.ctex
+SHA1-Digest: wRuLV+2NWlzGs5d0rlFJ8Fwpj7Q=
+
+Name: assets/.godot/imported/area_sawah_malam_basah.png-650233c5f6b09f
+ 7138f80b0be234067a.ctex
+SHA1-Digest: FRTI+Bglae/zGZzW3shITxyJPa0=
+
+Name: assets/.godot/imported/area_sawah_malam_basah_kabur.png-2db077ab
+ 947c99f79351d281ca430432.ctex
+SHA1-Digest: WRFUGid1GnDkDHR1wZqVhTQ/eE8=
+
+Name: assets/.godot/imported/area_sawah_malam_kabur.png-7fbe6f0d06e574
+ dd3c3f6399e7fee553.ctex
+SHA1-Digest: Msm+bjbc/9RMYinUdH590T+9QCM=
+
+Name: assets/.godot/imported/area_sd.png-12a9af2ab86b259248920c35970a7
+ 9bf.ctex
+SHA1-Digest: iEM6jtZeneJ7z6XeAS25kC8JjOw=
+
+Name: assets/.godot/imported/area_sd_basah.png-427592f9f6fa10bdf1516de
+ 8befba155.ctex
+SHA1-Digest: 4axVucgJlXSBCi14wV0IbWfraOU=
+
+Name: assets/.godot/imported/area_sd_malam.png-134d6cd8627d78f0525ee4a
+ ac5d42746.ctex
+SHA1-Digest: IZgJrB+L6D4n5WXhOdEvU8gPxIs=
+
+Name: assets/.godot/imported/area_sd_malam_basah.png-e3e4bae72a704807e
+ 4876adb7ada59ff.ctex
+SHA1-Digest: gXVMEwRdEdEbChudBmn4novLHo0=
+
+Name: assets/.godot/imported/ayam_berkokok.ogg-88247e89dcc75453e8a76df
+ c075af0da.oggvorbisstr
+SHA1-Digest: hlAXyxN/ACEzGXvOv3ZQmvg3BqI=
+
+Name: assets/.godot/imported/baju_bawaan.png-da1ca763fe53247c567b549a0
+ 1f8b237.ctex
+SHA1-Digest: bYdoeet6EeEbH63G02NnQGzemqE=
+
+Name: assets/.godot/imported/baju_sarung.png-80df6a6be475e72ef413e60a1
+ c877871.ctex
+SHA1-Digest: hb1Oc5HdKXsqyv0n3OhZWbdcv0Q=
+
+Name: assets/.godot/imported/bangku.glb-a6b0a386527c8abb9cfae0405100dd
+ 64.scn
+SHA1-Digest: NZIBwMbkwafr0QnBLVPVE4XRaB8=
+
+Name: assets/.godot/imported/bangku.png-7014176538779b3c35c9515b7581da
+ c2.ctex
+SHA1-Digest: pUwLgQ222/QeK10M0QefaqBHLMA=
+
+Name: assets/.godot/imported/bangku.svg-19d0b4967e192260f0a01e86ea9f70
+ f5.ctex
+SHA1-Digest: O8eoenUi6oBRF8U58YuYVmX/o/k=
+
+Name: assets/.godot/imported/bangku_0.jpg-f961a965bf255063259f51faed56
+ ab98.etc2.ctex
+SHA1-Digest: 31cz1jqlZ+ryOCo3yev405Vw1o8=
+
+Name: assets/.godot/imported/bangku_1.jpg-c3836dea8f489bda27931f5f2c9c
+ 4bd7.etc2.ctex
+SHA1-Digest: FP5dx9FnGjGLM/9rFgN7Pe+iVZ8=
+
+Name: assets/.godot/imported/bangku_2.jpg-ca7bab84d97e8d7afcbffa170427
+ f589.etc2.ctex
+SHA1-Digest: j52gu7pPdJ4Vf05gSlWApKnkrfs=
+
+Name: assets/.godot/imported/baung.png-d7fd20a7366280665137c1983966a09
+ 3.ctex
+SHA1-Digest: ZkX3C5c9KJ/thWU+eOKNdL2t07g=
+
+Name: assets/.godot/imported/baung.svg-00be6a8d4738a3c8a91ac34d268f634
+ 5.ctex
+SHA1-Digest: mWUWV2DTCFGjdUmbaMoh+9wq6II=
+
+Name: assets/.godot/imported/beras.png-6e2626655642f2eb35dbca3bde1b9e7
+ 0.ctex
+SHA1-Digest: mN7gKqIAD7OhkcYVfgp+Zqkq19c=
+
+Name: assets/.godot/imported/bintang.svg-93fd082b2e3427679dfd5826d5296
+ e48.ctex
+SHA1-Digest: NI4Ib9laYII62YEZv0XLvz+FBVY=
+
+Name: assets/.godot/imported/bintang_kosong.svg-7c9f2b27a590c5cd6888ec
+ 6e899ff901.ctex
+SHA1-Digest: AxGB+vCBr0ucLyOIBke//lA6g9E=
+
+Name: assets/.godot/imported/biskuit.png-bc76151d78914d5963853616c195d
+ d48.ctex
+SHA1-Digest: KmruM1Ea+CcAgoxlHW1YuzohXkE=
+
+Name: assets/.godot/imported/buku_hutang.png-917f71d04eb9082d2b0f7338f
+ 1a5cc55.ctex
+SHA1-Digest: So1ofR/QEZBBaQUGeR7cN2ky1Rg=
+
+Name: assets/.godot/imported/buku_tulis.png-8a68839d63a1a229582a9b1f03
+ d40794.ctex
+SHA1-Digest: EU8adSuwCSsN3joGLkzLE+c+XJQ=
+
+Name: assets/.godot/imported/bukukas.svg-8f9ccaf45f27bfc647a3c61c8ae89
+ df9.ctex
+SHA1-Digest: n542zWTWN6xNpBBcnvESRlfoIp4=
+
+Name: assets/.godot/imported/catatan.svg-563ef9fd6d8dfc208442925601282
+ 123.ctex
+SHA1-Digest: iDhdG1zfucWrFGJAVze71fn9o98=
+
+Name: assets/.godot/imported/cctv.glb-316c736c91267e72c930f50b62a4644d
+ .scn
+SHA1-Digest: 309Y4/sdeyFRo2R5SdRqPErIRSk=
+
+Name: assets/.godot/imported/cctv.png-c3fdefce689b6322ffebf81fa032a6f3
+ .ctex
+SHA1-Digest: oj0/CepcDwOiwkv7WRfHxiIC9sA=
+
+Name: assets/.godot/imported/cctv.svg-dced58e83efa0cf9f41448e891d39a85
+ .ctex
+SHA1-Digest: k/+smX7fCGNG7dpNdfvA3KHwG5o=
+
+Name: assets/.godot/imported/cctv_0.jpg-baeffaf0a86243978c5442b6b0e919
+ d7.etc2.ctex
+SHA1-Digest: WzLZAIn/U/XUeZ/aphu6Gk9Knuk=
+
+Name: assets/.godot/imported/cctv_1.jpg-f863b635796ed613d4f3d8c3c7c336
+ 3f.etc2.ctex
+SHA1-Digest: NQiAMIeNDPPDdm+3NAWKdNcg5ro=
+
+Name: assets/.godot/imported/cctv_2.jpg-d7816155c72e4e57bd0b83e7c7c7ac
+ 95.etc2.ctex
+SHA1-Digest: TRX1iZmhtfuRyymokGEFSP696AM=
+
+Name: assets/.godot/imported/cepat.svg-66c69f3ffe8ac72fd71045166919612
+ 5.ctex
+SHA1-Digest: ymrEC1UcbtvhtWpYX7vqu2HyabE=
+
+Name: assets/.godot/imported/cerita.png-5dd440d426612bd670c540a2eefe50
+ 5d.ctex
+SHA1-Digest: 5q6/ALAX/5x68BTa21xg0kfJdZM=
+
+Name: assets/.godot/imported/chat.svg-3e2f57c3c35918b389c483ec3d0eca52
+ .ctex
+SHA1-Digest: WBCIoRB2msqz/2Jt+xX1Su4SXJU=
+
+Name: assets/.godot/imported/ciki.png-d0153e796d27da06e7af7b7e92acb828
+ .ctex
+SHA1-Digest: QYeo5L4MjJw5SwAtHSSs6EUwrAQ=
+
+Name: assets/.godot/imported/danda.png-eccb1537d331ee67ba29de52315a47e
+ c.ctex
+SHA1-Digest: ImWNQH1SqhaYNeYxdPKr0jAr2QU=
+
+Name: assets/.godot/imported/data_10gb.png-1d5c21060f16df7690633c0c046
+ e2fc3.ctex
+SHA1-Digest: zcvokJNINAvpq1wNw6z81etZe/U=
+
+Name: assets/.godot/imported/data_2gb.png-101be6ae1f4e5c7721a5df785fd3
+ 58ee.ctex
+SHA1-Digest: iWaNjAv11l3yu//NKxi1uugqkJ0=
+
+Name: assets/.godot/imported/data_5gb.png-76606877b8c1912e6ea39f07eac3
+ dfac.ctex
+SHA1-Digest: BNjoqdt5OYLZHUOnFyAsf3HSW0s=
+
+Name: assets/.godot/imported/deterjen.png-f124bbdfdfa732b0cd63e2309605
+ 12dc.ctex
+SHA1-Digest: fZxXyxf7zLVfE6BlE9SuihBqFlk=
+
+Name: assets/.godot/imported/dewa.png-f66deff32655f2f8c6951f7b4f9f331f
+ .ctex
+SHA1-Digest: 8rZ2VNyI6uw+yNvN8td+HN9SiII=
+
+Name: assets/.godot/imported/dewa.svg-6901c266b5641af0756f0b0b66cc5db1
+ .ctex
+SHA1-Digest: KCqFR8kO+OLg9vaXOm5zZgRj7tM=
+
+Name: assets/.godot/imported/dompet.svg-b2784d5e316990d93d37b99e875e1b
+ 38.ctex
+SHA1-Digest: T+eUUV4yMt2+k76gKYNgAIbPsuk=
+
+Name: assets/.godot/imported/dukung_bintang.png-11f0f6d1fb572214ec2bb9
+ af94172183.ctex
+SHA1-Digest: /DQl/NravTmUeayvXZmr6wJ0bU4=
+
+Name: assets/.godot/imported/dukung_kopi.png-53910b1e9159f4a7e0fddf9c9
+ c9d0589.ctex
+SHA1-Digest: gUadTLieL9rW+YKowJIYDCH1+5U=
+
+Name: assets/.godot/imported/dukung_makan.png-985c04af4901f3715e517f08
+ 1e153792.ctex
+SHA1-Digest: zeImN9U31OeT7a/al9Y4WoQYb5k=
+
+Name: assets/.godot/imported/es_krim.png-dae1251508d4d4e23629928ee9320
+ d49.ctex
+SHA1-Digest: bMbgyFmK2k9RP6QtihFKX6qkx9k=
+
+Name: assets/.godot/imported/etalase.png-e07529068d0de37f084733f024acc
+ f38.ctex
+SHA1-Digest: QmmTi/GlalScc3SyUdk6l8OOsCE=
+
+Name: assets/.godot/imported/etalase.svg-661acf894f490d97295e5737917e8
+ 841.ctex
+SHA1-Digest: wbdndTC3o2IEN/usFGU9VclsTmA=
+
+Name: assets/.godot/imported/etalase_kaca.glb-d263febda92bfadab6467f68
+ 54206cd9.scn
+SHA1-Digest: 6p57bKVGto52f/iY6m0AP6hgS38=
+
+Name: assets/.godot/imported/etalase_kaca_0.jpg-00515345fa34bf8223a723
+ 87543bb355.ctex
+SHA1-Digest: BlROeI56lH0PLHz69dmlGonGavQ=
+
+Name: assets/.godot/imported/etalase_kaca_1.jpg-07c52ce2a543516a2f2ae8
+ cedadacc99.ctex
+SHA1-Digest: wd7ofKOvylbYMj9dd2FXbfjmIO8=
+
+Name: assets/.godot/imported/etalase_kaca_2.jpg-86b3e5ef1a7cbd42c3b74f
+ 48aed768c3.ctex
+SHA1-Digest: uJ7mWGrJuaL87b6dgaJS3Uln3w8=
+
+Name: assets/.godot/imported/fariz.png-034bb514932d63653826c2938e4b578
+ 3.ctex
+SHA1-Digest: hMtH/mg5IRF79ebgyCa4fjAvfI0=
+
+Name: assets/.godot/imported/gabus.png-31fd0ed4d0c732cb42510ca7631fef6
+ 8.ctex
+SHA1-Digest: SBgMhaGoGWr7wemJt8vSrlSZRvM=
+
+Name: assets/.godot/imported/gabus.svg-e0e3c3418a3ed4f46a48583df47fc91
+ f.ctex
+SHA1-Digest: QnGP2MD1akt9S1KvSCpn59K0ZHI=
+
+Name: assets/.godot/imported/galon.png-686a0cdef92c82a34c5e12038b7baee
+ d.ctex
+SHA1-Digest: SQXzb/YgGNSzI//gIIT8WSoVtRY=
+
+Name: assets/.godot/imported/gas_galon_0.jpg-f5780654ce4870fc96136ddd6
+ a3ecafc.etc2.ctex
+SHA1-Digest: N28hXwkDzYXU1afYwJvGqYyDjy0=
+
+Name: assets/.godot/imported/gas_galon_1.jpg-2b0724cabe8dccb28ba3b626e
+ b0c9af2.etc2.ctex
+SHA1-Digest: eizp8IqceZ6JLhO3HSQgpEU8uBE=
+
+Name: assets/.godot/imported/gas_galon_2.jpg-6de3f9769385fee93aa8d81da
+ cf56806.etc2.ctex
+SHA1-Digest: I+7jE6vaQIdYi59gINfsodf9gpE=
+
+Name: assets/.godot/imported/gembok.svg-54b0fc19a82350fc135786f9f63c32
+ d1.ctex
+SHA1-Digest: diLEY4slBHnl2QqSXRZA8Ueq+0g=
+
+Name: assets/.godot/imported/gembok.svg-60b72a1421f5870c48b139ad7fc1bd
+ 46.ctex
+SHA1-Digest: hYvsS6V2z0QoHJ6U4rmTwGWICTM=
+
+Name: assets/.godot/imported/genset.glb-21ae98340f618a559cbcb889acfde6
+ 5a.scn
+SHA1-Digest: 0E9tGB+7QkzOaJy11NIx5ByhrpA=
+
+Name: assets/.godot/imported/genset.png-402d6708bcef733433642bbd93409e
+ c1.ctex
+SHA1-Digest: AVy/K8eEQ91c1bdLqkc9/QGVGq0=
+
+Name: assets/.godot/imported/genset.svg-10d9c27f3d86faa4df9a5c3194fe06
+ 1b.ctex
+SHA1-Digest: izQLetXdGW2bkDQ+pdunVFnF/8w=
+
+Name: assets/.godot/imported/genset_0.jpg-328c38866801ba310d44ca196015
+ a5f9.etc2.ctex
+SHA1-Digest: yRFOvXugB2RqOrv3pgJJaImt/60=
+
+Name: assets/.godot/imported/genset_1.jpg-3712798588396bbcb3b04d4b9b1c
+ 631b.etc2.ctex
+SHA1-Digest: kkzutJR3ZOTi3kkGxLN5lXG3HEc=
+
+Name: assets/.godot/imported/genset_2.jpg-8fc34d493af7e7675876542b502d
+ ec65.etc2.ctex
+SHA1-Digest: WiqiK/wnWn4mnU66TTZhEojdCVs=
+
+Name: assets/.godot/imported/gudang.png-da5300c86e56c50d531a67b30a73fe
+ 89.ctex
+SHA1-Digest: uU4HaNzTbQ0B/9tCIMAlkWRUlYA=
+
+Name: assets/.godot/imported/gudang.svg-26d00d6034582b4563e0883f896898
+ 5d.ctex
+SHA1-Digest: K4JZK+h5SPU+r3zUDKPHx3FUU34=
+
+Name: assets/.godot/imported/gula.png-d22a83e7208dd946611750f98ce12996
+ .ctex
+SHA1-Digest: qYp8qqWKOy9cMVt3oOZaAXZhvD4=
+
+Name: assets/.godot/imported/hadiah.svg-462d6438227e6cfe1b60371473cfc3
+ 56.ctex
+SHA1-Digest: twJCoLXZDBRg62F7jlTz3heHMBY=
+
+Name: assets/.godot/imported/harga.svg-cf9e320e81db16b0bc8ca0f9b35ed8b
+ d.ctex
+SHA1-Digest: ReLfuGVO9XAL/oW1qcnjy1X1i3o=
+
+Name: assets/.godot/imported/hari.png-ef0b9e9be4952bc4d71a815501d46f98
+ .ctex
+SHA1-Digest: pPacBmLp/2o5w4fHRXLG7KY/KfM=
+
+Name: assets/.godot/imported/hp.png-ac88b481ddf1d28fbc34dc35791567bf.c
+ tex
+SHA1-Digest: WPF/EAtol7st4RC0O3ZFyeub6eU=
+
+Name: assets/.godot/imported/hp.svg-f254400ddf7398876dd2847ab922ec50.c
+ tex
+SHA1-Digest: F9/f6Fer5rcJ6eTZ+JtFgMx03ek=
+
+Name: assets/.godot/imported/hp_android.png-cd5fe629b9dbafb2908d17ee88
+ f2a67e.ctex
+SHA1-Digest: QwawFzm8D4hPN452GyrIlkb+bI4=
+
+Name: assets/.godot/imported/hp_besar.svg-d1178e7012c4ec57226640607fc2
+ 6540.ctex
+SHA1-Digest: 9OBVJjc8KkoAaoHc5AGKoLmdAwk=
+
+Name: assets/.godot/imported/hp_iphone.png-4ae457992fff31bf307ca61773d
+ 4d2cf.ctex
+SHA1-Digest: NdAZGAxjvPPTbpOIwFLTk4QxDgk=
+
+Name: assets/.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b
+ .ctex
+SHA1-Digest: JiKSERFoIfLq6tQultZixPzP5k8=
+
+Name: assets/.godot/imported/ikon_192.png-9d17e2282dc40b8ff67ea06ca575
+ dfe0.ctex
+SHA1-Digest: Na2B+08d0darHdxYEkfE+mAZ3Lw=
+
+Name: assets/.godot/imported/ikon_512.png-ca82961731c5abb44ac19defc44a
+ ff92.ctex
+SHA1-Digest: 0hkKl1gwZ5BpzVSGrFBoQ2e0hNg=
+
+Name: assets/.godot/imported/ikon_depan_432.png-15177548da177a4d453eaf
+ f9ac8e99b3.ctex
+SHA1-Digest: 1KTDd67A3PeN2FNObcGPwp+XKrs=
+
+Name: assets/.godot/imported/ikon_ios_1024.png-9c8406b6b6877811e4459c4
+ b3270698c.ctex
+SHA1-Digest: OH9VeXO6vAP8czld9aTMIQTQlWU=
+
+Name: assets/.godot/imported/ikon_latar_432.png-d91093ba38ec96b945796c
+ 8f1a6e27d0.ctex
+SHA1-Digest: UFw5XOK+gq+z39XFYBwIscdiNDA=
+
+Name: assets/.godot/imported/jam.svg-2a173c7fa893a500c5cca252b5bf73e9.
+ ctex
+SHA1-Digest: e3r22QrJySdIINpbRc2wMFq+NP4=
+
+Name: assets/.godot/imported/jambu.png-dd9b2c6461069cfc349f91e92694729
+ a.ctex
+SHA1-Digest: qgbYUSSCUzZV7S5VUEmAyAljK44=
+
+Name: assets/.godot/imported/jambu.svg-5e173c71d6a4f54883e73179c1f56c6
+ 5.ctex
+SHA1-Digest: KO64nSxE5KxfmXyE+Sm9JCdC0sQ=
+
+Name: assets/.godot/imported/jamu.png-7390d4296c0bf515a72aa45a31d055c4
+ .ctex
+SHA1-Digest: UKyngIb0bdO9603yjpj0z6bi0bA=
+
+Name: assets/.godot/imported/judul_level.wav-cbbfa7e70103deb0ad91d0ab3
+ e1cf4ca.sample
+SHA1-Digest: nm/aFbQHt7YVbBfjVtmsd8A6v1c=
+
+Name: assets/.godot/imported/jumat.png-b4c81f9bb478128a0287b371118a67c
+ 5.ctex
+SHA1-Digest: tkPMvP8hWlFOdVoSwISVE2vEXAA=
+
+Name: assets/.godot/imported/kalender.svg-45d71362e68948dc2af83f529baa
+ 4b08.ctex
+SHA1-Digest: 90VeM0Wqa1/e5MucgCMy9/yA2Rk=
+
+Name: assets/.godot/imported/kalkulator.svg-6c144f256ca44cd25ffcd679c8
+ 09ff3e.ctex
+SHA1-Digest: 23/+EEY+EXXtMdhBSMhxLQZvmqM=
+
+Name: assets/.godot/imported/kardus.glb-04f7f57264ed07129f4ace27d64b57
+ 18.scn
+SHA1-Digest: Z9ouszXX5zki7pheR+n3cHURxhQ=
+
+Name: assets/.godot/imported/kardus_0.jpg-162e1a2e6e298856b2dff94a6bf1
+ e2bc.etc2.ctex
+SHA1-Digest: JbyG5ElecGeRYLWjc87pkIbi16I=
+
+Name: assets/.godot/imported/kardus_1.jpg-429b5e7316f590ebc46cfb027c38
+ 22a6.etc2.ctex
+SHA1-Digest: 72Y3Xli1McXoVPiJtn+8b7Dmg5I=
+
+Name: assets/.godot/imported/kardus_2.jpg-88849427a32c7785fe99a0ec240d
+ 144a.etc2.ctex
+SHA1-Digest: TgXvuCMicupfvIca6f/0BCRbNz4=
+
+Name: assets/.godot/imported/kardus_bawa.glb-25a542b2193c09220201d051b
+ 8472875.scn
+SHA1-Digest: QfLtKewuhLHSkoNMvW8o9nrSwno=
+
+Name: assets/.godot/imported/kardus_bawa_0.jpg-405635daf25a589aa293d6c
+ f1c888520.ctex
+SHA1-Digest: beCpKGMjIJYPhx5r0KJUvWTJOu8=
+
+Name: assets/.godot/imported/kardus_bawa_1.jpg-193a420e41f1cf7e8d98f59
+ 4b4b3f460.ctex
+SHA1-Digest: pMTGMp7G1ggTaAYFVmYdLf3cSZI=
+
+Name: assets/.godot/imported/kardus_bawa_2.jpg-105652707ea62c5fcedfd68
+ 85d2fe86b.ctex
+SHA1-Digest: PNWJoH8kx+6kqDa8HvUUPlyqoAM=
+
+Name: assets/.godot/imported/kartu_agus.png-232ed8840324ca936e2a81c2db
+ c86c2b.ctex
+SHA1-Digest: lrpYiijY9tEs+BtLp651hWFwRAQ=
+
+Name: assets/.godot/imported/kartu_seret.png-9a478f2412853ac55d8fb5e5b
+ b391448.ctex
+SHA1-Digest: 1YmlpJYS2TVgrdbfgoNPtbG97As=
+
+Name: assets/.godot/imported/kasir_bapak_diam.png-4597a467ef87ce5e50d8
+ 7ee72cfc841a.ctex
+SHA1-Digest: z1dJ54jOsPjEfAvIQC9H1zR9Iqw=
+
+Name: assets/.godot/imported/kasir_bapak_hitung_uang.png-3deeddf33b605
+ e2f9870ef051d39458b.ctex
+SHA1-Digest: CjlYp78qSoc9uEkZGiVSt7rWyWc=
+
+Name: assets/.godot/imported/kasir_bapak_melayani.png-8a27d3858a87194b
+ 0655d1eb0154b226.ctex
+SHA1-Digest: +N5qyOmyuyFaNOQ2CasJJ7fKSqg=
+
+Name: assets/.godot/imported/kasir_ibu_diam.png-c5b7bc59371f4429618e81
+ 6d435b902e.ctex
+SHA1-Digest: BCAGPQkWVDP7ELOS8Z3rzzeY2Gc=
+
+Name: assets/.godot/imported/kasir_ibu_hitung_uang.png-c9713caf81877a3
+ 9f4d96445cc788a28.ctex
+SHA1-Digest: u2XyOgM8sm/vPBnUxsqv4i7ZKhM=
+
+Name: assets/.godot/imported/kasir_ibu_melayani.png-9a3ea9defb92039f10
+ e2a9e36c95d6d6.ctex
+SHA1-Digest: +fp86v3FZabRh2fTyJxiuPzhfkE=
+
+Name: assets/.godot/imported/kelapa.png-83ce0d957ca4b0a6c8b3b9aa63cd1f
+ 13.ctex
+SHA1-Digest: KwcYSa7wYxgXQoEQV64W5SyLqcQ=
+
+Name: assets/.godot/imported/kelapa.svg-1c72c77803d284b9093e5fd7a75102
+ 48.ctex
+SHA1-Digest: gikbfQWFtYvV8lOf4m2GJgoYbxA=
+
+Name: assets/.godot/imported/keluar_warung.png-3775e4045549d08f5c1a96e
+ 1dcf45028.ctex
+SHA1-Digest: +I1JGP1RxWCbn/dTm2g+8rN5liI=
+
+Name: assets/.godot/imported/keranjang.svg-d656741420d24754b8f2c463e2e
+ 1a54d.ctex
+SHA1-Digest: TVb0bniiWoP4Hc8hvCdozrPqN0I=
+
+Name: assets/.godot/imported/kerja.png-96e33493252ded6e5cc0da724cff7f7
+ 5.ctex
+SHA1-Digest: qsR97ywdoOz3Bn0bjmASdTJCiIQ=
+
+Name: assets/.godot/imported/kerja_angkut.png-be62e33e1d6afc3fa11fd300
+ a61bafda.ctex
+SHA1-Digest: BnWD++8vUUU8hz2Bq2MLWSGXI6M=
+
+Name: assets/.godot/imported/kerja_antar.png-ee9f6765c37634dce4bc629fa
+ 76cb3d7.ctex
+SHA1-Digest: WTx/9ZyBgHefcb0v3sPR2J61lVk=
+
+Name: assets/.godot/imported/kerja_masjid.png-8ae321fb35a89f3752745bd0
+ bd19436f.ctex
+SHA1-Digest: JQTuDAuuqgi775N3WSfpt4mlYLM=
+
+Name: assets/.godot/imported/kerja_packing.png-c9cbd8f37cd5c88592f41a6
+ 6bab7a904.ctex
+SHA1-Digest: bCWHeqQOj3QtfyapxAg/AunTEYw=
+
+Name: assets/.godot/imported/kerja_panen.png-80b5b12483567fbaca2853928
+ cb52f5d.ctex
+SHA1-Digest: 5/+iaccKOzKUYFtXXXbbSE2kNLo=
+
+Name: assets/.godot/imported/kerja_rengginang.png-3158915ea0fe18a7fc94
+ 851a8b53e265.ctex
+SHA1-Digest: gHIGzUn+thngmSreshCpERCb6gk=
+
+Name: assets/.godot/imported/kerja_sembako.png-b5379db68429a1b716253c6
+ a9c2ba5c7.ctex
+SHA1-Digest: /0QsqucOgX4PTrJCiIAAhFwdO0I=
+
+Name: assets/.godot/imported/kerupuk.png-1fd9428d750305c6d3801871f0170
+ b7e.ctex
+SHA1-Digest: rgZuXwZ/gStlWhhEm6TZpvpYqIQ=
+
+Name: assets/.godot/imported/kios_gelap.png-1c26900fe5137c03703290dcfa
+ e7b9d9.ctex
+SHA1-Digest: i3t8oIGrEJKX/W9azM+f7mqpVQg=
+
+Name: assets/.godot/imported/kipas.glb-9fe97596562ccd7e0d3ba080636d970
+ 0.scn
+SHA1-Digest: tibHiUsZQOVSFL+zg5g7rjPyPOQ=
+
+Name: assets/.godot/imported/kipas.png-183ec86f5c205fb7499b3439c7a4a71
+ 3.ctex
+SHA1-Digest: qOCrvnPEEez9L7VCZspdBL6I9VA=
+
+Name: assets/.godot/imported/kipas.svg-92f12d00fb2568675dbdac1b31d4751
+ 4.ctex
+SHA1-Digest: C8KaFUDyixqso56GNiLGy7wRacA=
+
+Name: assets/.godot/imported/kipas_0.jpg-9ce1b3aed1d952f3cc503e02406ba
+ 020.etc2.ctex
+SHA1-Digest: pLtkgF3rTvpUKVemxCwfyLk7eEI=
+
+Name: assets/.godot/imported/kipas_1.jpg-32d9c6fc9495d428b6385f2bc0d5f
+ d14.etc2.ctex
+SHA1-Digest: mSocpHfhSEUGirzZr/z1Q0Vq38g=
+
+Name: assets/.godot/imported/kipas_2.jpg-86a324b1891ef9b462857654ba061
+ 1b4.etc2.ctex
+SHA1-Digest: 8EwvkxGomWT5Bdlrt7glAFudeuw=
+
+Name: assets/.godot/imported/klakson_mobil.ogg-4db8f17cb2ef69cf58f2833
+ 1f2b55bb5.oggvorbisstr
+SHA1-Digest: /arTycBN0Wp/1Utq2x0gtosqFDc=
+
+Name: assets/.godot/imported/klakson_motor.ogg-d8b21040354ffee0d126308
+ 41dfa4ccc.oggvorbisstr
+SHA1-Digest: nA/VaC9kaGmHkliW+udXUbUv4R4=
+
+Name: assets/.godot/imported/koin.svg-a41858c831d643384aad20900bb53361
+ .ctex
+SHA1-Digest: kT0+Y/AofipsfxBeuLwl6Fy7OXg=
+
+Name: assets/.godot/imported/kontak.svg-8189887e4e4b38bdef299c1d18fd1a
+ 06.ctex
+SHA1-Digest: T7h0wwPJvs2fxEnTAKMmXS7HOkk=
+
+Name: assets/.godot/imported/kopi_bubuk.png-320e3a6cf3d2fc3716444737b6
+ 40a160.ctex
+SHA1-Digest: GjsH8wdidYvbOCJrtPyfg1SsrdM=
+
+Name: assets/.godot/imported/kopi_susu.png-e1e91459b56c3fbb52abd942fbe
+ fcb51.ctex
+SHA1-Digest: eSGUPXrtNdSojQJpyuSxW4dX7nk=
+
+Name: assets/.godot/imported/kotak.svg-a570b747111881d3ff2fad82c89bd36
+ 5.ctex
+SHA1-Digest: oPPqhvb+2aaIUguhPIZoPUHfgO0=
+
+Name: assets/.godot/imported/kresek.glb-03e67262fdf6b13ae888260f10b230
+ ef.scn
+SHA1-Digest: frkiPS9akpzq4udIoji0NAOIW/g=
+
+Name: assets/.godot/imported/kresek.wav-3981effb1fabe6d7a61e85c542a752
+ 41.sample
+SHA1-Digest: VWByy/ICgOuDlujxaBi3a5YbgrU=
+
+Name: assets/.godot/imported/kresek_Image_0.jpg-d755e1c7110b8a21bff6fd
+ 86c8960afe.ctex
+SHA1-Digest: Rc78bs1CmSsnDKYumpzeJv6BXVw=
+
+Name: assets/.godot/imported/kresek_Image_1.jpg-23264485945f4ee40297d6
+ bc991e9c3e.ctex
+SHA1-Digest: phLjBu8BUPgxivJe0d/fBYqB86g=
+
+Name: assets/.godot/imported/kresek_Image_2.jpg-c4d27ae88e562a5482f2aa
+ 7c38aa760c.ctex
+SHA1-Digest: mXGNnqk0H4VA/781CyQr3sAO0UM=
+
+Name: assets/.godot/imported/kulkas.svg-5150939b9cde2f48e37300bf270e13
+ 3f.ctex
+SHA1-Digest: NXp4fGxn1k9LWIMr5w1jouO4Xkk=
+
+Name: assets/.godot/imported/kulkas_0.jpg-8617ebe8a7b4645dbf2f34694db0
+ 3ebd.etc2.ctex
+SHA1-Digest: HtuN9NYjE2zzIZvWYykjJe1eVs0=
+
+Name: assets/.godot/imported/kulkas_1.jpg-f2b671b3d116080fef08f7da32aa
+ 8f5a.etc2.ctex
+SHA1-Digest: JmesLfkZBFRxKvfKvOoPazASML0=
+
+Name: assets/.godot/imported/kulkas_2.jpg-ab5227bfe743775ea2e281d5a32b
+ 7c45.etc2.ctex
+SHA1-Digest: TxiKURtYyLmjqcMpAv7RwxoGkoI=
+
+Name: assets/.godot/imported/kurir_cepat.png-a79fe4184e86a1025afe4d331
+ 2f80c4b.ctex
+SHA1-Digest: I7A/jcjvJfS8rlvgvLA6jpXGdoI=
+
+Name: assets/.godot/imported/kurir_cepat.svg-215f260805d42aabc9c8f0415
+ cbbb39b.ctex
+SHA1-Digest: XTHQ5SIOj9olJ537AXilA6Bq9ZE=
+
+Name: assets/.godot/imported/kurma.png-7d76f7c2a0d5b7141e8885628a36b6d
+ 0.ctex
+SHA1-Digest: UXBuilRGWFN8h47ZkbWeeypzfsQ=
+
+Name: assets/.godot/imported/lampu.png-a2cbf56732edc9e2d5c64a3d34210e1
+ f.ctex
+SHA1-Digest: lH//zPWtMWVs4dSanCjFt3ZaT5I=
+
+Name: assets/.godot/imported/lampu.svg-d0cd5c3c8c163baa6d6df3905a7cd7b
+ a.ctex
+SHA1-Digest: QstM5XjsRZAaYShVFmMLkyk/4ls=
+
+Name: assets/.godot/imported/langkah_1.wav-8fadd38c19fee22e51197458a86
+ 430e4.sample
+SHA1-Digest: 77Gw1csGapHOybV5uU8kQPK7Dm8=
+
+Name: assets/.godot/imported/langkah_2.wav-3e9259401b5ff8b493cfeb3fc85
+ 61be4.sample
+SHA1-Digest: mhlJwq3X7KfIb9TzY2U57TwwE60=
+
+Name: assets/.godot/imported/langkah_3.wav-a979db1cf6816f7f2a01ca2dfa9
+ e849f.sample
+SHA1-Digest: BMqWJqWwbpHLYTaDSXGUyFNh940=
+
+Name: assets/.godot/imported/langkah_4.wav-523e76edb598a179693d1ce8083
+ b4d43.sample
+SHA1-Digest: jDeCUBQW/1n+iXqqV5UkVAc7HA0=
+
+Name: assets/.godot/imported/langkah_basah_1.wav-e89f76d76c9d8087828ac
+ b720ba8466b.sample
+SHA1-Digest: jVp0FR0N+/SVesxt7q9R9ym2LF0=
+
+Name: assets/.godot/imported/langkah_basah_2.wav-751ebb1c313a2492ec77a
+ a4d3ff3b6c9.sample
+SHA1-Digest: h2Upxvr5bhM4J2ogtxXiLYhk8X4=
+
+Name: assets/.godot/imported/langkah_basah_3.wav-6ffb131a44bb5d5973a64
+ a2c4b6105d4.sample
+SHA1-Digest: ROiqF7BgEkotDj8eYxzcP/4vbk4=
+
+Name: assets/.godot/imported/langkah_basah_4.wav-213279555440613e3db86
+ d28dffff7c2.sample
+SHA1-Digest: l0yht7hIB+vSIK5PZ+YNbej3H0U=
+
+Name: assets/.godot/imported/latar_kosong_cocok.png-5d7ae7034d2273d2de
+ b2b81004ae6397.ctex
+SHA1-Digest: fMNfcOc9SPcOy7Vsf0s2rH50Ox4=
+
+Name: assets/.godot/imported/latar_warung_kosong.png-77cc175a565dd0f00
+ db6a8bfdb8a5666.ctex
+SHA1-Digest: KvzIg6tPESXuq1WStiit9KnxzBw=
+
+Name: assets/.godot/imported/latar_warung_kosong_basah.png-a04320cc8c7
+ 27e4f37ef4358c422e1cc.ctex
+SHA1-Digest: vz2Y0gsonTMVh8bKpa0n/d48zHA=
+
+Name: assets/.godot/imported/latar_warung_kosong_malam.png-3e0102c0802
+ e740b9263bd3f6a4eb3a8.ctex
+SHA1-Digest: gFz/sj45bX2q6gC6y6GczAfHOfg=
+
+Name: assets/.godot/imported/latar_warung_kosong_malam_basah.png-44d3e
+ 55c10492b1d0bfa24223e7a1727.ctex
+SHA1-Digest: RjAjZZHXA3HmFplr7e0GebCz6is=
+
+Name: assets/.godot/imported/latar_warung_penuh.png-ad3b34de0450f7cab0
+ 81cbad47802873.ctex
+SHA1-Digest: zYGgVLKLdKJalvnjAxCspewWvsA=
+
+Name: assets/.godot/imported/lele.png-2446bd2dc60da948f85fb8064dd791d5
+ .ctex
+SHA1-Digest: +59+CCRZ3nCF6slA/xKyKkE6kGM=
+
+Name: assets/.godot/imported/lele.svg-1f93a069acd1d2cc04e3579672cf0f5d
+ .ctex
+SHA1-Digest: b8CnrOZiQvvmueObfZUEBWK6oX4=
+
+Name: assets/.godot/imported/logo_game.png-e8ba356c2e7640d333ba2de7849
+ d5a52.ctex
+SHA1-Digest: Lsx2jLSop4llus4qo2ngoCnIIDs=
+
+Name: assets/.godot/imported/logo_studio.png-25071eae343b932f41135dfcd
+ d5a9229.ctex
+SHA1-Digest: rMzQYc9ybWEoFrY9SCmLuBL8Kvc=
+
+Name: assets/.godot/imported/logo_warga_bank.svg-088fa31bc12fb8c3688d7
+ 88cfc7e5c75.ctex
+SHA1-Digest: Sls0yHT3WLI8e58Safd78gV7oTI=
+
+Name: assets/.godot/imported/lpg.png-b26f9756899a9183dc898da31f59716d.
+ ctex
+SHA1-Digest: Ayi+rNacRLFBkQGZQkpaorOK7gU=
+
+Name: assets/.godot/imported/makanan_kucing.png-deeb97e88b3c2a27258361
+ 88feaf812b.ctex
+SHA1-Digest: bt3FVGEJ2ZI/n6ngm7gWPLgvobc=
+
+Name: assets/.godot/imported/mangga.png-9c887154f9393f34ae6ded050ce3b6
+ 7f.ctex
+SHA1-Digest: 9jdrh9rn4UmFckrkggOEuVtKUaY=
+
+Name: assets/.godot/imported/mangga.svg-18d74d71d287836738752eb244af4d
+ 60.ctex
+SHA1-Digest: 8TtKCHKxx/sDFsl2MV7c+fDPouM=
+
+Name: assets/.godot/imported/meja_kayu.svg-07f805829fae0fadd36c50ea3c5
+ 3e2b4.ctex
+SHA1-Digest: EC2kHNbQoSKgQccmNobtIeg4LnY=
+
+Name: assets/.godot/imported/meja_kayu_0.jpg-0eeb623e8a1db985a122d2125
+ 2ec4db0.etc2.ctex
+SHA1-Digest: T37YMXUP6Rvf5n0O2uQpW9n6pWM=
+
+Name: assets/.godot/imported/meja_kayu_1.jpg-e59cc00990481a302266f2773
+ 5b0097a.etc2.ctex
+SHA1-Digest: UcRNT6PxTilegxXCgXbYycY9tlo=
+
+Name: assets/.godot/imported/meja_kayu_2.jpg-f23f12fba9b2b0ba4ac924650
+ a00a728.etc2.ctex
+SHA1-Digest: gi8wUhOahaNvgzGwcyKIZP/6TLc=
+
+Name: assets/.godot/imported/menu.svg-826c85a9b8cb8c7ccb8fa4faa397a3b9
+ .ctex
+SHA1-Digest: 1k2GdKHgztGMdD8ZobG2Eja0itI=
+
+Name: assets/.godot/imported/meshy_agus.glb-6b385ab86d4974aad145052739
+ ed04b6.scn
+SHA1-Digest: ATEB97a8EhWr7Biqgc+c1LvAmJk=
+
+Name: assets/.godot/imported/meshy_agus_Image_0.jpg-4819ffcc947cefa27e
+ 4608e009316dc6.etc2.ctex
+SHA1-Digest: 6YPai5WzpSAfuI6dnRhAs6e+1vs=
+
+Name: assets/.godot/imported/meshy_agus_Image_1.jpg-6a2634fc4f08213433
+ 6f896492df49a3.etc2.ctex
+SHA1-Digest: dzxcl9vqzc72s2nuj6am2qIvjQM=
+
+Name: assets/.godot/imported/meshy_agus_Image_2.jpg-9f4423161dfe6ce8ee
+ 60cbede6e44085.etc2.ctex
+SHA1-Digest: ARL4lnOLdiRt4/vuBT0cJwgBK1M=
+
+Name: assets/.godot/imported/meshy_anak.glb-70a7fe55cc173f275badd02740
+ 0e3c6b.scn
+SHA1-Digest: Oq0ZgVoaZZ9DcRsyU/4a6/qyXGc=
+
+Name: assets/.godot/imported/meshy_anak_texture_0.png-5b5285875936058b
+ 7d933af62cce3534.etc2.ctex
+SHA1-Digest: GyB0WO9iQVlCKa1ngW26zLIfKbI=
+
+Name: assets/.godot/imported/meshy_anak_texture_0_metallic-texture_0_r
+ oughness.png-e6c74f45781c5fcdea67777c32ea635e.etc2.ctex
+SHA1-Digest: vtT3ySfR6ZB3HcThfyJwwFptbq0=
+
+Name: assets/.godot/imported/meshy_anak_texture_0_normal.png-e152bc1aa
+ 2b8f927af3539c310932e6e.etc2.ctex
+SHA1-Digest: vaBlhAqEd/1NBAjApXpbLrQK5WY=
+
+Name: assets/.godot/imported/meshy_bapak.glb-f8fe7c3ea6c285fcb69f27a0a
+ a0041c1.scn
+SHA1-Digest: XA74uU99hrYaenWFXxp3JFJmLGU=
+
+Name: assets/.godot/imported/meshy_bapak_normal.png-5ed22ad315b6738872
+ d813645ccd3780.etc2.ctex
+SHA1-Digest: K/yEBMRrSvDFIeDzyQBBlYz2qsc=
+
+Name: assets/.godot/imported/meshy_bapak_sarung.glb-0c87442ef9c4889d87
+ a5b7459aad9b53.scn
+SHA1-Digest: Z+ktno4mFmRVVPApfB4n2KJF/vw=
+
+Name: assets/.godot/imported/meshy_bapak_sarung_hasan_Image_0.jpg-1bda
+ 9911f8289515f76e8ffa319b371f.ctex
+SHA1-Digest: EjhjpfHCp48z2InpU8ZWafnUfb0=
+
+Name: assets/.godot/imported/meshy_bapak_sarung_hasan_Image_1.jpg-7656
+ 387e985afe61c4992215b30ff28f.ctex
+SHA1-Digest: SsKUhl7pSq1Ch5ZXfoa/x32eUCE=
+
+Name: assets/.godot/imported/meshy_bapak_sarung_hasan_Image_2.png-64e6
+ 55f641b915e8d1bb7a9d999619d8.ctex
+SHA1-Digest: LO0mlTbeEcwJFJQ1COS3W6sME/k=
+
+Name: assets/.godot/imported/meshy_bapak_sarung_normal.png-ad6a31757d9
+ 2c5e897be619648a07a67.ctex
+SHA1-Digest: l0l/AbDWP8FDtj0+QzAIJHS+8LU=
+
+Name: assets/.godot/imported/meshy_bapak_sarung_tanpa_sandal.jpg-1e385
+ 5b650bfac9a9b1c758f499ffcde.ctex
+SHA1-Digest: iVy8jetIJExdqvQBSj+nHcvQwoE=
+
+Name: assets/.godot/imported/meshy_bapak_sarung_texture_0.jpg-e9bb8021
+ cc7eac29f79b7968634ab770.ctex
+SHA1-Digest: utO4fz2XqOTN25fAZmhWp13z2Zk=
+
+Name: assets/.godot/imported/meshy_bapak_sarung_texture_0_metallic_rou
+ ghness.jpg-0fc24c0fba5d1d5b003046b648a92d2b.ctex
+SHA1-Digest: NclcFbkGMV3p8Qa1vfBJf64wSR0=
+
+Name: assets/.godot/imported/meshy_bapak_tanpa_sandal.jpg-a4db5df30426
+ 5883c6d72898b8fe3a42.ctex
+SHA1-Digest: w3eWyUqkP4bEaNyPPDGUrwqXosY=
+
+Name: assets/.godot/imported/meshy_bapak_texture_0.png-41c24e31013070e
+ 55d5023aa119c0281.ctex
+SHA1-Digest: BpbE3ps0OeC6KnxY1gC/dkss6sI=
+
+Name: assets/.godot/imported/meshy_bapak_texture_0_metallic_roughness.
+ png-62de18616ac42fdfb9082af247728082.etc2.ctex
+SHA1-Digest: 6iHtYhFDIrIOhDuTrzd/IIoPrU0=
+
+Name: assets/.godot/imported/meshy_fariz.glb-a2b84851f7f663e0d53424cd6
+ 3f98b78.scn
+SHA1-Digest: a2Jek6Fy/Llk2VY4ehW1cVvlbgk=
+
+Name: assets/.godot/imported/meshy_fariz_Image_0.jpg-dd2e6ebe3863fbde0
+ f688ddad6fd73cb.etc2.ctex
+SHA1-Digest: Gb9Mups2QGfhezUveTGJ0OXGo40=
+
+Name: assets/.godot/imported/meshy_fariz_Image_1.jpg-c5aa78f13a215db88
+ 616d1a434f523c2.etc2.ctex
+SHA1-Digest: 6GuXLjPirMAyPUtkgnxV9r0cnFg=
+
+Name: assets/.godot/imported/meshy_fariz_Image_2.jpg-a52e392ceafc2fffb
+ 2437fe06c778b0b.etc2.ctex
+SHA1-Digest: +KM0jfm3uf8u9XL7TWU+9QAk/EQ=
+
+Name: assets/.godot/imported/meshy_giska.glb-dc69fac71f8cc3bd7910f9fcd
+ 17fb972.scn
+SHA1-Digest: HA+O1ltyEybTXyk4w9iLhpVVCFg=
+
+Name: assets/.godot/imported/meshy_giska_Image_0.jpg-9e0e88469b6eceab2
+ 516502847eb6dc6.etc2.ctex
+SHA1-Digest: lo95SnIgInJ0FjEgWtmL3wVB79Q=
+
+Name: assets/.godot/imported/meshy_giska_Image_1.jpg-fb70a779ef3f3fb63
+ b5d02383698717d.etc2.ctex
+SHA1-Digest: bYMBXfcxrNXHDAgfX3YuD1wUi6I=
+
+Name: assets/.godot/imported/meshy_giska_Image_2.jpg-7813d9a1b3864b1d6
+ aae4a60e30dca95.etc2.ctex
+SHA1-Digest: bN5U+x9VlaIMfu1MM7AZmWt1sY4=
+
+Name: assets/.godot/imported/meshy_giska_texture_0.png-7daf5b72ea85756
+ 55fdac96bc4a3f370.ctex
+SHA1-Digest: Tse9oFgEhT15FqM9kjxQz1OAP7o=
+
+Name: assets/.godot/imported/meshy_giska_texture_0_metallic-texture_0_
+ roughness.png-89838041ffc48682d4c394580a6ec4ba.ctex
+SHA1-Digest: aKdUmM681u4FAKgV3Tcp2SqLhO0=
+
+Name: assets/.godot/imported/meshy_giska_texture_0_normal.png-cd1aff3a
+ a7c8045362ded7d081f5eebb.ctex
+SHA1-Digest: GCm1ka3cpToAssTlbGvZKV/1EJU=
+
+Name: assets/.godot/imported/meshy_haji.glb-00c1bf784f52e479b2ffda7386
+ 54dea0.scn
+SHA1-Digest: 4O3EiSEop+IKzBZYPR+HIQLmrMM=
+
+Name: assets/.godot/imported/meshy_haji_Image_0.jpg-7ed108e823252ce76f
+ 2cdd3cb5e7676b.etc2.ctex
+SHA1-Digest: tzPVYeFN2pq/XSXHKULDg+tA9PE=
+
+Name: assets/.godot/imported/meshy_haji_Image_1.jpg-3237734223cae590e3
+ 025b7bf53d80a6.etc2.ctex
+SHA1-Digest: W3v+AzGdW/kqMnlXiBVVa1qZmQE=
+
+Name: assets/.godot/imported/meshy_haji_Image_2.jpg-8818cd1b8a8bfd9df3
+ 576021d33663d7.etc2.ctex
+SHA1-Digest: 5l2LTDhNmJmuDgFo6cssZ+wlwJA=
+
+Name: assets/.godot/imported/meshy_ibu.glb-608fa9731993eb52dd86d86d0ad
+ a1f80.scn
+SHA1-Digest: wIj8s8Ha8lErdRKC2s377NQAEmE=
+
+Name: assets/.godot/imported/meshy_ibu_Image_0.jpg-4a0461a86ef7039f49c
+ 1afc64878fae2.etc2.ctex
+SHA1-Digest: VpZTAmZdWdSeGlS1RkLjymcmXyc=
+
+Name: assets/.godot/imported/meshy_ibu_Image_1.jpg-c5b332acc8d5cf89215
+ f6fcf1e2cc733.etc2.ctex
+SHA1-Digest: Ja/mkPuW8Q1l2FlhKjCd6Su/Vh4=
+
+Name: assets/.godot/imported/meshy_ibu_Image_2.jpg-6c0af70746fd61fea0e
+ 1105b42cece61.etc2.ctex
+SHA1-Digest: 9uWsycWn4JZ46Ek1mCe1n+7RbSg=
+
+Name: assets/.godot/imported/meshy_ibu_penjaga.glb-aa0bd5e5f8a48cc0cc5
+ 80f99c47b9afd.scn
+SHA1-Digest: 4mSQqzXNB9k4okg5bRN5eYI8ovI=
+
+Name: assets/.godot/imported/meshy_ibu_penjaga_texture_0.png-02613c68b
+ 5084c7b5a15856d3b2b224c.ctex
+SHA1-Digest: lRjHEmaH0lMLrXbYO8uvxp1mHFk=
+
+Name: assets/.godot/imported/meshy_ibu_penjaga_texture_0_metallic-text
+ ure_0_roughness.png-83e8bc36fe3b5ef9c5567b316fd48670.ctex
+SHA1-Digest: h9OIlZGqLE9/u/R3Ko7PDPXaCHY=
+
+Name: assets/.godot/imported/meshy_ibu_penjaga_texture_0_normal.png-2e
+ c0645248e19121896c97bccf9f6457.etc2.ctex
+SHA1-Digest: XTt+WpaIIaq6OjocahFZT/ZBz+4=
+
+Name: assets/.godot/imported/meshy_kantoran.glb-e5703d2bff03d624003e1a
+ eb0282cfdf.scn
+SHA1-Digest: z355nOwMnSg8UtrMOFGso38MgqA=
+
+Name: assets/.godot/imported/meshy_kantoran_Image_0.jpg-8ac0297c7b213d
+ 7991f33236b7ec9745.etc2.ctex
+SHA1-Digest: hvJMOeR8MtHKYyom+xbfGMpcK3Y=
+
+Name: assets/.godot/imported/meshy_kantoran_Image_1.jpg-75d23ed267fc3a
+ c4f54055c877062435.etc2.ctex
+SHA1-Digest: eyhiM5hrfuMw+I4ktSWR6eT4gOw=
+
+Name: assets/.godot/imported/meshy_kantoran_Image_2.jpg-0b01f315e6fc36
+ 4c5f1d05904da21bac.etc2.ctex
+SHA1-Digest: GUXgkT/aige8ECZgelgC9sMVNf4=
+
+Name: assets/.godot/imported/meshy_kurir.glb-4210f8e8cb1ed62d3711fee36
+ 1457dd5.scn
+SHA1-Digest: 4pduhzQdNB+8jc23iEuJ/mkFqYI=
+
+Name: assets/.godot/imported/meshy_kurir_Image_0.jpg-394a8cae8def04997
+ 6e3e0922183fd7b.etc2.ctex
+SHA1-Digest: yjUnVopBUlnJPanwVvr5UNd2a9w=
+
+Name: assets/.godot/imported/meshy_kurir_Image_1.jpg-7ea5419207ed5df73
+ 3b902f4ad4fc729.etc2.ctex
+SHA1-Digest: 2BPXr1f4ZFqIlbLRhGyvxBuMs+4=
+
+Name: assets/.godot/imported/meshy_kurir_Image_2.jpg-70b5eff2292d6e168
+ d143453d5219d34.etc2.ctex
+SHA1-Digest: ryi7RgoMF+H0qn6DnDFRXmwKATo=
+
+Name: assets/.godot/imported/meshy_nenek.glb-5574a8e272e65156f354a2a4a
+ 81fbf87.scn
+SHA1-Digest: +TiRVxTQAG4u7Up++0DbhraXR+0=
+
+Name: assets/.godot/imported/meshy_nenek_Image_0.jpg-c096c337b35723b11
+ 82c89621bd6f637.etc2.ctex
+SHA1-Digest: xk5IjriRoi4H/n3sqZHvQTep84A=
+
+Name: assets/.godot/imported/meshy_nenek_Image_1.jpg-bf6945cba2ac4e165
+ 7b663bd97f2c330.etc2.ctex
+SHA1-Digest: emRQjKxhmy0SL4b/iBvtNocT5M4=
+
+Name: assets/.godot/imported/meshy_nenek_Image_2.jpg-63348919f3d5f164f
+ a089f081438c735.etc2.ctex
+SHA1-Digest: SYX3YjDFxvqh765ED6jVkF7CyBo=
+
+Name: assets/.godot/imported/meshy_neo.glb-7542486d01bdb06f9076b90daa8
+ 56120.scn
+SHA1-Digest: UnEWgslCJ3xWEKM0a1to81P6ZUM=
+
+Name: assets/.godot/imported/meshy_neo_normal.png-5c6c4dadc4041c286632
+ e2b7f445b823.etc2.ctex
+SHA1-Digest: sowbX6HfRhRfG6qIzzSUEzKyVX4=
+
+Name: assets/.godot/imported/meshy_neo_texture_0.png-2b6a1f1ae0989658b
+ e82285bf99780e5.etc2.ctex
+SHA1-Digest: hPOo6dZVMj8E1i7wxl+cFD2QDeM=
+
+Name: assets/.godot/imported/meshy_neo_texture_0_metallic_roughness.pn
+ g-b87a093058a864ac37e13313bb0011ac.etc2.ctex
+SHA1-Digest: IrQ71nhy/GU1M9DzJRO7++jS1j4=
+
+Name: assets/.godot/imported/meshy_ojek.glb-2941ed065c73f2780df1d17143
+ c78daf.scn
+SHA1-Digest: 50+CVOmZKlJmwyVGXTR8dM+RLQ0=
+
+Name: assets/.godot/imported/meshy_ojek_Image_0.jpg-4b24d84765c528c012
+ 1b52f911c24ed3.etc2.ctex
+SHA1-Digest: u5aZcUgMwOBEzXeGIqMq+5eN4Gw=
+
+Name: assets/.godot/imported/meshy_ojek_Image_1.jpg-a88da51af684de45a1
+ 79d96372ddae1a.etc2.ctex
+SHA1-Digest: b91FDT7eoXjZKchxzuTvoPu4+SI=
+
+Name: assets/.godot/imported/meshy_ojek_Image_2.jpg-662e8c1f73a8fa2f88
+ 92e75e54965d20.etc2.ctex
+SHA1-Digest: QUdHsmw4MkZSL/L1SFgjiax8jts=
+
+Name: assets/.godot/imported/meshy_pak_rt.glb-9d9e0a2be2090e9e7575e23e
+ 3bf648c0.scn
+SHA1-Digest: hBuYU7IzkKgyv5focjSK1T1CH58=
+
+Name: assets/.godot/imported/meshy_pak_rt_Image_0.jpg-61ef120614dbc94e
+ 499bbddc865fac8b.ctex
+SHA1-Digest: YpLzPClhoXcVQotsky2JsWtEQ+Q=
+
+Name: assets/.godot/imported/meshy_pak_rt_Image_1.jpg-53c22a4ce772c504
+ 34b70c0a062f4b7b.ctex
+SHA1-Digest: GLQ/841e99VaYYoTIfj6Gj3HhXI=
+
+Name: assets/.godot/imported/meshy_pak_rt_Image_2.jpg-7bf924e0fe69ffc2
+ 5d2ef58bc3bbeef5.ctex
+SHA1-Digest: zI++TedmfzOKfw00pxo4DppRI4o=
+
+Name: assets/.godot/imported/meshy_pelajar.png-33165b62c549b23e4354f66
+ 4d78c556b.ctex
+SHA1-Digest: N8r7t5BrgN9zCqBDlzp0JynQY90=
+
+Name: assets/.godot/imported/meshy_pelajar_tekstur.glb-21b8c2c41634b0d
+ 4fbf66674c7409e02.scn
+SHA1-Digest: zJWDEfqYp9tNymI+CL4h/StNXRc=
+
+Name: assets/.godot/imported/meshy_pelajar_tekstur_normal.png-b5a8c84e
+ a4092b27ccb0462586c55c69.etc2.ctex
+SHA1-Digest: +GerOuMmXE+oyMTufhYfwk4C5vo=
+
+Name: assets/.godot/imported/meshy_pelajar_tekstur_texture_0.png-ea30c
+ a8c3e4ec11f106679573235e6e2.etc2.ctex
+SHA1-Digest: 3bznSYqI8/nQpY1/i7lTvDXNfXo=
+
+Name: assets/.godot/imported/meshy_pelajar_tekstur_texture_0_metallic_
+ roughness.png-554f38819610d830dcabdfc05d9d2683.etc2.ctex
+SHA1-Digest: +oGWuw0EW/Lp9GqtHFWEt8fx7rI=
+
+Name: assets/.godot/imported/meshy_petani.glb-f96b76e265456f450eac2db1
+ 093406e8.scn
+SHA1-Digest: xNIslQz6JYk179yDcZO/kY0Yl58=
+
+Name: assets/.godot/imported/meshy_petani_Image_0.jpg-d91c276a6845d809
+ 926432b6e1c07448.etc2.ctex
+SHA1-Digest: 578J/vLjm1rctb5tFZ2C9u5s0xM=
+
+Name: assets/.godot/imported/meshy_petani_Image_1.jpg-ecb82e92289244f0
+ 5c279cc03d7a62e0.etc2.ctex
+SHA1-Digest: oqWUBpwT7jEwGScnf+2G3136gI0=
+
+Name: assets/.godot/imported/meshy_petani_Image_2.jpg-bb87eee582710e82
+ dc455cf4c827c127.etc2.ctex
+SHA1-Digest: C4AuxWzlOHTnHq1YTnZM9HN9i3c=
+
+Name: assets/.godot/imported/meshy_preman.glb-e810a74491dd79a8276f8cf0
+ 3aee3019.scn
+SHA1-Digest: soSv4eI7GQyf42/lJb9so5nl2pI=
+
+Name: assets/.godot/imported/meshy_preman_texture_0.png-18446f912e809b
+ f2fb765a93319602e4.etc2.ctex
+SHA1-Digest: x1LEVfq493+4FezPYoajZw9pGcg=
+
+Name: assets/.godot/imported/meshy_preman_texture_0_metallic-texture_0
+ _roughness.png-2e16f151382f6c6ee835e351e86ed43a.etc2.ctex
+SHA1-Digest: FpX5pGmIeYQFWOMvvJ6gvrhB9wY=
+
+Name: assets/.godot/imported/meshy_preman_texture_0_normal.png-5d3414c
+ 459703704a8f7f6b6baeae990.etc2.ctex
+SHA1-Digest: 0LJ2IjhxjCIbsadIPibxA+karGU=
+
+Name: assets/.godot/imported/meshy_santri_hitam.glb-577a51d79d8a4f895c
+ 0eafd8c98d83fb.scn
+SHA1-Digest: gTV350c1OAryOIhxjqUnnohWBrA=
+
+Name: assets/.godot/imported/meshy_santri_hitam_Image_0.jpg-556161b70b
+ 3669a785826ce1b2fc28b6.etc2.ctex
+SHA1-Digest: ihjOw7hM1rbyzTaLFL787xln+7k=
+
+Name: assets/.godot/imported/meshy_santri_hitam_Image_1.jpg-3897ac4466
+ b3810fbc97657103b35ff6.etc2.ctex
+SHA1-Digest: vOkCZ0F/7afQxPEy1fHaS2J0YWs=
+
+Name: assets/.godot/imported/meshy_santri_hitam_Image_2.jpg-7aa523e801
+ ba5c2a8ce6454f1383a583.etc2.ctex
+SHA1-Digest: 3JtE7kPwnXhvO7ih9w1DjnGnYdg=
+
+Name: assets/.godot/imported/meshy_santri_putih.glb-5ea3f929b786248793
+ b1a6ec4796f5cc.scn
+SHA1-Digest: hucULUsAvpxJYUUMNlCziLsk0NQ=
+
+Name: assets/.godot/imported/meshy_santri_putih_Image_0.jpg-bab15d7991
+ f194286815def73c6ba22c.etc2.ctex
+SHA1-Digest: DcIU/UqluAwycetYsu4y1VkJyhU=
+
+Name: assets/.godot/imported/meshy_santri_putih_Image_1.jpg-ddfd7c4fa2
+ a3b03002b7e69baefb2210.etc2.ctex
+SHA1-Digest: SLgO249rWcw1Hi5jWKof8VxSXEI=
+
+Name: assets/.godot/imported/meshy_santri_putih_Image_2.jpg-ff82150571
+ 1d94e72d3af65f6d0a43cc.etc2.ctex
+SHA1-Digest: 9ZaxD6W1oySA++1ZkvQOpGze7FA=
+
+Name: assets/.godot/imported/meshy_siswi.glb-f2503cdd24bbb03e7cb1aae85
+ fb2c313.scn
+SHA1-Digest: B6lLMjU5PIiY9kBESqkKg1vmtKs=
+
+Name: assets/.godot/imported/meshy_siswi_Image_0.jpg-52a79ed99a9800f5d
+ eb91b9386896e3d.etc2.ctex
+SHA1-Digest: 7Xy9FDXCDN0QSP4vjydbMex1xeI=
+
+Name: assets/.godot/imported/meshy_siswi_Image_1.jpg-2d6d2e56d758cce6f
+ dea8a495d40e0c8.etc2.ctex
+SHA1-Digest: 9FbErpM3r4k8q4jLwZhVM4m07a8=
+
+Name: assets/.godot/imported/meshy_siswi_Image_2.jpg-45981edc958ec9324
+ 9b0a9b94ddfa998.etc2.ctex
+SHA1-Digest: hWQ9t8CPpPmK22IIx+2/dr3BWnE=
+
+Name: assets/.godot/imported/meshy_tukang.glb-bb294ace6f27655509463945
+ 385d64ed.scn
+SHA1-Digest: /aiK+meYEAVgdOjc9YSwNjUX1CQ=
+
+Name: assets/.godot/imported/meshy_tukang_Image_0.jpg-22bc746cef114da4
+ 2cdfeb9274f6e6a8.etc2.ctex
+SHA1-Digest: 9zxPFSN6uBQyoi+ro1ORs8iF2ow=
+
+Name: assets/.godot/imported/meshy_tukang_Image_1.jpg-5bbd87970a4ca2bc
+ 12a26e4886b51c99.etc2.ctex
+SHA1-Digest: RmPnuyd7uprLArILOppHsq5hVOY=
+
+Name: assets/.godot/imported/meshy_tukang_Image_2.jpg-7726726ab1bdd93d
+ b2b6632a0c168c2f.etc2.ctex
+SHA1-Digest: SRyS4Bez5+Ho3Vw0NAFhAMKC/1M=
+
+Name: assets/.godot/imported/meshy_ujang.glb-72afd73885db2fb14a93a8a26
+ 6670f92.scn
+SHA1-Digest: MAiibktS4zpXUU6lw5bnilK53wM=
+
+Name: assets/.godot/imported/meshy_ujang_Image_0.jpg-dde97784aa02607c1
+ e81da9c1c502d07.ctex
+SHA1-Digest: XZ0E6SNi9Xqvn0er8n38n/ZlnHs=
+
+Name: assets/.godot/imported/meshy_ujang_Image_1.jpg-02d7c3c0edb5fbb82
+ 2dbd50ea7359f8e.ctex
+SHA1-Digest: w6k1r28HUtcQ2RwJFdBS/e2e2Ng=
+
+Name: assets/.godot/imported/meshy_ujang_Image_2.jpg-a3226c413fdb67ae5
+ 87ed4e2fae3df47.ctex
+SHA1-Digest: gKkS05MO6pHShlGf4Rtvp2HGatI=
+
+Name: assets/.godot/imported/mi_goreng.png-99ea9f860fcfcd293f808b5a33c
+ f0721.ctex
+SHA1-Digest: 65y2zNLaFIVeWDjNhtdedQsyeDg=
+
+Name: assets/.godot/imported/mi_rebus.png-6f7e95ef4b73376d8118c884033b
+ ef75.ctex
+SHA1-Digest: FoqZ2cOW1uCz2Bpvy3XoOUIHrF8=
+
+Name: assets/.godot/imported/minuman_energi.png-0306138b15634c3522f9e2
+ 51d255f214.ctex
+SHA1-Digest: IkGtSPuLaAIll4JXwaGsHzS94fw=
+
+Name: assets/.godot/imported/minyak_goreng.png-7ae141e3b8dc9da2f5e7cb0
+ 1a542827f.ctex
+SHA1-Digest: gKO9MSNFJi6DpnfXr80/eP+DqjE=
+
+Name: assets/.godot/imported/misi.svg-59a908032f75b033cd5a830af8bbaacc
+ .ctex
+SHA1-Digest: agexxwsbIpJlUhnZUmLsseq6RUc=
+
+Name: assets/.godot/imported/misran.png-e995336146c679696c966978676662
+ bb.ctex
+SHA1-Digest: anpDzm+LhLlETxoJPU/S5M8d0XM=
+
+Name: assets/.godot/imported/mobil.glb-d50369bf271592186c28d44856d51fc
+ 0.scn
+SHA1-Digest: 4LxdHrhzkkfIvjlREm3ZOunICoE=
+
+Name: assets/.godot/imported/mobil_0.jpg-e512d226a9f4076f54d17c037b5dc
+ b3c.ctex
+SHA1-Digest: 8Vm6SfqHtsEiIJsKljnm5ELQ8+4=
+
+Name: assets/.godot/imported/mobil_1.jpg-4a13710128564e68551cf38151a0e
+ 5b0.ctex
+SHA1-Digest: xWIxQnv4CPZ6ZnD5L7SKhGaC7i8=
+
+Name: assets/.godot/imported/mobil_2.jpg-88cb11a715530a06d70c8428c37fd
+ 301.ctex
+SHA1-Digest: shaz8rbOSMMjD1TwnwC/v7WRNKg=
+
+Name: assets/.godot/imported/mobil_bak.glb-030095c5c33a78c0b2207c8e83a
+ ba373.scn
+SHA1-Digest: V8psNN6e4mAHrCP34iMjL+X0gcU=
+
+Name: assets/.godot/imported/mobil_bak_0.jpg-06a7c81b1cebb33ad51e60678
+ 7c242e8.ctex
+SHA1-Digest: PNNuTKDxe/qeIAFu3Dw4fZC8C80=
+
+Name: assets/.godot/imported/mobil_bak_1.jpg-bedb5ae98ec13d439d98dbbe1
+ 6855dd2.ctex
+SHA1-Digest: XzN6EAp9eKgItS2NOV5c4QfORts=
+
+Name: assets/.godot/imported/mobil_bak_2.jpg-2c84b9ce5f19cea2053ef34bc
+ a9a490d.ctex
+SHA1-Digest: SWXZzih8IApyTkUmGPvyXMKEVZA=
+
+Name: assets/.godot/imported/mobil_datang.wav-b477e95e791a6579bfadba51
+ 71ae0c32.sample
+SHA1-Digest: hOhLpJhdpf1mpPcjIZr+1UpQoBc=
+
+Name: assets/.godot/imported/mobil_lewat.ogg-d02dfd9a56cd0e2458f181021
+ 5cc65ca.oggvorbisstr
+SHA1-Digest: rCDOVGVR9VrMTroCNvM2Y6aVZYw=
+
+Name: assets/.godot/imported/mobil_pergi.wav-4aeee948db43e0989ce3a1f6a
+ 71f3299.sample
+SHA1-Digest: U646JdK11A5nw6EYzMmbG0AJbL0=
+
+Name: assets/.godot/imported/motor.glb-8a7c8f540f175f44ddaf415a29252ac
+ 6.scn
+SHA1-Digest: My0mzB50V1ZAU3hke/03U+lSrWc=
+
+Name: assets/.godot/imported/motor.jpg-4944ad9b2f93c2d57170e122377ff60
+ 9.ctex
+SHA1-Digest: SWbQxztJPy4G+znvbv6t2qwdAXc=
+
+Name: assets/.godot/imported/motor_0.jpg-3e60b35dbf89f7d4814f03bbabf13
+ 6f4.ctex
+SHA1-Digest: CBidn1OymJ9wgqUzNVNGEUtKwwE=
+
+Name: assets/.godot/imported/motor_1.jpg-8b304a4694dfc1bbdf73ea93a442a
+ c8f.ctex
+SHA1-Digest: awo5DW96s014Tx8DXhZHzUvihuo=
+
+Name: assets/.godot/imported/motor_2.jpg-91f134d57417490a61ff0f33f1cb8
+ c66.ctex
+SHA1-Digest: 4iCQETrWhF/DrS5ok96HVsGp8wU=
+
+Name: assets/.godot/imported/motor_lewat.ogg-426b717cf36d2fcff8059949b
+ 9f93125.oggvorbisstr
+SHA1-Digest: K8sn8WTrg1LzdAr/1ot/kjnNBmc=
+
+Name: assets/.godot/imported/motor_milik.glb-c947c3e8ac410cf98d8e4af8a
+ 676d147.scn
+SHA1-Digest: 6QwRwMT2m3VGNakwz0uF/ja4AgA=
+
+Name: assets/.godot/imported/motor_milik_0.jpg-a46875147d784d08a6408e3
+ e800cf4f1.ctex
+SHA1-Digest: opGtnXo0g1V8DaFWwjUq65W1vnw=
+
+Name: assets/.godot/imported/motor_milik_1.jpg-453b37312d922326a260133
+ 7caad52b4.ctex
+SHA1-Digest: 8TlToBMVTIzww+SuT8qUYNRUKPk=
+
+Name: assets/.godot/imported/motor_milik_2.jpg-913cda9cf78784cae5b8818
+ 30d2327d6.ctex
+SHA1-Digest: 2uG2R+RFRQImABn5MsL5tO7gG/Y=
+
+Name: assets/.godot/imported/motor_misran.glb-c5dbbf9dcfef83d17ca596f3
+ f41c0e40.scn
+SHA1-Digest: nGDyBjAuiIkTSQkHAL3lfdfLH/8=
+
+Name: assets/.godot/imported/motor_misran_0.jpg-49448688c7d719b748a7b7
+ 3dc26c4bac.ctex
+SHA1-Digest: Y4ecMLaa8C0091OEtt7hdpVWei0=
+
+Name: assets/.godot/imported/motor_misran_1.jpg-358a820775fe6fbfc0a985
+ 22e19ff924.ctex
+SHA1-Digest: 9NFyD0aDjOiCrx61y3t6Qml7/+s=
+
+Name: assets/.godot/imported/motor_misran_2.jpg-9dc42238fc8aae555c1e09
+ d49f44df46.ctex
+SHA1-Digest: 5iy8xfIeg5cKLTFEcRQLOaq4fgU=
+
+Name: assets/.godot/imported/mujair.png-be8889e580c8fac95f454b260c9899
+ bf.ctex
+SHA1-Digest: N3Id8ZBAmCHE3aLfX5JQvGOzP/o=
+
+Name: assets/.godot/imported/mujair.svg-6cad2742adeab1fdd399293dd82c9f
+ 09.ctex
+SHA1-Digest: SGCMK54kvmueHtuu3dTsnLDwOZM=
+
+Name: assets/.godot/imported/musik_latar_1.mp3-f44e52079400da04154d9d4
+ 70c1b287f.mp3str
+SHA1-Digest: 00jUCaL79Hn7Kz885XVdsW2xcXQ=
+
+Name: assets/.godot/imported/musik_latar_2.mp3-748db53782a9882aa075c44
+ ab8c61a2f.mp3str
+SHA1-Digest: Lutui+9OOwWIUzxm1TRSUncJ05Q=
+
+Name: assets/.godot/imported/musik_latar_3.mp3-508f80210183cc1e4c0edc6
+ 88490c671.mp3str
+SHA1-Digest: zgOh48nzU/TaJHC/vzLrzyQYnvk=
+
+Name: assets/.godot/imported/musik_latar_4.mp3-b2a6f5624f5c73c70116dda
+ 08a911a75.mp3str
+SHA1-Digest: itFbXEkuft741GcUT4FDSe/4sfo=
+
+Name: assets/.godot/imported/musik_malam.mp3-dee3fff17690536d53b62fade
+ 998184b.mp3str
+SHA1-Digest: ajo5oGWhhS9fY15E69Xid1V8FbY=
+
+Name: assets/.godot/imported/musik_menu.mp3-345c620cbc9236288a3d9c9675
+ 8f4c6d.mp3str
+SHA1-Digest: M7ekDWUjblejDp37YarU2GKEfQg=
+
+Name: assets/.godot/imported/musik_pamit.mp3-dec0b51de789784615f4e3409
+ 12b0463.mp3str
+SHA1-Digest: Cek5Erwzy1+6eXXH7hy7CmJmlgM=
+
+Name: assets/.godot/imported/neo_meong_1.ogg-9322834b3f377f07de52f3938
+ a74c8be.oggvorbisstr
+SHA1-Digest: reYuNwzXEvIa7yBCsWYM5dmBheg=
+
+Name: assets/.godot/imported/neo_meong_2.ogg-8fe87a49ac52b7eea9cc0de77
+ 9a4ba45.oggvorbisstr
+SHA1-Digest: ipSLNGkahgIZox6gPnhUlHzq+HA=
+
+Name: assets/.godot/imported/neo_meong_3.ogg-3d7c40e399dd6d1528e936db8
+ 8d4ba90.oggvorbisstr
+SHA1-Digest: 5hhJpI2LhOnVpIH2kq1V/vR1MUk=
+
+Name: assets/.godot/imported/nila.png-ac9c4678f0f6cdb56cce761b2e9c46e5
+ .ctex
+SHA1-Digest: sSQOjWKNJ0C2wohIrpfopzUTevQ=
+
+Name: assets/.godot/imported/nila.svg-d980f9fe6425de7cdc3661e48720052e
+ .ctex
+SHA1-Digest: fgHq6XL+FiBvPB3R7NYyhuQmoL4=
+
+Name: assets/.godot/imported/obat.png-1b251dd73150be695bfe6e15dc9d191e
+ .ctex
+SHA1-Digest: Javsr3x7JD3bn5yeEHKFB4pThYQ=
+
+Name: assets/.godot/imported/ojek.svg-62298110c497805bbb9b01e26de5a276
+ .ctex
+SHA1-Digest: Y0800FLC8xzkID0gqx+4wB+hpsE=
+
+Name: assets/.godot/imported/panduan.svg-e9ad72d85cf633a0e0118e19a2139
+ 8de.ctex
+SHA1-Digest: HxJSmtC3aotEZRueZ5SwDO14txM=
+
+Name: assets/.godot/imported/papan.svg-efc20d9340159859a858fb3ffbcd432
+ e.ctex
+SHA1-Digest: LtH0fSdJJ7ohPME+6hxmq8G3lJk=
+
+Name: assets/.godot/imported/payung_merah.glb-d992d92890aeae14e4ae257b
+ 47dcc4ea.scn
+SHA1-Digest: rp4ZLQMZf6HkSlKN6Sb2JtEjJ1w=
+
+Name: assets/.godot/imported/payung_merah_0.jpg-79710656072788864c828d
+ 2efc6ccb3b.etc2.ctex
+SHA1-Digest: 6w8KMlqgi7Sok93FOPdxV7arLio=
+
+Name: assets/.godot/imported/payung_merah_1.jpg-b6652a244d1c07d84905a9
+ dc2a69ea89.etc2.ctex
+SHA1-Digest: md5toWD6YcU7Xee2K+hqd5b9v5Q=
+
+Name: assets/.godot/imported/payung_merah_2.jpg-fcdbb5bc506c08c1ffbede
+ d859d52ca2.etc2.ctex
+SHA1-Digest: 9XFOLc8VSEFMizkm3+PmiBYsiZs=
+
+Name: assets/.godot/imported/pelanggan_anak.png-3b04559d349e67472c6a9e
+ 1a35d891c5.ctex
+SHA1-Digest: tFJYF7HIYB0i2WwEAJJwrRxPH2Q=
+
+Name: assets/.godot/imported/pelanggan_ibu_rumah_tangga.png-542ccfdd2d
+ 1b8983471be7dae96c0bd6.ctex
+SHA1-Digest: hG1D9zoH7GyxqW7qMYHoQQ3Q6H0=
+
+Name: assets/.godot/imported/pelanggan_kantoran.png-6384d6194d7ff29206
+ 9d3663fff3a215.ctex
+SHA1-Digest: OHE9JX1mCW8W7IBXH/cbvQ48uCo=
+
+Name: assets/.godot/imported/pelanggan_ojek.png-a6b8e32807848a37538799
+ 51848fe1d5.ctex
+SHA1-Digest: yszzsKUXoOqPcjxm7f6K5Xmu0gc=
+
+Name: assets/.godot/imported/pelanggan_pelajar.png-fa5b3b9caa4504a89e7
+ fe604feff3e35.ctex
+SHA1-Digest: SF70YgXq+EtP4Ps2U4TXLhgxb3k=
+
+Name: assets/.godot/imported/penjaga_bapak_diam.png-b81550da1bafeba5e6
+ 0d5e5c034f4b51.ctex
+SHA1-Digest: ynUap3JX31Ea3XpbAmXDto2rTN4=
+
+Name: assets/.godot/imported/penjaga_bapak_hitung_uang.png-023ebc83905
+ dc8fe71d0b1a035fc796e.ctex
+SHA1-Digest: +ehw1OYExJwKhB8kSmBNKlQt4fw=
+
+Name: assets/.godot/imported/penjaga_bapak_melayani.png-2c344fb60503ea
+ ad3b96a464d44a7e71.ctex
+SHA1-Digest: oqLJKK7eyzutzbOptJFbRjiNo9Y=
+
+Name: assets/.godot/imported/penjaga_ibu_diam.png-d2f37a668563dafce85f
+ 6871cf6f86cf.ctex
+SHA1-Digest: OvvYuDti7Jud6zhlnBYmqYGYa7A=
+
+Name: assets/.godot/imported/penjaga_ibu_hitung_uang.png-73ce30e9f50c1
+ c41990dbe6c1183b89a.ctex
+SHA1-Digest: qoyrXI2o1LuxTePG6CBzhNVExTY=
+
+Name: assets/.godot/imported/penjaga_ibu_melayani.png-1f0a9345a14e4201
+ 35dbfee08d080c59.ctex
+SHA1-Digest: v54Wji53tLeBDVIQI2VMPAAVWVY=
+
+Name: assets/.godot/imported/permen.png-53f1d0ff0b969957d0866d0295dcd3
+ a6.ctex
+SHA1-Digest: oclVvf4OWbnsffhijFnw3AuPNlA=
+
+Name: assets/.godot/imported/peta.svg-49ee803e5d622913b7622cea0c58b8cc
+ .ctex
+SHA1-Digest: 1KiZGtSYpgf+Q3ZAEd6MrMBGPGU=
+
+Name: assets/.godot/imported/peta_desa.png-ce30fb7e5a12f91e9dd53f3f51a
+ d8dca.ctex
+SHA1-Digest: jjImHxy7k3Wc/0M0KOUPLMTMPpY=
+
+Name: assets/.godot/imported/peta_rak.png-1312c94ebd0885d126ec65fd4861
+ ccb5.ctex
+SHA1-Digest: YJ0xa+XKBSmZ75TWADh/Kjw1kio=
+
+Name: assets/.godot/imported/petir.ogg-8d291306d45ff267084d7f31eb7666c
+ c.oggvorbisstr
+SHA1-Digest: aO0pup7H2R1xWwiTKNAIfbteJgU=
+
+Name: assets/.godot/imported/petir_2.ogg-4bb582bf0aad133619ffc0b9442a2
+ b4a.oggvorbisstr
+SHA1-Digest: rl9UzkqTl0R9cotFQFWB7GDe7AQ=
+
+Name: assets/.godot/imported/petir_3.ogg-56980fd506b115cffda224aec1efa
+ 109.oggvorbisstr
+SHA1-Digest: zmdXz8VvhntATB9GKSI92ewMVB8=
+
+Name: assets/.godot/imported/promosi.png-68998be49f03108e84ae9fb8af973
+ c8e.ctex
+SHA1-Digest: iG8O0IiPlmb0hoMba+73f21Xg7E=
+
+Name: assets/.godot/imported/promosi.svg-dcc2a4c4050dec6aaec3376b5a2f8
+ 1f7.ctex
+SHA1-Digest: YWfOBblmU7GpnZU5qmwitpEmxRg=
+
+Name: assets/.godot/imported/qris.glb-7d3466fca38146a8ed26fa9ff407b04f
+ .scn
+SHA1-Digest: Kh96Q0ZmzHIAql0/exSIPA2fiQY=
+
+Name: assets/.godot/imported/qris.png-f5576dd8e1f82fccdd4f1a1ee80f987a
+ .ctex
+SHA1-Digest: TsOBegFEYm1abwHar2MlBLRZh2w=
+
+Name: assets/.godot/imported/qris.svg-3ff7df6e535c7bf5bf290249c94716ad
+ .ctex
+SHA1-Digest: B8sq89402rVuvZh19wCCLdCiqw0=
+
+Name: assets/.godot/imported/qris_0.jpg-1da2954adf1c320d344a7fd167c54c
+ b4.etc2.ctex
+SHA1-Digest: HjNLSQdm8cGrBDMxx1t/CIUmyC0=
+
+Name: assets/.godot/imported/qris_1.jpg-cbe9f97dad0c6a61beae90bd456e01
+ ae.etc2.ctex
+SHA1-Digest: fe84Gk/DQayQ88jj74Y0ygCrCsM=
+
+Name: assets/.godot/imported/qris_2.jpg-ae7fa80244aecb5e3475fbc5723161
+ 71.etc2.ctex
+SHA1-Digest: 0sHf9rOP6AQGUHumELOSJa7EmN4=
+
+Name: assets/.godot/imported/radio.glb-35a8a94de7f4d765611ff67598037a2
+ e.scn
+SHA1-Digest: s4B/R5oOVwDp+fLHtUDhwboP0yM=
+
+Name: assets/.godot/imported/radio.png-779f0dcadcf3ec7379b9e6503d6a647
+ 2.ctex
+SHA1-Digest: hYMRilmXFdsDwpnRp1LcfQV2ndM=
+
+Name: assets/.godot/imported/radio.svg-476e37c4fc8bb72b8332c1906c0d15e
+ f.ctex
+SHA1-Digest: w3xyPmbKcuzVB8y/dqOS7PpWDac=
+
+Name: assets/.godot/imported/radio_0.jpg-ddcfb759033621d4a887333e38573
+ e4d.etc2.ctex
+SHA1-Digest: WyHry/C2O9MVVsOiQzD7YGhydwc=
+
+Name: assets/.godot/imported/radio_1.jpg-54cc1331c6494b01afb9913abe7e8
+ 282.etc2.ctex
+SHA1-Digest: C3RNlvy+5g+MAogN7IqUqIeOPyA=
+
+Name: assets/.godot/imported/radio_2.jpg-75d49eff201f4d7909b103f6ba045
+ 6c5.etc2.ctex
+SHA1-Digest: bC5y1nqd2dt5eq62GGhpJToUoGs=
+
+Name: assets/.godot/imported/rak_penuh.png-2062ab0023507c7c782aa9eb62d
+ 97007.ctex
+SHA1-Digest: /jHon/ZlLk9DOm3TK+pwlnGkYvY=
+
+Name: assets/.godot/imported/rak_penuh_malam.png-7b919340bd3e66419d998
+ 338ff8f43fe.ctex
+SHA1-Digest: 9bypgATlkiDMwSBu+Nc7KW74/Uk=
+
+Name: assets/.godot/imported/rak_setengah.png-b0607841e74621ba3aa4193b
+ 24d08531.ctex
+SHA1-Digest: O3Bjyakwm2UQqwJdG8kXGckG0TY=
+
+Name: assets/.godot/imported/rak_setengah_malam.png-267cbd26ca934342c7
+ 014edaa91403c6.ctex
+SHA1-Digest: 9AQsQNIyS/MwuZ/Pp0FqpenXe+Y=
+
+Name: assets/.godot/imported/rekap.png-9bec1b940cc959cae326c6e26ca9657
+ 4.ctex
+SHA1-Digest: UTv1Aqwe8OLs+fSZKd38HyAW4Gg=
+
+Name: assets/.godot/imported/rengginang.png-53db7a01d4c0bd4a9be817158e
+ 63384f.ctex
+SHA1-Digest: DgCBy+PrgNGYmGRMe2WVT/DLYp0=
+
+Name: assets/.godot/imported/renovasi.svg-32bef1c9422417f33e1d5badf342
+ 6611.ctex
+SHA1-Digest: 6XUARfxIrjL8wDwgMiSsNarzNcM=
+
+Name: assets/.godot/imported/rokok.png-ec1694dc120b11264a03eb68eb820d2
+ e.ctex
+SHA1-Digest: eEpSKT1c9fN36zxcrstmQwXHCgU=
+
+Name: assets/.godot/imported/ronda_malam.png-a9ef4fee174195839befbaa9a
+ 05d4814.ctex
+SHA1-Digest: Ro8AYdj4j20+BsQCNB2f176W1BY=
+
+Name: assets/.godot/imported/roti.png-7cb0917f6eeaa4818c2559323f198ffa
+ .ctex
+SHA1-Digest: uY0pHrGSdWq4Uto0Zblq+tKx4Hg=
+
+Name: assets/.godot/imported/sabun.png-860938464b295c81a31841d58bfcf3d
+ 2.ctex
+SHA1-Digest: AWvLr6m34QvYOSHDA8IE8CWGqvo=
+
+Name: assets/.godot/imported/sachet.png-471b623229a14cc32cc6113d56136f
+ ef.ctex
+SHA1-Digest: CtaVYMzTe0ya6fdY3xc+AkIiDPI=
+
+Name: assets/.godot/imported/sawo.png-60a3b7653b3796e3dea4fa22a049f6e9
+ .ctex
+SHA1-Digest: ND5IhFv1cXx9LYKNEOQBmsAefOs=
+
+Name: assets/.godot/imported/sawo.svg-cbed625be841c37b8041e378f3d4c124
+ .ctex
+SHA1-Digest: Iet+WlSqyD7k5JVTkRbw1Azhf2k=
+
+Name: assets/.godot/imported/sayur.png-d7659b0aa09bcad3665647eede999ec
+ f.ctex
+SHA1-Digest: oHf3Hb9jUvv/H4N0yj00PiQgsN8=
+
+Name: assets/.godot/imported/siluet.png-3b3f77a072bb6c65cb7127a443cf54
+ c1.ctex
+SHA1-Digest: 7VUjkbH/bUwrt/p+pFUu0/uhsjA=
+
+Name: assets/.godot/imported/sirup.png-6228297aa6cc77c9f82ea41834a26d1
+ e.ctex
+SHA1-Digest: pDBjiXPfFzBkxGM0hVIC/MoCzWQ=
+
+Name: assets/.godot/imported/soda.png-2178859bf5e8861655c361b5087ae6db
+ .ctex
+SHA1-Digest: f2SK+o9BayMuUgspPUVAlxYUrvE=
+
+Name: assets/.godot/imported/spanduk.png-28293b8a96a89688b7fd99ea3ae02
+ a31.ctex
+SHA1-Digest: tbWEjFYDgVgLNfT/yjbMeQjLSY8=
+
+Name: assets/.godot/imported/spanduk.svg-1784b34df4a667a1f20a5dcea7780
+ 1ac.ctex
+SHA1-Digest: Zx0NCAn71zfOwJ4MVqrnFB+Zzh0=
+
+Name: assets/.godot/imported/stok.png-d3c64c25d6d2061b0ffb757dd07b3e94
+ .ctex
+SHA1-Digest: V+COLRNNi+Pu5syiEgdhzXoXbMs=
+
+Name: assets/.godot/imported/susu_kotak.png-71bad8c250001f5cef0e448bf7
+ d55503.ctex
+SHA1-Digest: nWbagapiXgBWJe/4QyJtKFryKxY=
+
+Name: assets/.godot/imported/tabrakan.ogg-778f363a8dfa73b5c04f066ac695
+ 9cf2.oggvorbisstr
+SHA1-Digest: rJ7Al+l3VUtEYlRByukRe8BJSZc=
+
+Name: assets/.godot/imported/takbiran.mp3-ff5e4117f56d1785c79e3975d6dd
+ f036.mp3str
+SHA1-Digest: 9Gi8/Ezpwwp1veat3aLv8UicBZU=
+
+Name: assets/.godot/imported/tangan_tunjuk.svg-20575d86c84a7f8fa13944d
+ 9c6b38950.ctex
+SHA1-Digest: bQJywo8SLixpyvuqFmRDthYtoVc=
+
+Name: assets/.godot/imported/tas.svg-d2c232fed23ffbb9b61a2c5696bcfa1a.
+ ctex
+SHA1-Digest: 4pj7cVDR2YZZ/fTngkIFL+CgiRw=
+
+Name: assets/.godot/imported/teh_botol.png-95cce7e516335fdbd17cf9857dc
+ e7a19.ctex
+SHA1-Digest: 5jY7qZ0GouThAn8eabMcMkogh28=
+
+Name: assets/.godot/imported/telur.png-5947d4342b58f2c7018d6b60d36639d
+ 2.ctex
+SHA1-Digest: pfMqCPLpG8Q384tw2mrXgl0Zkis=
+
+Name: assets/.godot/imported/token_listrik.png-ae6e0c6e0d0918402bd65c4
+ 4a7f423b7.ctex
+SHA1-Digest: RELmCQ79VK+80Gcm6EwFWmw6778=
+
+Name: assets/.godot/imported/toko.svg-deb2ba46afbdbba02910005df35cb82c
+ .ctex
+SHA1-Digest: rvzdYusNuWTkhvNVe+h5EhfFkuY=
+
+Name: assets/.godot/imported/tv_warung.glb-18d4bac2bbf3b42f9559ebba485
+ 7e2af.scn
+SHA1-Digest: q6VpYSzm/yGuUVcUTTaBpNy17tg=
+
+Name: assets/.godot/imported/tv_warung.svg-571a783014904d6a7797f1f2809
+ 25b95.ctex
+SHA1-Digest: 3sduHtEtzB+yMfmjTN3teSIy6cY=
+
+Name: assets/.godot/imported/tv_warung_0.jpg-896f689994525f7a87441916e
+ bffcaa6.ctex
+SHA1-Digest: SC5CGnHv/m73HPUahBhGkuoA7tg=
+
+Name: assets/.godot/imported/tv_warung_1.jpg-0cefea47f35de7efc9cfe9659
+ 7939490.ctex
+SHA1-Digest: x4EShJ3qxKitvhskhc2126YbgJo=
+
+Name: assets/.godot/imported/tv_warung_2.jpg-e4e6d7cececab050a6ad556a1
+ 574ad28.ctex
+SHA1-Digest: PZxcul7QEYQne5sZ3H5QREa/oX0=
+
+Name: assets/.godot/imported/ulasan.svg-16dd761ba1d794a08400965d45fd08
+ a6.ctex
+SHA1-Digest: /V67E45U+AciM//VpsdlaagoWYk=
+
+Name: assets/.godot/imported/upgrade.png-429c213c175ee70a3dbab025a1c9f
+ e82.ctex
+SHA1-Digest: ojh3kH8GnjriqZw1WPZrZtTTXhg=
+
+Name: assets/.godot/imported/wader.png-1c2210eaa69b5e27c2ae11a01e1afba
+ 5.ctex
+SHA1-Digest: pvzZcCtYdotljAT2xBBHDMkrFKI=
+
+Name: assets/.godot/imported/wader.svg-02557a9bd2093e80d7748fd4a455dae
+ 0.ctex
+SHA1-Digest: meGiMtKjtWs0Czg8GS2yN2v3wG8=
+
+Name: assets/.godot/imported/warga.png-e9053d4a7351c3dec85391b25d6cda7
+ 1.ctex
+SHA1-Digest: Arh2F2yHJgx9aML/zpZ/QLulhEo=
+
+Name: assets/.godot/imported/warga_anak.png-91627d1d8abf004249fcf4cfb7
+ 4a7a41.ctex
+SHA1-Digest: wTyReQmGW9ZqDwzzYVNpQMUOupw=
+
+Name: assets/.godot/imported/warga_bank.svg-778397219615aeed3b0f8be3c4
+ 5f51b6.ctex
+SHA1-Digest: Z2g8MeR7Zy/d+6J077E2y2GWqD8=
+
+Name: assets/.godot/imported/warga_giska.png-e6e1ab3515946afd9edcf9b20
+ 468eeff.ctex
+SHA1-Digest: Y0HwvYWcEKkfZ3iy/GVcO+frQ0c=
+
+Name: assets/.godot/imported/warga_ibu_rumah_tangga.png-5a16d7b64ca87c
+ 860b5153403f01a482.ctex
+SHA1-Digest: sJ4l9e6sona+32VbajkMhWNMydc=
+
+Name: assets/.godot/imported/warga_kantoran.png-32f8c304923181c91f6b23
+ 33e5ff48e7.ctex
+SHA1-Digest: zk0eopNR49pSFX7BVJmCYqJzteM=
+
+Name: assets/.godot/imported/warga_kurir.png-d959dc3b25740c58e111b5c57
+ 6ef82e0.ctex
+SHA1-Digest: 322QhBuMAmqvbQNvQ4eTfwouhwM=
+
+Name: assets/.godot/imported/warga_nenek.png-575d0e3c3791b08b421435938
+ bd79566.ctex
+SHA1-Digest: XO0nqorVRFWMmZhKRXHPVXdxnnc=
+
+Name: assets/.godot/imported/warga_ojek.png-97c22bb07b4ac6b50f0e1485c2
+ f7574c.ctex
+SHA1-Digest: t4AQbko8HTD65LfZYTKzHO8DGZM=
+
+Name: assets/.godot/imported/warga_pak_rt.png-7d3ab19955dc96e7b7766dce
+ d87671d2.ctex
+SHA1-Digest: ortuPK3rroQQJb4DcGF+jwShH5k=
+
+Name: assets/.godot/imported/warga_pelajar.png-66c9a40bb1dca9dd18e036f
+ fe501146f.ctex
+SHA1-Digest: wT+l3Mxpum3zuvxuzU0oCGo4/BM=
+
+Name: assets/.godot/imported/warga_petani.png-ff80912101977ca5654b3cd7
+ 97d8dcf0.ctex
+SHA1-Digest: vTSXn8mk4Ik0XWHzdZr4O0tXlWM=
+
+Name: assets/.godot/imported/warga_santri_hitam.png-bb1df7768da1fb0395
+ 908225b7baef2e.ctex
+SHA1-Digest: kAN5jOWaB26jN1+Cuyxw/9VDEzA=
+
+Name: assets/.godot/imported/warga_santri_putih.png-c0e7a34263c19b5180
+ 34ca186da4664e.ctex
+SHA1-Digest: FvMQkbJo7SXKNvnFzjE61M8714Q=
+
+Name: assets/.godot/imported/warga_siswi.png-0e963ddc7d6e7bda80a0085e8
+ 365e690.ctex
+SHA1-Digest: uT/26MruHtf11GwA4aeLvU2IlnE=
+
+Name: assets/.godot/imported/warga_tukang.png-b0f1418e718385c0cb597d5b
+ f0b2d958.ctex
+SHA1-Digest: u7+XU2/M8FryWH6mh5Zaubt0Zbw=
+
+Name: assets/.godot/imported/warung.png-6143cb9285da1e79724cba63277c47
+ b3.ctex
+SHA1-Digest: seDRKmq6Y++JBxOZvvpD5Ss1xQA=
+
+Name: assets/.godot/imported/wifi.glb-f5010e9e08b73759d97403d0728f9fc1
+ .scn
+SHA1-Digest: Wm7RnVxfUkVj+pFeFCyUNH6boCQ=
+
+Name: assets/.godot/imported/wifi.png-965d99846dfbad977033666470dc5fd6
+ .ctex
+SHA1-Digest: /MhkvyKEfORyILK2gryvHDHJtoM=
+
+Name: assets/.godot/imported/wifi_0.jpg-e6f5cd2ecd3b5538a3cf60163ab7d9
+ bb.ctex
+SHA1-Digest: QXtpwfo1/AzAUetCe01NO/hjQq4=
+
+Name: assets/.godot/imported/wifi_1.jpg-a920671756bfa7084f3e7ac1208b02
+ cd.ctex
+SHA1-Digest: +dl7idQl3JzPnVhtv39lLALo304=
+
+Name: assets/.godot/imported/wifi_2.jpg-e768d30e28b2b6371509ae0c4930e1
+ 40.ctex
+SHA1-Digest: 83E7rTp9q1DrffDAPYfedeftLaU=
+
+Name: assets/.godot/imported/wishlist.svg-3d9752b06910bb2606bde47811fa
+ b3c5.ctex
+SHA1-Digest: Gcius6mzsCh1ChvdtgXzsc/vqsg=
+
+Name: assets/.godot/uid_cache.bin
+SHA1-Digest: Y9oNY7071yXVOjlra6yVraW92L8=
+
+Name: assets/_cl_
+SHA1-Digest: eX0XaohJHen8HCSLanOUr3daxcg=
+
+Name: assets/addons/GodotGoogleLogin/export_plugin.gd.remap
+SHA1-Digest: SH4tqmOZ4uBy2mIw2uYXh0kDPYE=
+
+Name: assets/addons/GodotGoogleLogin/export_plugin.gdc
+SHA1-Digest: fcPfEOc/naDwAe0k9OTe1Dd7wjY=
+
+Name: assets/addons/GodotGooglePlayBilling/BillingClient.gd.remap
+SHA1-Digest: D2JBhIpW4lF4KPPTp8J0GLjsWWc=
+
+Name: assets/addons/GodotGooglePlayBilling/BillingClient.gdc
+SHA1-Digest: l8XoilSvQVCY839zrUqOBQeLIkA=
+
+Name: assets/addons/GodotGooglePlayBilling/export_plugin.gd.remap
+SHA1-Digest: uTqPlSgZxShRlubVlfM1I6kdtF4=
+
+Name: assets/addons/GodotGooglePlayBilling/export_plugin.gdc
+SHA1-Digest: AYIWbajPqIaoX9YiwZNLvCBjePk=
+
+Name: assets/addons/GodotPlayIntegrity/export_plugin.gd.remap
+SHA1-Digest: MvyMM5pePCHMXFy2cTMlhz8FXbw=
+
+Name: assets/addons/GodotPlayIntegrity/export_plugin.gdc
+SHA1-Digest: +1n+g0bJ+LG8S2uKLENqH5O7NK0=
+
+Name: assets/addons/GodotUnityAds/export_plugin.gd.remap
+SHA1-Digest: VNZX9VHHvmW2o0xxTSXkx7/pWfw=
+
+Name: assets/addons/GodotUnityAds/export_plugin.gdc
+SHA1-Digest: y5nAAnNI5bUrSVwC+Mo7zfvdcKo=
+
+Name: assets/alat_claude/laporan-warung-life/hooks/hooks.json
+SHA1-Digest: acbQjc3bM7YpaowIwzcQ3dxwv24=
+
+Name: assets/assets.sparsepck
+SHA1-Digest: 8t//WhNPl+6E9ZslqlzhtOxMEJs=
+
+Name: assets/assets/barang/air_mineral.png.import
+SHA1-Digest: kFhpBFUI5QciXpIjNamxA4Bf0mM=
+
+Name: assets/assets/barang/beras.png.import
+SHA1-Digest: kmU3/5yg84HgifSOxJoHhkYWkf4=
+
+Name: assets/assets/barang/biskuit.png.import
+SHA1-Digest: eXnlrl88zGcuHoCqMFc3ji4CAAc=
+
+Name: assets/assets/barang/buku_tulis.png.import
+SHA1-Digest: 2fWYQX3gA4cPpYwfTrH1KcesVhk=
+
+Name: assets/assets/barang/ciki.png.import
+SHA1-Digest: wjK0TU3XOh74A/WmG9hB+0CTVUs=
+
+Name: assets/assets/barang/danda.png.import
+SHA1-Digest: X2rVDb1Zy4lFzI9TmGwWZv7Dnu4=
+
+Name: assets/assets/barang/data_10gb.png.import
+SHA1-Digest: jv3kl2g8vhKm+Yib0/GaLY0XxCU=
+
+Name: assets/assets/barang/data_2gb.png.import
+SHA1-Digest: qOh3AgIkPIfPjN17+7+BzrNSPbU=
+
+Name: assets/assets/barang/data_5gb.png.import
+SHA1-Digest: YrIyIq3n75TY/HDjXKD0jeULp2A=
+
+Name: assets/assets/barang/deterjen.png.import
+SHA1-Digest: e8SAlYIKrSsTExLKNwaoh02TZKw=
+
+Name: assets/assets/barang/es_krim.png.import
+SHA1-Digest: WXoXKDMPrXZsghUVFBPlZh9Kfy8=
+
+Name: assets/assets/barang/galon.png.import
+SHA1-Digest: s4VznVUv9SC+cl3+1lUQO/vBbbA=
+
+Name: assets/assets/barang/gula.png.import
+SHA1-Digest: d8w63urWSa+i6z/9ZfCFLnmgs7s=
+
+Name: assets/assets/barang/jamu.png.import
+SHA1-Digest: XyjRhAv55csVti21HfPe0IRgruw=
+
+Name: assets/assets/barang/kerupuk.png.import
+SHA1-Digest: /oaYPphZAgOUwhLm6iatRpLKosY=
+
+Name: assets/assets/barang/kopi_bubuk.png.import
+SHA1-Digest: aCjFIBQlmuMQjy19azDAaXnruvM=
+
+Name: assets/assets/barang/kopi_susu.png.import
+SHA1-Digest: ylUNIuaniicIDfnyBliMDpTPGLE=
+
+Name: assets/assets/barang/kurma.png.import
+SHA1-Digest: zUKxOf8RGq1wTAV2F9A9AeqJFzQ=
+
+Name: assets/assets/barang/lpg.png.import
+SHA1-Digest: K+wDTiXmWECZnm6ZlV3Bk/zCqAY=
+
+Name: assets/assets/barang/makanan_kucing.png.import
+SHA1-Digest: 5pFiCSs1+IssUtuDinGgXaCo5ys=
+
+Name: assets/assets/barang/mi_goreng.png.import
+SHA1-Digest: GrBMqED/+VwTCkItFXwmQxxHk6c=
+
+Name: assets/assets/barang/mi_rebus.png.import
+SHA1-Digest: oOC/XXDBoiNoCuMV1XlkFt24FQ0=
+
+Name: assets/assets/barang/minuman_energi.png.import
+SHA1-Digest: z6xGOXJQnc+mPktH5GijBqzFRZk=
+
+Name: assets/assets/barang/minyak_goreng.png.import
+SHA1-Digest: KvBBiim8HykDPcUt8+bAR/tyW24=
+
+Name: assets/assets/barang/obat.png.import
+SHA1-Digest: gFCx78UphXGkJ6ZwIX/n2MyyDwE=
+
+Name: assets/assets/barang/permen.png.import
+SHA1-Digest: IGMcd53QEqkM7A4Qnsbzr+N2Haw=
+
+Name: assets/assets/barang/rengginang.png.import
+SHA1-Digest: C6Iv5V5euLwQBg6fnL4gFXosKKk=
+
+Name: assets/assets/barang/rokok.png.import
+SHA1-Digest: 3EzxA9gFLOtGlJ4aSZLPETcEE4M=
+
+Name: assets/assets/barang/roti.png.import
+SHA1-Digest: v1yajf6hLygr7O4/uDNXwGDlyIQ=
+
+Name: assets/assets/barang/sabun.png.import
+SHA1-Digest: ctYobRQYAvmT0+eWPzKOi9L2iH4=
+
+Name: assets/assets/barang/sachet.png.import
+SHA1-Digest: ZchDZv4av1QERaWp5LUAepuTKRk=
+
+Name: assets/assets/barang/sayur.png.import
+SHA1-Digest: gmQBxsOtRA+MoQ9Nt/HZNJWhjwE=
+
+Name: assets/assets/barang/sirup.png.import
+SHA1-Digest: CyUxBDqK5/IKnRY+d1oYV5GdavA=
+
+Name: assets/assets/barang/soda.png.import
+SHA1-Digest: 3URMZ3VcMxvxiDo4uXG5IPJbrco=
+
+Name: assets/assets/barang/susu_kotak.png.import
+SHA1-Digest: 13/mnCGkHjVxXwnDHepQ9BubNuQ=
+
+Name: assets/assets/barang/teh_botol.png.import
+SHA1-Digest: 0qoKoPtspqR6RcSmoU0dNFr2Dgs=
+
+Name: assets/assets/barang/telur.png.import
+SHA1-Digest: tDbrPQ7L5KMdawxLhlvA0BGnsJk=
+
+Name: assets/assets/barang/token_listrik.png.import
+SHA1-Digest: Qw8qfFvhVdpaZCkOFkifndAYWDs=
+
+Name: assets/assets/cerita/ronda_malam.png.import
+SHA1-Digest: ALnLo43q3WXO5q1+U/Mj3SAEHys=
+
+Name: assets/assets/font/BebasNeue.ttf.import
+SHA1-Digest: fCpnRTxJo8SaLe9gNo0nki5nrBA=
+
+Name: assets/assets/font/Fredoka.ttf.import
+SHA1-Digest: Fnov7+lKR5YLXvDHdFncsBqS83Q=
+
+Name: assets/assets/font/Nunito.ttf.import
+SHA1-Digest: Cf82GQCBeWS+2iwt787SkMfQqKI=
+
+Name: assets/assets/font/PatrickHand.ttf.import
+SHA1-Digest: UqwLBAGzxp/Xo8DVoqXfeeIDlHQ=
+
+Name: assets/assets/hasil_alam/alpukat.png.import
+SHA1-Digest: vHKRDr6RV1oO56+fKMCasy7hoUo=
+
+Name: assets/assets/hasil_alam/alpukat.svg.import
+SHA1-Digest: 654yE+r7qkKBvOErKxuuGoGpoJY=
+
+Name: assets/assets/hasil_alam/baung.png.import
+SHA1-Digest: sFNpan5KbGaLuJ0lRpL69O1xwm0=
+
+Name: assets/assets/hasil_alam/baung.svg.import
+SHA1-Digest: YLFySLJ7R5GP+ukD6SwKbcn3wko=
+
+Name: assets/assets/hasil_alam/dewa.png.import
+SHA1-Digest: doRiGTEVQ8V6jiAbWfs10OVDF68=
+
+Name: assets/assets/hasil_alam/dewa.svg.import
+SHA1-Digest: VWlkaJjU0KVQYzBMmZhMNYEaJBI=
+
+Name: assets/assets/hasil_alam/gabus.png.import
+SHA1-Digest: Qpg+TyuIqbxCraKeUpRYpE7V1Y0=
+
+Name: assets/assets/hasil_alam/gabus.svg.import
+SHA1-Digest: 4zeb7RNzo9y+k3f9oZrm8wwdGgU=
+
+Name: assets/assets/hasil_alam/jambu.png.import
+SHA1-Digest: zsjJ9q8QGFFR7JjAjN9SiOz3gzM=
+
+Name: assets/assets/hasil_alam/jambu.svg.import
+SHA1-Digest: Z4CY6zW3PthT8jWp8glHXPyX/Q4=
+
+Name: assets/assets/hasil_alam/kelapa.png.import
+SHA1-Digest: 8HB7hEVdqfMow3pCXbtRZMzYj4U=
+
+Name: assets/assets/hasil_alam/kelapa.svg.import
+SHA1-Digest: lDPYlOO3s1bAfQxAH90MNhjUvwQ=
+
+Name: assets/assets/hasil_alam/lele.png.import
+SHA1-Digest: ZgiuUYsYRCiNJRde+AWUUg5O+JE=
+
+Name: assets/assets/hasil_alam/lele.svg.import
+SHA1-Digest: uWEx5LkJElTnJQDg5zRqFKFcVlo=
+
+Name: assets/assets/hasil_alam/mangga.png.import
+SHA1-Digest: ccs3n5CAtCZ5MPgRW8610lICQao=
+
+Name: assets/assets/hasil_alam/mangga.svg.import
+SHA1-Digest: aIB1MxcagI+jhMIfXcoM8efKZUQ=
+
+Name: assets/assets/hasil_alam/mujair.png.import
+SHA1-Digest: Xwt54BRmKNi6GTz0w6EhSmOir3E=
+
+Name: assets/assets/hasil_alam/mujair.svg.import
+SHA1-Digest: 7zbKHpqmsXetLplDq6mMvjTw7sk=
+
+Name: assets/assets/hasil_alam/nila.png.import
+SHA1-Digest: oGg6HIHDsf7Sfn/Yv46H74csHX8=
+
+Name: assets/assets/hasil_alam/nila.svg.import
+SHA1-Digest: b1WuNHvHEDwVZezfzj9L5b7gMSQ=
+
+Name: assets/assets/hasil_alam/sawo.png.import
+SHA1-Digest: t7wx0jMnwdHHulIr4flLdzL+4bA=
+
+Name: assets/assets/hasil_alam/sawo.svg.import
+SHA1-Digest: rUbAi4T9XSHf+FwVeEf28g+oU/0=
+
+Name: assets/assets/hasil_alam/wader.png.import
+SHA1-Digest: ay+5Qch9juu28m7IM4AbfcjXb34=
+
+Name: assets/assets/hasil_alam/wader.svg.import
+SHA1-Digest: gTHdQt6GI734eqNHBTevW3hGlM8=
+
+Name: assets/assets/ikon/adu_laris.svg.import
+SHA1-Digest: WwkwkzBfrBmQzlbMaELlkhTuz60=
+
+Name: assets/assets/ikon/bintang.svg.import
+SHA1-Digest: XjakNyNkV0QWTvbA9aKUCm+f3H0=
+
+Name: assets/assets/ikon/bintang_kosong.svg.import
+SHA1-Digest: W9ze2na54GmUYH2+yHn6pCSpE1c=
+
+Name: assets/assets/ikon/bukukas.svg.import
+SHA1-Digest: u/EZa6dADIPa0GHn4/lVFuw2pdc=
+
+Name: assets/assets/ikon/catatan.svg.import
+SHA1-Digest: uLMwT3oGAIW0DlJEyy5B3oX2LgM=
+
+Name: assets/assets/ikon/cepat.svg.import
+SHA1-Digest: XL0m8jmF8mfpjaHAjCEchXslxz0=
+
+Name: assets/assets/ikon/chat.svg.import
+SHA1-Digest: QlFN+o4k/kIlx7Dr3o3if4+6uqU=
+
+Name: assets/assets/ikon/dompet.svg.import
+SHA1-Digest: BGGewePrCj2+OPMg4dQOu/M3MBo=
+
+Name: assets/assets/ikon/gembok.svg.import
+SHA1-Digest: ogVeaRdeFPGxdMmzErs5WsxeL+k=
+
+Name: assets/assets/ikon/hadiah.svg.import
+SHA1-Digest: xVhWlfu4tQrb4VOXwN/R4ui7JCA=
+
+Name: assets/assets/ikon/harga.svg.import
+SHA1-Digest: WsGmF6MCH8+PpZCpqDGXIzCH/6E=
+
+Name: assets/assets/ikon/hp.svg.import
+SHA1-Digest: LNNLXU5DH2VX9gwlHC4oTMHSOI4=
+
+Name: assets/assets/ikon/hp_besar.svg.import
+SHA1-Digest: H9lNBTIdBZwfUMhmJd7Q2DMOC1w=
+
+Name: assets/assets/ikon/jam.svg.import
+SHA1-Digest: AmllZHtDZEhDcaMp58Bh+AnuRiw=
+
+Name: assets/assets/ikon/kalender.svg.import
+SHA1-Digest: ezpnzbAy9XDYd8uKUAbrk3QidP8=
+
+Name: assets/assets/ikon/kalkulator.svg.import
+SHA1-Digest: 0f7kYeouPmwwsUxao/vsSSzQXn0=
+
+Name: assets/assets/ikon/keranjang.svg.import
+SHA1-Digest: 2v4TFTf9pagPZRYbs7HmdutMg+0=
+
+Name: assets/assets/ikon/koin.svg.import
+SHA1-Digest: m4EJ9sMg9rkbc2Ngzm3f/YI/Ftk=
+
+Name: assets/assets/ikon/kontak.svg.import
+SHA1-Digest: bgJPIdoz+zuT3rcmYIZVfsnjD3s=
+
+Name: assets/assets/ikon/kotak.svg.import
+SHA1-Digest: sDs55fx3beW8NkSbaBaDcvRP+1M=
+
+Name: assets/assets/ikon/logo_warga_bank.svg.import
+SHA1-Digest: 60hvSXYOe7bv1Q/Puiz9F7qxUYc=
+
+Name: assets/assets/ikon/menu.svg.import
+SHA1-Digest: MGPzLb8D+sEMJnmPLZUilla1hFY=
+
+Name: assets/assets/ikon/misi.svg.import
+SHA1-Digest: f/Ya22SDNRaxQSEmP0H1DLYcSBQ=
+
+Name: assets/assets/ikon/ojek.svg.import
+SHA1-Digest: jjbJYsyepuJvZ8Lloun4KNpKB/g=
+
+Name: assets/assets/ikon/panduan.svg.import
+SHA1-Digest: CUCI+WyaP3OdFvvnFnytD6L4dl4=
+
+Name: assets/assets/ikon/papan.svg.import
+SHA1-Digest: YfjBXAhTqa1fCkCKyIitTihgGys=
+
+Name: assets/assets/ikon/peta.svg.import
+SHA1-Digest: 7L8iLcMn5b9xF2vKX7Ff270PQpw=
+
+Name: assets/assets/ikon/renovasi.svg.import
+SHA1-Digest: s6JO8rmESOcDvyiq7Vd/AnA66gY=
+
+Name: assets/assets/ikon/tangan_tunjuk.svg.import
+SHA1-Digest: kHHtGmByZsBGpZ7Euy/JjU6KV+E=
+
+Name: assets/assets/ikon/tas.svg.import
+SHA1-Digest: I7RrJojNg9XtHwocfGcX3DjDKL0=
+
+Name: assets/assets/ikon/toko.svg.import
+SHA1-Digest: KRXOHU9VOc4RDM09W+3IHU5m5m4=
+
+Name: assets/assets/ikon/ulasan.svg.import
+SHA1-Digest: l5WrSFAbN0EVwJjRSvhoFJOkK/Y=
+
+Name: assets/assets/ikon/warga_bank.svg.import
+SHA1-Digest: aL/8q8L238md9W1ENVkMvuOON+0=
+
+Name: assets/assets/ikon/wishlist.svg.import
+SHA1-Digest: lPSUUEflaLXPT5WDVMW3JAqSowY=
+
+Name: assets/assets/ikon_hud/buku_hutang.png.import
+SHA1-Digest: 73q+2Un2gfbazOC1PC0k6HOkAr8=
+
+Name: assets/assets/ikon_hud/hp.png.import
+SHA1-Digest: C3sQ1d5+qRmUcYq71QieOJF1XDE=
+
+Name: assets/assets/ikon_hud/hp_android.png.import
+SHA1-Digest: 2MyiTrm5GIAHekTkPj2G2Kd+Y04=
+
+Name: assets/assets/ikon_hud/hp_iphone.png.import
+SHA1-Digest: HEMbmWFozm+4hC/WfT6EnrrFJY8=
+
+Name: assets/assets/ikon_hud/keluar_warung.png.import
+SHA1-Digest: SS8o7+jraYeHojR/Wz2xu9z/uZk=
+
+Name: assets/assets/ikon_hud/promosi.png.import
+SHA1-Digest: dj2/DAhXqGuZdHxN+p4oasmtIV8=
+
+Name: assets/assets/ikon_hud/promosi.svg.import
+SHA1-Digest: Ef1o1TdMetxYcb4VrReSTjC3LVE=
+
+Name: assets/assets/ikon_hud/stok.png.import
+SHA1-Digest: jHZN1mljV9qdZOqhCJKb2seFLqw=
+
+Name: assets/assets/ikon_hud/upgrade.png.import
+SHA1-Digest: HKS4X6xWn1Mhp88/2dGOh/ZnJ0Q=
+
+Name: assets/assets/karakter/kasir_bapak_diam.png.import
+SHA1-Digest: bGjSu37HWw3myAUfRvilh1ryzd0=
+
+Name: assets/assets/karakter/kasir_bapak_hitung_uang.png.import
+SHA1-Digest: kzSKhQ0fBxCV7tYC22Xh6ETS1fM=
+
+Name: assets/assets/karakter/kasir_bapak_melayani.png.import
+SHA1-Digest: XYUR7zdnLJnqwfXRpiPzZ9D/6s8=
+
+Name: assets/assets/karakter/kasir_ibu_diam.png.import
+SHA1-Digest: hNZqxjziOm4nbJxmt1pVgTG7fKo=
+
+Name: assets/assets/karakter/kasir_ibu_hitung_uang.png.import
+SHA1-Digest: xUxA06iJszXLybOKf8Nfu+belew=
+
+Name: assets/assets/karakter/kasir_ibu_melayani.png.import
+SHA1-Digest: /dtYcDFp+UmOr3yK881PQXThhkQ=
+
+Name: assets/assets/karakter/pelanggan_anak.png.import
+SHA1-Digest: sOjUlq6vXmyTRkPsOA3QCNos/+U=
+
+Name: assets/assets/karakter/pelanggan_ibu_rumah_tangga.png.import
+SHA1-Digest: EJFD769B92Gqa1J5h5eTiIknrWQ=
+
+Name: assets/assets/karakter/pelanggan_kantoran.png.import
+SHA1-Digest: zuYz0567J+p4XXfH0tNBgw/TL6k=
+
+Name: assets/assets/karakter/pelanggan_ojek.png.import
+SHA1-Digest: /3JCAYYf7Bryl0Url1xcxSqzXRY=
+
+Name: assets/assets/karakter/pelanggan_pelajar.png.import
+SHA1-Digest: 2FeP5PoPGWQByGHwxs87UhB2Kz8=
+
+Name: assets/assets/karakter/penjaga_bapak_diam.png.import
+SHA1-Digest: G1N9C6Qmu4oYev2+d+t4VuYuJK8=
+
+Name: assets/assets/karakter/penjaga_bapak_hitung_uang.png.import
+SHA1-Digest: SI/QdqGP3efxxO/bmgkb3Z0o7AU=
+
+Name: assets/assets/karakter/penjaga_bapak_melayani.png.import
+SHA1-Digest: UljQ+EApykQu6xaqW3y1SUYKZpw=
+
+Name: assets/assets/karakter/penjaga_ibu_diam.png.import
+SHA1-Digest: 9vEQ+xwVtEXyltoOL1Gzq1CxFYI=
+
+Name: assets/assets/karakter/penjaga_ibu_hitung_uang.png.import
+SHA1-Digest: XIuEHx3iVLwfZsjirrnwC9tos+I=
+
+Name: assets/assets/karakter/penjaga_ibu_melayani.png.import
+SHA1-Digest: FpyDNRG725zgarAg01lyRP0cOnY=
+
+Name: assets/assets/karakter3d/Casual2_Male.gltf.import
+SHA1-Digest: hHs0VRwGnyQjr7Mss3XiiBlelxA=
+
+Name: assets/assets/karakter3d/Casual_Female.gltf.import
+SHA1-Digest: wwofxdsUzaTbEEF3mrmdEY19/0c=
+
+Name: assets/assets/karakter3d/Casual_Male.gltf.import
+SHA1-Digest: dHkgTiP6osOzADOOHTM6XzUXSXM=
+
+Name: assets/assets/karakter3d/Suit_Male.gltf.import
+SHA1-Digest: fs/u1U/G7To5LpjpE3apOkWeXsU=
+
+Name: assets/assets/karakter3d/Worker_Male.gltf.import
+SHA1-Digest: apx67UG5SyhramOQyujuYeX0GTU=
+
+Name: assets/assets/karakter3d/meshy_agus.glb.import
+SHA1-Digest: kJiEqwCy3O4oxz5bE8SeMT5teOA=
+
+Name: assets/assets/karakter3d/meshy_agus_Image_0.jpg.import
+SHA1-Digest: eA12pDdVQog8GDqN8i1hm8bg4kI=
+
+Name: assets/assets/karakter3d/meshy_agus_Image_1.jpg.import
+SHA1-Digest: vIKo3dedQx9NVRmCwf0F9W8bZHU=
+
+Name: assets/assets/karakter3d/meshy_agus_Image_2.jpg.import
+SHA1-Digest: gIXN/RgQKdVJghT18RiJ0xJWhY0=
+
+Name: assets/assets/karakter3d/meshy_anak.glb.import
+SHA1-Digest: suUotCSEfOsEOyBBq20JaRbdZOM=
+
+Name: assets/assets/karakter3d/meshy_anak_texture_0.png.import
+SHA1-Digest: sMIxWJxqAkFbLjMesoM5lhnZfjM=
+
+Name: assets/assets/karakter3d/meshy_anak_texture_0_metallic-texture_0
+ _roughness.png.import
+SHA1-Digest: zisP+f0q4bTqD+xQJG2ZCvYgtl0=
+
+Name: assets/assets/karakter3d/meshy_anak_texture_0_normal.png.import
+SHA1-Digest: oOz5uGkiJhEl2GPoABRx5y4E/v0=
+
+Name: assets/assets/karakter3d/meshy_bapak.glb.import
+SHA1-Digest: Bc0fzMHVScvtTCI/YDLjN5OBYW0=
+
+Name: assets/assets/karakter3d/meshy_bapak_normal.png.import
+SHA1-Digest: nOh6bd5ZgKjabICdyqMp/iKaOj4=
+
+Name: assets/assets/karakter3d/meshy_bapak_sarung.glb.import
+SHA1-Digest: ROCYxDnAbwO9G5/DUKKkTYotQDI=
+
+Name: assets/assets/karakter3d/meshy_bapak_sarung_hasan_Image_0.jpg.im
+ port
+SHA1-Digest: ozmIc2vMnxlx4vmn5W9fNDJzYlM=
+
+Name: assets/assets/karakter3d/meshy_bapak_sarung_hasan_Image_1.jpg.im
+ port
+SHA1-Digest: 4TijeMWUY6tK8hhROFoFS1Pylko=
+
+Name: assets/assets/karakter3d/meshy_bapak_sarung_hasan_Image_2.png.im
+ port
+SHA1-Digest: zxy9mZ68FZ+9yMyf3JkWEFVYTZk=
+
+Name: assets/assets/karakter3d/meshy_bapak_sarung_normal.png.import
+SHA1-Digest: rw3oECwftQiTtW0bTlNU1WIMgA4=
+
+Name: assets/assets/karakter3d/meshy_bapak_sarung_tanpa_sandal.jpg.imp
+ ort
+SHA1-Digest: Jn4Dt0GUG+rIBCZKLTESvpmCuyA=
+
+Name: assets/assets/karakter3d/meshy_bapak_sarung_texture_0.jpg.import
+SHA1-Digest: +4M4cBPXPjYmImMEZyiejPORq3E=
+
+Name: assets/assets/karakter3d/meshy_bapak_sarung_texture_0_metallic_r
+ oughness.jpg.import
+SHA1-Digest: EFSWP5JfSwtOG9AASiWJGgmitT4=
+
+Name: assets/assets/karakter3d/meshy_bapak_tanpa_sandal.jpg.import
+SHA1-Digest: ElfO62/x75NnStIheR38ZmJOqOc=
+
+Name: assets/assets/karakter3d/meshy_bapak_texture_0.png.import
+SHA1-Digest: 1ddmQYBgUskUHKmMqc89epPuW/A=
+
+Name: assets/assets/karakter3d/meshy_bapak_texture_0_metallic_roughnes
+ s.png.import
+SHA1-Digest: f7oHuF0DvwmdVInnMh1O1ti1uZ0=
+
+Name: assets/assets/karakter3d/meshy_fariz.glb.import
+SHA1-Digest: 2aqwkCxkj8vPQ7qAPSBR8UqGQIU=
+
+Name: assets/assets/karakter3d/meshy_fariz_Image_0.jpg.import
+SHA1-Digest: FPadPFLGSg1OlAnsmHzU/VNJHjE=
+
+Name: assets/assets/karakter3d/meshy_fariz_Image_1.jpg.import
+SHA1-Digest: OBUP50G0cFEa5venDGbgqCaP1bc=
+
+Name: assets/assets/karakter3d/meshy_fariz_Image_2.jpg.import
+SHA1-Digest: TTf7SWbYqYGkyWZ1TyWGmcFlF94=
+
+Name: assets/assets/karakter3d/meshy_giska.glb.import
+SHA1-Digest: aGS4owPDjqufKUsluP5MeI0tYQs=
+
+Name: assets/assets/karakter3d/meshy_giska_Image_0.jpg.import
+SHA1-Digest: 7BaT/5g3eaedf0cHt8PZp0J9wM0=
+
+Name: assets/assets/karakter3d/meshy_giska_Image_1.jpg.import
+SHA1-Digest: fzXUF9z5/qfYzpsHnIYyixYt4OI=
+
+Name: assets/assets/karakter3d/meshy_giska_Image_2.jpg.import
+SHA1-Digest: NNpZdaNXi4P2Eb+1r3Yv8PPVRgU=
+
+Name: assets/assets/karakter3d/meshy_giska_texture_0.png.import
+SHA1-Digest: UsY/edkvrbqhIb0XZkaeYsPFKn8=
+
+Name: assets/assets/karakter3d/meshy_giska_texture_0_metallic-texture_
+ 0_roughness.png.import
+SHA1-Digest: zgu4wEBdrFDHf2jcp4iZFMtBtkQ=
+
+Name: assets/assets/karakter3d/meshy_giska_texture_0_normal.png.import
+SHA1-Digest: uYffXGs83M/xB1TdtcGkGwVolBA=
+
+Name: assets/assets/karakter3d/meshy_haji.glb.import
+SHA1-Digest: 1oG+AD/VL6xEv73OvIIiTyyJLw4=
+
+Name: assets/assets/karakter3d/meshy_haji_Image_0.jpg.import
+SHA1-Digest: ZTI4mcXKezpABY2HM3NeNv/ar5M=
+
+Name: assets/assets/karakter3d/meshy_haji_Image_1.jpg.import
+SHA1-Digest: ecVTvFmACzCg5RCi6ujvD1F5pKU=
+
+Name: assets/assets/karakter3d/meshy_haji_Image_2.jpg.import
+SHA1-Digest: Ea4es77ssQho72zMr5ahLHfTuq4=
+
+Name: assets/assets/karakter3d/meshy_ibu.glb.import
+SHA1-Digest: 6mzLQ8/D3n0RktaEheVnwjfVEoQ=
+
+Name: assets/assets/karakter3d/meshy_ibu_Image_0.jpg.import
+SHA1-Digest: kBzJJVHF4nfQ/M71KuQrJq1Jssc=
+
+Name: assets/assets/karakter3d/meshy_ibu_Image_1.jpg.import
+SHA1-Digest: 8Xxr59g8eDUet/sKfVH5oppa6wc=
+
+Name: assets/assets/karakter3d/meshy_ibu_Image_2.jpg.import
+SHA1-Digest: sYICmKgsRjbfPejTYQjJgqFpDHw=
+
+Name: assets/assets/karakter3d/meshy_ibu_penjaga.glb.import
+SHA1-Digest: IbRv8wlLyy/st6u+VrBSlq3M1e8=
+
+Name: assets/assets/karakter3d/meshy_ibu_penjaga_texture_0.png.import
+SHA1-Digest: C54h5/WX2fYJ/WUTY0B1j2fdJ5o=
+
+Name: assets/assets/karakter3d/meshy_ibu_penjaga_texture_0_metallic-te
+ xture_0_roughness.png.import
+SHA1-Digest: IleKR2rur4+DjRlCLd+FlNQShMA=
+
+Name: assets/assets/karakter3d/meshy_ibu_penjaga_texture_0_normal.png.
+ import
+SHA1-Digest: b0x1VXIz9BSJ0PZVG9yRWxtjmAA=
+
+Name: assets/assets/karakter3d/meshy_kantoran.glb.import
+SHA1-Digest: VKu7KJo+0OW7SAgGZ9Z9GIf/55o=
+
+Name: assets/assets/karakter3d/meshy_kantoran_Image_0.jpg.import
+SHA1-Digest: BRhGaAIJZ7Khd+b6chLMJKuwT3w=
+
+Name: assets/assets/karakter3d/meshy_kantoran_Image_1.jpg.import
+SHA1-Digest: E+7h1RQPrCvtqpefJ3lFwkIwYpk=
+
+Name: assets/assets/karakter3d/meshy_kantoran_Image_2.jpg.import
+SHA1-Digest: 9YgilElnBqsK3e/dBV7UzYmxF5k=
+
+Name: assets/assets/karakter3d/meshy_kurir.glb.import
+SHA1-Digest: 1Doz8MGICNWeYf+zg9F1/4tFyyc=
+
+Name: assets/assets/karakter3d/meshy_kurir_Image_0.jpg.import
+SHA1-Digest: mbctTq65nx7Xqqwddegak3gYCyk=
+
+Name: assets/assets/karakter3d/meshy_kurir_Image_1.jpg.import
+SHA1-Digest: MopIxDFr1xDQwx/Nw7irP9Uvk7A=
+
+Name: assets/assets/karakter3d/meshy_kurir_Image_2.jpg.import
+SHA1-Digest: W55rPxmkLnTYSWzFey3QZmjAsgQ=
+
+Name: assets/assets/karakter3d/meshy_nenek.glb.import
+SHA1-Digest: UlFseyUcW2nxSA7ufJHGs4M18Yg=
+
+Name: assets/assets/karakter3d/meshy_nenek_Image_0.jpg.import
+SHA1-Digest: 06kkrmmt5xT+fAxxGwrnBnhh+1w=
+
+Name: assets/assets/karakter3d/meshy_nenek_Image_1.jpg.import
+SHA1-Digest: vZN13C6WLF4u9hJdFp0m4lokLEY=
+
+Name: assets/assets/karakter3d/meshy_nenek_Image_2.jpg.import
+SHA1-Digest: rsmDgo9LB/JiMcwBv4gs+2xnxQE=
+
+Name: assets/assets/karakter3d/meshy_neo.glb.import
+SHA1-Digest: Z8cnK4jCW4pBDWiZL6wU9hgUchg=
+
+Name: assets/assets/karakter3d/meshy_neo_normal.png.import
+SHA1-Digest: k9oa1eWzUR4v0Hy/VGDgCl10Vkk=
+
+Name: assets/assets/karakter3d/meshy_neo_texture_0.png.import
+SHA1-Digest: TIvxNidseC24RvWo0aAhKfP2//c=
+
+Name: assets/assets/karakter3d/meshy_neo_texture_0_metallic_roughness.
+ png.import
+SHA1-Digest: EeL0bE3eSgTQ9Ti9vlYoJkT4BwE=
+
+Name: assets/assets/karakter3d/meshy_ojek.glb.import
+SHA1-Digest: PoYIVZMOf9AN1jHj9fSOFLIe1l8=
+
+Name: assets/assets/karakter3d/meshy_ojek_Image_0.jpg.import
+SHA1-Digest: E06nIUBzVpO7S2pSp7gfDQKd2uQ=
+
+Name: assets/assets/karakter3d/meshy_ojek_Image_1.jpg.import
+SHA1-Digest: W2G0QCrAHb7jGjEhDsJxN6lm8EE=
+
+Name: assets/assets/karakter3d/meshy_ojek_Image_2.jpg.import
+SHA1-Digest: CtefCjmyADtng/9jdhQMUVFpnEE=
+
+Name: assets/assets/karakter3d/meshy_pak_rt.glb.import
+SHA1-Digest: c/xAF/IKu8EfjZJfDzhIhkBuCzY=
+
+Name: assets/assets/karakter3d/meshy_pak_rt_Image_0.jpg.import
+SHA1-Digest: f+p6elVe6sSU/nOj+5kqpQCZrsU=
+
+Name: assets/assets/karakter3d/meshy_pak_rt_Image_1.jpg.import
+SHA1-Digest: YpYRQcy22iNUvJ5IzEpElrSeOq8=
+
+Name: assets/assets/karakter3d/meshy_pak_rt_Image_2.jpg.import
+SHA1-Digest: touvpkSm3Q/aJ81BuCBjHVfbtEk=
+
+Name: assets/assets/karakter3d/meshy_pelajar.png.import
+SHA1-Digest: 73+XSz85wWCzBRbNwFHhdUq4um4=
+
+Name: assets/assets/karakter3d/meshy_pelajar_tekstur.glb.import
+SHA1-Digest: tgP0cVJH//Z3iLa7GxBs1aFeLAw=
+
+Name: assets/assets/karakter3d/meshy_pelajar_tekstur_normal.png.import
+SHA1-Digest: Fd9xJF2D7e20tKfgmlRdq/n6p7M=
+
+Name: assets/assets/karakter3d/meshy_pelajar_tekstur_texture_0.png.imp
+ ort
+SHA1-Digest: EdMANaxt7wkiRWozcz21ekAD6B8=
+
+Name: assets/assets/karakter3d/meshy_pelajar_tekstur_texture_0_metalli
+ c_roughness.png.import
+SHA1-Digest: drXLlRdyasxJmhBVum7IodTNECk=
+
+Name: assets/assets/karakter3d/meshy_petani.glb.import
+SHA1-Digest: Vtscougduz7zTgpLCJRS3+ayr6I=
+
+Name: assets/assets/karakter3d/meshy_petani_Image_0.jpg.import
+SHA1-Digest: dzzGyODp8pv9SRh+u1OUWR8o6Hg=
+
+Name: assets/assets/karakter3d/meshy_petani_Image_1.jpg.import
+SHA1-Digest: tpc6JmGlOHilrXqeUDTGUHzUF+U=
+
+Name: assets/assets/karakter3d/meshy_petani_Image_2.jpg.import
+SHA1-Digest: 7g4fGCHwLYDtEsbngcXU3iHrcsg=
+
+Name: assets/assets/karakter3d/meshy_preman.glb.import
+SHA1-Digest: y22Rn2TXptN1y/0/1MoYEw7NAb4=
+
+Name: assets/assets/karakter3d/meshy_preman_texture_0.png.import
+SHA1-Digest: 3AsDJ4khqexgIS95XZTsB2z18+4=
+
+Name: assets/assets/karakter3d/meshy_preman_texture_0_metallic-texture
+ _0_roughness.png.import
+SHA1-Digest: nDHPvxlP19sDh9O9TVdBIW42Tlo=
+
+Name: assets/assets/karakter3d/meshy_preman_texture_0_normal.png.impor
+ t
+SHA1-Digest: H2LadXBl+g5me26N0yiZKS2xsDw=
+
+Name: assets/assets/karakter3d/meshy_santri_hitam.glb.import
+SHA1-Digest: TRKDsYZekakcxXoJvmQg0Pkv/So=
+
+Name: assets/assets/karakter3d/meshy_santri_hitam_Image_0.jpg.import
+SHA1-Digest: qra4yDs6Ei80L6Hj2X3e+uJqABU=
+
+Name: assets/assets/karakter3d/meshy_santri_hitam_Image_1.jpg.import
+SHA1-Digest: bn9LNpwGN93Z5D0m8HCBTr7x9ug=
+
+Name: assets/assets/karakter3d/meshy_santri_hitam_Image_2.jpg.import
+SHA1-Digest: zq2g2Gvm6C9yx9O+Psh6hmaw31E=
+
+Name: assets/assets/karakter3d/meshy_santri_putih.glb.import
+SHA1-Digest: DuvlvJ9g9yNOkFak2Gm6KHyWGn8=
+
+Name: assets/assets/karakter3d/meshy_santri_putih_Image_0.jpg.import
+SHA1-Digest: esHo3S7fUo7rHz96tmZFzxYVwPE=
+
+Name: assets/assets/karakter3d/meshy_santri_putih_Image_1.jpg.import
+SHA1-Digest: 74GDBlFkeXF2ae2YhmQ65zR3jg8=
+
+Name: assets/assets/karakter3d/meshy_santri_putih_Image_2.jpg.import
+SHA1-Digest: db7UepEByt7ywVo0vQfDP3IqclM=
+
+Name: assets/assets/karakter3d/meshy_siswi.glb.import
+SHA1-Digest: /9LmEHMjTMwPVXqmFDQq7UZLvfE=
+
+Name: assets/assets/karakter3d/meshy_siswi_Image_0.jpg.import
+SHA1-Digest: Pnjx2WjbKnZh9eoFziCHy6ztrwc=
+
+Name: assets/assets/karakter3d/meshy_siswi_Image_1.jpg.import
+SHA1-Digest: 5SIBC1LZZ8/4YaJiRqtx8g21lYY=
+
+Name: assets/assets/karakter3d/meshy_siswi_Image_2.jpg.import
+SHA1-Digest: BIsNwxggVP1Cq31WYFIf5xRBKK0=
+
+Name: assets/assets/karakter3d/meshy_tukang.glb.import
+SHA1-Digest: 63anIi1zumofrQoOxypVtmFUZco=
+
+Name: assets/assets/karakter3d/meshy_tukang_Image_0.jpg.import
+SHA1-Digest: +GIibPxZsgfsLF5hWIyWAkr9LAk=
+
+Name: assets/assets/karakter3d/meshy_tukang_Image_1.jpg.import
+SHA1-Digest: WhZVKs8+sjsw13/L3Qs1gWuYQfw=
+
+Name: assets/assets/karakter3d/meshy_tukang_Image_2.jpg.import
+SHA1-Digest: sz0aFPcliBwjBtjcJoHGRoo7kC8=
+
+Name: assets/assets/karakter3d/meshy_ujang.glb.import
+SHA1-Digest: 7V6DDnEVD3/1OK91PFQ4J/k5rdk=
+
+Name: assets/assets/karakter3d/meshy_ujang_Image_0.jpg.import
+SHA1-Digest: ANQrIB6nQChPLlAyJxjIXhvjmY8=
+
+Name: assets/assets/karakter3d/meshy_ujang_Image_1.jpg.import
+SHA1-Digest: +ktbh0Y6iq5mvw47X3jVIlmVvAQ=
+
+Name: assets/assets/karakter3d/meshy_ujang_Image_2.jpg.import
+SHA1-Digest: xGy8cmg6WA5/ybX/HjvsHUHMAQs=
+
+Name: assets/assets/kendaraan/angkot.glb.import
+SHA1-Digest: GnT2AZhmaytaN45jKgT2kp+pJ1g=
+
+Name: assets/assets/kendaraan/angkot_0.jpg.import
+SHA1-Digest: jRR2+AMmpIosOiXaoEYDbbBADtY=
+
+Name: assets/assets/kendaraan/angkot_1.jpg.import
+SHA1-Digest: kYbUGPyJgMGx/pRhjCTPHNNfCe4=
+
+Name: assets/assets/kendaraan/angkot_2.jpg.import
+SHA1-Digest: CDFiTmqKAZeQAhIe8xEDaDLBREM=
+
+Name: assets/assets/kendaraan/mobil.glb.import
+SHA1-Digest: Hi65axV0VDsee4Dt6nTj8djCt48=
+
+Name: assets/assets/kendaraan/mobil_0.jpg.import
+SHA1-Digest: o8jGj8JViGUHSu1YBhogpkSSXKM=
+
+Name: assets/assets/kendaraan/mobil_1.jpg.import
+SHA1-Digest: 3cGE/OZsOQrWz8IJ2R1ELboPIR8=
+
+Name: assets/assets/kendaraan/mobil_2.jpg.import
+SHA1-Digest: vLtU0n1f+mNWIhvsEdQx5ce3mlY=
+
+Name: assets/assets/kendaraan/mobil_bak.glb.import
+SHA1-Digest: b9So1zIn12zjYGHynxJSB0L+Y/w=
+
+Name: assets/assets/kendaraan/mobil_bak_0.jpg.import
+SHA1-Digest: TZOo6zNx7s3eNSVPwHuDPXZ5XaI=
+
+Name: assets/assets/kendaraan/mobil_bak_1.jpg.import
+SHA1-Digest: 3jjs6NrUiz0+rCg+0tc4IH6hE3M=
+
+Name: assets/assets/kendaraan/mobil_bak_2.jpg.import
+SHA1-Digest: RvvAaSIsVM4Zinq7rtHGb4l1gEM=
+
+Name: assets/assets/kendaraan/motor.glb.import
+SHA1-Digest: q32NkInQfvB7BsVwZvd5qZPS2Cw=
+
+Name: assets/assets/kendaraan/motor_0.jpg.import
+SHA1-Digest: S1PiT5hH6yGStgGjJkbnwh6Dpjg=
+
+Name: assets/assets/kendaraan/motor_1.jpg.import
+SHA1-Digest: nOp7boBcAf9zxfZPnVtqcxpabko=
+
+Name: assets/assets/kendaraan/motor_2.jpg.import
+SHA1-Digest: iTuxR4FooL6lsSF8ANC5KsL+c2Y=
+
+Name: assets/assets/kendaraan/motor_misran.glb.import
+SHA1-Digest: k5h9BFMXtOqWjpZHX7B7qg3WacU=
+
+Name: assets/assets/kendaraan/motor_misran_0.jpg.import
+SHA1-Digest: /8CtIhdvL4rIqmhkpN8iFUecVQU=
+
+Name: assets/assets/kendaraan/motor_misran_1.jpg.import
+SHA1-Digest: Hn6qEeUVKGVgEtj5QD+Z6NwU7XY=
+
+Name: assets/assets/kendaraan/motor_misran_2.jpg.import
+SHA1-Digest: dlhtwFmeU8TFa/IM/G+bV25LDkM=
+
+Name: assets/assets/kerja/kerja_angkut.png.import
+SHA1-Digest: ReWEL8CpwJh/SV8VdeSRE33o5N8=
+
+Name: assets/assets/kerja/kerja_antar.png.import
+SHA1-Digest: VINaWxhetT659y0yNRJ778TbnZE=
+
+Name: assets/assets/kerja/kerja_masjid.png.import
+SHA1-Digest: JEuDuQ0QkBneJAfs/geIF6ABn7k=
+
+Name: assets/assets/kerja/kerja_packing.png.import
+SHA1-Digest: B4rUfK/mcsisgpiCxZqo7/0l+bo=
+
+Name: assets/assets/kerja/kerja_panen.png.import
+SHA1-Digest: 4tEcb/1TyiS4Kw9fiV3ONn92CpM=
+
+Name: assets/assets/kerja/kerja_rengginang.png.import
+SHA1-Digest: 8hs0K3aNgBu9mhFcX8FmmDMUyMk=
+
+Name: assets/assets/kerja/kerja_sembako.png.import
+SHA1-Digest: 7nXPtcac77Q0oVVEZG9KWA8nCk8=
+
+Name: assets/assets/kresek/kresek.glb.import
+SHA1-Digest: HjO4eisLbp4stiRCb6f45Lx26Do=
+
+Name: assets/assets/kresek/kresek_Image_0.jpg.import
+SHA1-Digest: Qn4+f99G2gjkfREWtKzxfbWZN58=
+
+Name: assets/assets/kresek/kresek_Image_1.jpg.import
+SHA1-Digest: foKefY9wzaWdyPt4AVUHY+Mlck4=
+
+Name: assets/assets/kresek/kresek_Image_2.jpg.import
+SHA1-Digest: XILr1QLge2twgu1qHIdMd2lB72w=
+
+Name: assets/assets/latar/kios_gelap.png.import
+SHA1-Digest: veJGVQdNmw5EHpgwVEVA8Zzzxvg=
+
+Name: assets/assets/latar/latar_kosong_cocok.png.import
+SHA1-Digest: LlHGoGcOzk/LYGZiLgqwlZmWjbE=
+
+Name: assets/assets/latar/latar_warung_kosong.png.import
+SHA1-Digest: 1Bmc2+FBRWW/yV7pg6r94blByYE=
+
+Name: assets/assets/latar/latar_warung_kosong_basah.png.import
+SHA1-Digest: YLFg4QfeKMXqO300NGQHbcsiyD8=
+
+Name: assets/assets/latar/latar_warung_kosong_malam.png.import
+SHA1-Digest: 9E527HYz/DVe+QKoshixDZ7V5ZU=
+
+Name: assets/assets/latar/latar_warung_kosong_malam_basah.png.import
+SHA1-Digest: CrxedcXW3eJFINqSsZ88W0e3VS0=
+
+Name: assets/assets/latar/latar_warung_penuh.png.import
+SHA1-Digest: huqHEiNaXD32pcrlBCRLHPIEDZQ=
+
+Name: assets/assets/latar/peta_rak.png.import
+SHA1-Digest: KSTaz4JM5yQXNS+KFeS3mIs3sfY=
+
+Name: assets/assets/latar/rak_penuh.png.import
+SHA1-Digest: EEyeszJmR+7mNGxqL9NcknYg/yM=
+
+Name: assets/assets/latar/rak_penuh_malam.png.import
+SHA1-Digest: w+q0cOt8Q1s7ekT7dLFsv/DZexo=
+
+Name: assets/assets/latar/rak_setengah.png.import
+SHA1-Digest: 65KfzoUhydzltv9S6dSmyPiZc6E=
+
+Name: assets/assets/latar/rak_setengah_malam.png.import
+SHA1-Digest: 6Vl5/QQ7lg+d4d0yKJm7jXQ4D9Y=
+
+Name: assets/assets/payung/payung_merah.glb.import
+SHA1-Digest: QU89Z6A4eYrEXet/PLQZ1JDc0R4=
+
+Name: assets/assets/payung/payung_merah_0.jpg.import
+SHA1-Digest: gz5ImT/bMZ7t8y2gU/ZMoNj701Y=
+
+Name: assets/assets/payung/payung_merah_1.jpg.import
+SHA1-Digest: de/TcMXpjdwe+tcpuJSvAQ9Nkzc=
+
+Name: assets/assets/payung/payung_merah_2.jpg.import
+SHA1-Digest: x0TFazdRZqWhTpJFltDs49fylOY=
+
+Name: assets/assets/peta/area_kamar_baru.png.import
+SHA1-Digest: GN8XzqQp9pz6Aanu1/ZtiiMjJSI=
+
+Name: assets/assets/peta/area_kamar_baru_malam.png.import
+SHA1-Digest: Jah/OKZzlWtuqLbNw0Oh7ytzvxE=
+
+Name: assets/assets/peta/area_kamar_malam.png.import
+SHA1-Digest: +qenlQ6mgsXUYNLXK8/xcErksck=
+
+Name: assets/assets/peta/area_kamar_siang.png.import
+SHA1-Digest: xhMosXZVRBSpMzbRGgzdAwPoAfA=
+
+Name: assets/assets/peta/area_masjid.png.import
+SHA1-Digest: 9jwV0HWNtyBbGbyX//cZHLO5lq4=
+
+Name: assets/assets/peta/area_masjid_basah.png.import
+SHA1-Digest: V+sFA2RaFVxeFmNkw9hp7rnIt3Q=
+
+Name: assets/assets/peta/area_masjid_malam.png.import
+SHA1-Digest: naZcKgqsduwjkJAHjxFpZagu60k=
+
+Name: assets/assets/peta/area_masjid_malam_basah.png.import
+SHA1-Digest: X8mRxOpvHvGqKBMJ4GqjAa907as=
+
+Name: assets/assets/peta/area_pasar.png.import
+SHA1-Digest: zfIqDUmnv3969l2HRu4r5IIwVj4=
+
+Name: assets/assets/peta/area_pasar_basah.png.import
+SHA1-Digest: UL7OipGke2s1teLKNzPMYNA4S+o=
+
+Name: assets/assets/peta/area_pasar_malam.png.import
+SHA1-Digest: jQdS+lZ9k7A24Fch7U4Hv+Flvpc=
+
+Name: assets/assets/peta/area_pasar_malam_basah.png.import
+SHA1-Digest: 43KvcWrAXfHE2msgBKYGYPDNjxU=
+
+Name: assets/assets/peta/area_pesantren.png.import
+SHA1-Digest: Vnd4tiZXzR5aDvqNEk6VhF/768g=
+
+Name: assets/assets/peta/area_pesantren_basah.png.import
+SHA1-Digest: xOYCpXnsv/ZtJj1BXVkUJeUmtdE=
+
+Name: assets/assets/peta/area_pesantren_malam.png.import
+SHA1-Digest: efA9e9g4j3kv99sDNlEVCzqNfEg=
+
+Name: assets/assets/peta/area_pesantren_malam_basah.png.import
+SHA1-Digest: gc/0o6ZUK+eRRB6k36e2ncgkN8s=
+
+Name: assets/assets/peta/area_rumah.png.import
+SHA1-Digest: vxpgVCp0kOy05ptlgH+wnJfNNHU=
+
+Name: assets/assets/peta/area_rumah_basah.png.import
+SHA1-Digest: ps+ncz8ZRwF7yUPQbVGV2r0knUA=
+
+Name: assets/assets/peta/area_rumah_malam.png.import
+SHA1-Digest: y0UKxpgbv3xO4rubXDJ8rDTv7Xk=
+
+Name: assets/assets/peta/area_rumah_malam_basah.png.import
+SHA1-Digest: WwK+VhOBsmQN/SZCylw/cYxKJuc=
+
+Name: assets/assets/peta/area_sawah.png.import
+SHA1-Digest: fzxerisX7T95eEBSbFDYOF59ctQ=
+
+Name: assets/assets/peta/area_sawah_basah.png.import
+SHA1-Digest: R5LV28gpH2QxqLiseO2iQq5FmdA=
+
+Name: assets/assets/peta/area_sawah_basah_kabur.png.import
+SHA1-Digest: fjBzNasqb/TpOU3/U6l9/RO7ny0=
+
+Name: assets/assets/peta/area_sawah_kabur.png.import
+SHA1-Digest: O3ArAa8KnmjuESkr/hZIR4puwoU=
+
+Name: assets/assets/peta/area_sawah_malam.png.import
+SHA1-Digest: zKizmGzTZYnJ7hyAVU5OAbnHpKM=
+
+Name: assets/assets/peta/area_sawah_malam_basah.png.import
+SHA1-Digest: jgGANm7NEhzTQrZHZkYSMIZ1OWA=
+
+Name: assets/assets/peta/area_sawah_malam_basah_kabur.png.import
+SHA1-Digest: DmXWcUJ7IX+LwH7ka7f7Lt4gSAo=
+
+Name: assets/assets/peta/area_sawah_malam_kabur.png.import
+SHA1-Digest: JC4MvlQmrNtTMInE6QPoA8vTkdg=
+
+Name: assets/assets/peta/area_sd.png.import
+SHA1-Digest: AaPASxJJ+Qg5OwK5ChSyjwQrdVY=
+
+Name: assets/assets/peta/area_sd_basah.png.import
+SHA1-Digest: HGdF2bF8UX4d6zYc6wgNTFqNH6w=
+
+Name: assets/assets/peta/area_sd_malam.png.import
+SHA1-Digest: j8JiJgSYUJ8bqHSbzrWWbs6rTS4=
+
+Name: assets/assets/peta/area_sd_malam_basah.png.import
+SHA1-Digest: 9Ipd/uyz58/Rapfj001pOj60T64=
+
+Name: assets/assets/peta/peta_desa.png.import
+SHA1-Digest: 3KLfVsT/1LDX9oVmA3UhtKmJEII=
+
+Name: assets/assets/potret/agen.png.import
+SHA1-Digest: EdXjvlEe73AovV6eHnNPKvoQR0w=
+
+Name: assets/assets/potret/agus.png.import
+SHA1-Digest: RXuTYUKwx25ITfqu+S9gvhMQwvU=
+
+Name: assets/assets/potret/fariz.png.import
+SHA1-Digest: dMWRU64lep56Tp3FlFa6X+xW14o=
+
+Name: assets/assets/potret/misran.png.import
+SHA1-Digest: f2T5Q233CgblDFLmdAjuApPOrhg=
+
+Name: assets/assets/potret/warga_anak.png.import
+SHA1-Digest: 5sKDuc2zwEiPi+NX2narEWVQFrk=
+
+Name: assets/assets/potret/warga_giska.png.import
+SHA1-Digest: 2msvrG89JnUE2gwz0bTAbJCoZz0=
+
+Name: assets/assets/potret/warga_ibu_rumah_tangga.png.import
+SHA1-Digest: n2xFszkFhGs0zYW1oWMuo2cj6/w=
+
+Name: assets/assets/potret/warga_kantoran.png.import
+SHA1-Digest: +0BmIbNvFUFQypDWXi9yK9lIiX4=
+
+Name: assets/assets/potret/warga_kurir.png.import
+SHA1-Digest: R1tREpGiuul4cltVElNuvxDzKS0=
+
+Name: assets/assets/potret/warga_nenek.png.import
+SHA1-Digest: Q1dTmeH9eQfKBfx+gsqsm9IyJRY=
+
+Name: assets/assets/potret/warga_ojek.png.import
+SHA1-Digest: vZzmL91urQLZV4meQ+9CvWQCIv8=
+
+Name: assets/assets/potret/warga_pak_rt.png.import
+SHA1-Digest: uCSgWsRQ3NwdZO2LavXVNAJc1OI=
+
+Name: assets/assets/potret/warga_pelajar.png.import
+SHA1-Digest: 1XAUW6kvMnyPEuPPgeZAm/+3Qdw=
+
+Name: assets/assets/potret/warga_petani.png.import
+SHA1-Digest: 4HE8yIStwkP8wz+UrAa2ipgt2PI=
+
+Name: assets/assets/potret/warga_santri_hitam.png.import
+SHA1-Digest: kRrmG8p0OITNqEJLSMvOXGbIjTM=
+
+Name: assets/assets/potret/warga_santri_putih.png.import
+SHA1-Digest: SgGV52G4ujABxW2j9wY+S8CdFn8=
+
+Name: assets/assets/potret/warga_siswi.png.import
+SHA1-Digest: cGdYi6NXjvaVMdkUMH40ru8ib0o=
+
+Name: assets/assets/potret/warga_tukang.png.import
+SHA1-Digest: OPHalzWLPSF+z4wul9ZSdS7zqE4=
+
+Name: assets/assets/suara/adu_detak.ogg.import
+SHA1-Digest: oGBSpLE5VfUEfGqKOue3FXFekgU=
+
+Name: assets/assets/suara/adu_disalip.ogg.import
+SHA1-Digest: h3MwZ11sRIaSMZ4MEd4mxS0qW6w=
+
+Name: assets/assets/suara/adu_habis.ogg.import
+SHA1-Digest: JjrthUnShV0FdPfOpo2tMH01RhQ=
+
+Name: assets/assets/suara/adu_hitung.ogg.import
+SHA1-Digest: y0wGIRanG45I7/hlcaHhKku0rnI=
+
+Name: assets/assets/suara/adu_kalah.ogg.import
+SHA1-Digest: PVrtfczCYhQA1hwsThrnzhWeIpk=
+
+Name: assets/assets/suara/adu_ketemu.ogg.import
+SHA1-Digest: N4Hpd3eH1vs2+mMY6arSX5j0Enk=
+
+Name: assets/assets/suara/adu_menang.ogg.import
+SHA1-Digest: e4YfvlRSZXEuAJtpHuMdnb/Hdw8=
+
+Name: assets/assets/suara/adu_mulai.ogg.import
+SHA1-Digest: M4jUMewq9Cq/9hqOnxlKhcTwzJw=
+
+Name: assets/assets/suara/adu_salip.ogg.import
+SHA1-Digest: J2yTjb6eGJtjZnK1jNbtk/5wpOs=
+
+Name: assets/assets/suara/adu_tik.ogg.import
+SHA1-Digest: mAetLIuFr+VxycpVLT17I8X7/9Y=
+
+Name: assets/assets/suara/adu_vs.ogg.import
+SHA1-Digest: 0SAbNx6jOMQxFdsbcDPXJ8OBPog=
+
+Name: assets/assets/suara/adu_whoosh.ogg.import
+SHA1-Digest: sMTmDevLlcJeuR95rLTlp6Wl09k=
+
+Name: assets/assets/suara/adzan.wav.import
+SHA1-Digest: zfboy/Bfv1XBj2jp4QhwVacJeFU=
+
+Name: assets/assets/suara/ambience_malam.ogg.import
+SHA1-Digest: 7hNyORic+SPNE0tPq83dip/0pwg=
+
+Name: assets/assets/suara/ambience_siang.ogg.import
+SHA1-Digest: ViDLcKhLoXFfGVPZRThqAVmb+vY=
+
+Name: assets/assets/suara/ambulans.ogg.import
+SHA1-Digest: pdoPnqfrL6gXH34lWhK7tzzELk4=
+
+Name: assets/assets/suara/ayam_berkokok.ogg.import
+SHA1-Digest: YXvMc8+F1BW3sxcUc6f/XexUk68=
+
+Name: assets/assets/suara/judul_level.wav.import
+SHA1-Digest: wZ3U/LDUBBTwkA+57a7dXN71wc8=
+
+Name: assets/assets/suara/klakson_mobil.ogg.import
+SHA1-Digest: LpMQG4PzPVbKR3fMBAnnk17Eql8=
+
+Name: assets/assets/suara/klakson_motor.ogg.import
+SHA1-Digest: NC5/8j3Z0U4/ME4M2BfxEoX05ts=
+
+Name: assets/assets/suara/kresek.wav.import
+SHA1-Digest: cnRpb72V+s9MOEnwkofcQyNCROA=
+
+Name: assets/assets/suara/langkah_1.wav.import
+SHA1-Digest: NFsNP/bEqhoRvcrFQtFnt5tINPM=
+
+Name: assets/assets/suara/langkah_2.wav.import
+SHA1-Digest: m+CGCvnY3xfI6FL/ecW5/DoDHqo=
+
+Name: assets/assets/suara/langkah_3.wav.import
+SHA1-Digest: sibMhj0ea7yxR1vP+UYQlBm4JKc=
+
+Name: assets/assets/suara/langkah_4.wav.import
+SHA1-Digest: M7BnDkE/5X5lMfQYqkLFvmAlgTU=
+
+Name: assets/assets/suara/langkah_basah_1.wav.import
+SHA1-Digest: dJpSMLAJLN+yKTs2zcvAK7yGFGQ=
+
+Name: assets/assets/suara/langkah_basah_2.wav.import
+SHA1-Digest: tYpZBiTSZOjHjYcEEUovHICNU50=
+
+Name: assets/assets/suara/langkah_basah_3.wav.import
+SHA1-Digest: jdGY5U/IX31bHfNSsZL5J8dmRTo=
+
+Name: assets/assets/suara/langkah_basah_4.wav.import
+SHA1-Digest: gcGuaBR1RcWQrKFCXhU8CGiX4nI=
+
+Name: assets/assets/suara/mobil_datang.wav.import
+SHA1-Digest: tPe/B2VdLcfCXzMHZ9u6SQA/ot4=
+
+Name: assets/assets/suara/mobil_lewat.ogg.import
+SHA1-Digest: IS2Oxbt2vTfJcFLY1xzPG2vJ/GI=
+
+Name: assets/assets/suara/mobil_pergi.wav.import
+SHA1-Digest: Ev3w5xm7YqQHfebMpbXCqrB9rLo=
+
+Name: assets/assets/suara/motor_lewat.ogg.import
+SHA1-Digest: M6J0AcVVfz2LqbQhrntsE2rxb3k=
+
+Name: assets/assets/suara/musik_latar_1.mp3.import
+SHA1-Digest: s5y5FZ1qz6TNSL9DUdW2YoYMs7w=
+
+Name: assets/assets/suara/musik_latar_2.mp3.import
+SHA1-Digest: kGZFweoFZ813dRVXNk4akcN8t5U=
+
+Name: assets/assets/suara/musik_latar_3.mp3.import
+SHA1-Digest: QEXbsyrwLwfaSpt1Wz8B29JPgN0=
+
+Name: assets/assets/suara/musik_latar_4.mp3.import
+SHA1-Digest: zmo3FEhB5TL0aG+L05H2PjW+uYo=
+
+Name: assets/assets/suara/musik_malam.mp3.import
+SHA1-Digest: tgueA08vp5fEw+QNIRqBJhHDjlc=
+
+Name: assets/assets/suara/musik_menu.mp3.import
+SHA1-Digest: APd3nsow/7kcUuWe345SFrvYiEQ=
+
+Name: assets/assets/suara/musik_pamit.mp3.import
+SHA1-Digest: EFmpc2SZGQqRe/xtrlzsCrm9Og4=
+
+Name: assets/assets/suara/neo_meong_1.ogg.import
+SHA1-Digest: 6GA8nTPJhDTp8aJiWKZaplnOnfo=
+
+Name: assets/assets/suara/neo_meong_2.ogg.import
+SHA1-Digest: IfsOur1vk1B1HVB1IhLqwfnYQyU=
+
+Name: assets/assets/suara/neo_meong_3.ogg.import
+SHA1-Digest: 0e1ztKl175XZ7lfDu8ZbIESx50E=
+
+Name: assets/assets/suara/petir.ogg.import
+SHA1-Digest: ZLV6XbWo2ZdObROp4U8+Rnoi2AA=
+
+Name: assets/assets/suara/petir_2.ogg.import
+SHA1-Digest: 8v1ge41V5XUVuMtMS9e3gpmjD+8=
+
+Name: assets/assets/suara/petir_3.ogg.import
+SHA1-Digest: +i5xGyj/Dg4bpHl5pZR6MNw7OXg=
+
+Name: assets/assets/suara/tabrakan.ogg.import
+SHA1-Digest: IfKshBRNA/hlyzR53Yvf2HTRrFM=
+
+Name: assets/assets/suara/takbiran.mp3.import
+SHA1-Digest: swzWKM0Lw4TiYrtOZ33gkgZJ8k4=
+
+Name: assets/assets/tutorial/agus.png.import
+SHA1-Digest: gYfzPDx2QFqOQou1BePXBz5bieU=
+
+Name: assets/assets/tutorial/antre.png.import
+SHA1-Digest: dfD/zkrxNqoADHdO61lau3EL3Ko=
+
+Name: assets/assets/tutorial/cerita.png.import
+SHA1-Digest: EcFCPYTRuVBzAp2fU6/XneYFahY=
+
+Name: assets/assets/tutorial/hari.png.import
+SHA1-Digest: lPJsGc3G1F0IXX6FKxtw4/mPyFA=
+
+Name: assets/assets/tutorial/jumat.png.import
+SHA1-Digest: Pdc65NssforIpoggCT2PJodeWDY=
+
+Name: assets/assets/tutorial/kartu_agus.png.import
+SHA1-Digest: OFJRQGHdah+OYUbUHFl5cc2wDTA=
+
+Name: assets/assets/tutorial/kartu_seret.png.import
+SHA1-Digest: D5Y5ph6GJ1VJVgjwGqC0PXGYbzE=
+
+Name: assets/assets/tutorial/kerja.png.import
+SHA1-Digest: oIMreBT3qStWGjh2rh60md29erQ=
+
+Name: assets/assets/tutorial/rekap.png.import
+SHA1-Digest: WCv1VH7EGz3Q+hNBtMjvmJxPYps=
+
+Name: assets/assets/tutorial/warga.png.import
+SHA1-Digest: wrpbzNhngLWTGfEkuhKfQHC8zLU=
+
+Name: assets/assets/tutorial/warung.png.import
+SHA1-Digest: 8sM82/Pc2iJlcywJqYVwzXJf6Bk=
+
+Name: assets/assets/ui/dukung_bintang.png.import
+SHA1-Digest: /8y2qQU6yX9UkaEyGghpDCZmGow=
+
+Name: assets/assets/ui/dukung_kopi.png.import
+SHA1-Digest: YS9oeNpjBDr6Amrh6Ye5wQp7A8w=
+
+Name: assets/assets/ui/dukung_makan.png.import
+SHA1-Digest: BQtBYNXFa5InMWuxY6baGCcqvvA=
+
+Name: assets/assets/ui/ikon/ikon_192.png.import
+SHA1-Digest: pHovj8TMyOMCGMxiTYn0uzUGkbo=
+
+Name: assets/assets/ui/ikon/ikon_512.png
+SHA1-Digest: k4yKJoU7SWqV6mN1+yxd+RisNqg=
+
+Name: assets/assets/ui/ikon/ikon_512.png.import
+SHA1-Digest: IZCIxNQpQkIxbzDuErBOnee84jA=
+
+Name: assets/assets/ui/ikon/ikon_depan_432.png.import
+SHA1-Digest: gm4v5rEeQpP6oaLO7RhgyYF0w/s=
+
+Name: assets/assets/ui/ikon/ikon_ios_1024.png.import
+SHA1-Digest: QPnvkIFaQJ+DeO6LT/Kv+6WE04Q=
+
+Name: assets/assets/ui/ikon/ikon_latar_432.png.import
+SHA1-Digest: ieRZ9tqmNPXG+/QBAdcsHVDDTxQ=
+
+Name: assets/assets/ui/lemari/baju_bawaan.png.import
+SHA1-Digest: Ks+vuwZIxWBgzVXROWnm1Pss03s=
+
+Name: assets/assets/ui/lemari/baju_sarung.png.import
+SHA1-Digest: VwPjiKq5GmJeZqotRBIz1tQjbQ0=
+
+Name: assets/assets/ui/lemari/siluet.png.import
+SHA1-Digest: z6PfKnAiERA+DzGcVfvDUA7K4C4=
+
+Name: assets/assets/ui/logo_game.png
+SHA1-Digest: 1feanX6c9Q1mHDQwmfglQj7Slwk=
+
+Name: assets/assets/ui/logo_game.png.import
+SHA1-Digest: cCRhRdLcELZhAwS+zyHADnKKAdc=
+
+Name: assets/assets/ui/logo_studio.png.import
+SHA1-Digest: uYWUWY4t3P0EBrm74L2CwexI1y4=
+
+Name: assets/assets/upgrade/bangku.glb.import
+SHA1-Digest: UcYyeePwEGSs5c9my4ovBuPPTaA=
+
+Name: assets/assets/upgrade/bangku_0.jpg.import
+SHA1-Digest: K4IAEJ0L68ZRJRcty0iP3lbQ3I8=
+
+Name: assets/assets/upgrade/bangku_1.jpg.import
+SHA1-Digest: tg2B02QMKQM80P3OOrWdqsJF6J4=
+
+Name: assets/assets/upgrade/bangku_2.jpg.import
+SHA1-Digest: aIGP6GcAOs10VaqkkaUI9AKRggg=
+
+Name: assets/assets/upgrade/cctv.glb.import
+SHA1-Digest: i3bHjEdeVWnvUnpQh+L3LcZHACI=
+
+Name: assets/assets/upgrade/cctv_0.jpg.import
+SHA1-Digest: b7s+sSr/GUmQGj15GlZNND0hw04=
+
+Name: assets/assets/upgrade/cctv_1.jpg.import
+SHA1-Digest: OKsirF08mFuhjPK9AwlpCFDnAdo=
+
+Name: assets/assets/upgrade/cctv_2.jpg.import
+SHA1-Digest: iJROvz4BJ3JKCZiwjjI7QdeVJc4=
+
+Name: assets/assets/upgrade/etalase_kaca.glb.import
+SHA1-Digest: BCzKSYHcMXNqjEYfWLvOc6PGFOs=
+
+Name: assets/assets/upgrade/etalase_kaca_0.jpg.import
+SHA1-Digest: PKvenXbPdJR82lpuzAV80NSNO34=
+
+Name: assets/assets/upgrade/etalase_kaca_1.jpg.import
+SHA1-Digest: 5lbh/2Fb9919PV+3u4Oqx2/2IsU=
+
+Name: assets/assets/upgrade/etalase_kaca_2.jpg.import
+SHA1-Digest: gfFC4Yqj4WebfSi7dsVVB/DoPUY=
+
+Name: assets/assets/upgrade/gas_galon_0.jpg.import
+SHA1-Digest: m3CpVDK7wo0AHtTjAx3OePFv4Ok=
+
+Name: assets/assets/upgrade/gas_galon_1.jpg.import
+SHA1-Digest: +jOA6VvW6ODFmqgaKwqyKV+lPr0=
+
+Name: assets/assets/upgrade/gas_galon_2.jpg.import
+SHA1-Digest: NsPKnNARbzUxLfayb9dboh1vH88=
+
+Name: assets/assets/upgrade/genset.glb.import
+SHA1-Digest: N1dsHbjpj0nEVcBeWef5JwwCQ+8=
+
+Name: assets/assets/upgrade/genset_0.jpg.import
+SHA1-Digest: vU94153DSnYXNI8nIRdFx1GM5Kk=
+
+Name: assets/assets/upgrade/genset_1.jpg.import
+SHA1-Digest: wEmffHsqvMsCO/x4Dxr6Ux0UdcE=
+
+Name: assets/assets/upgrade/genset_2.jpg.import
+SHA1-Digest: u9caC0+W+g8g99gtkYa4IPrDOCg=
+
+Name: assets/assets/upgrade/ikon/bangku.png.import
+SHA1-Digest: dJRlwHG2cp2yUkem7vuo/rKgwB0=
+
+Name: assets/assets/upgrade/ikon/bangku.svg.import
+SHA1-Digest: YfWzS1HJMG1UuNz/8RRmUu8uTXA=
+
+Name: assets/assets/upgrade/ikon/cctv.png.import
+SHA1-Digest: h6s9sipJQPFxLzPLdYHPdNHTH/g=
+
+Name: assets/assets/upgrade/ikon/cctv.svg.import
+SHA1-Digest: +uf9wyfD4a+hmWX8I2zk6pcYiho=
+
+Name: assets/assets/upgrade/ikon/etalase.png.import
+SHA1-Digest: zX8svrIS28FiJ60WAXNA5EPRujM=
+
+Name: assets/assets/upgrade/ikon/etalase.svg.import
+SHA1-Digest: zN1GgVB82JdJXmq7jJHka7SjAsU=
+
+Name: assets/assets/upgrade/ikon/gembok.svg.import
+SHA1-Digest: 9jHr5LrlIJidvGKjAtRQkpZcxA0=
+
+Name: assets/assets/upgrade/ikon/genset.png.import
+SHA1-Digest: trMjbHVaAa04cIoixHYNwZWoIz8=
+
+Name: assets/assets/upgrade/ikon/genset.svg.import
+SHA1-Digest: 5s7Ev2GXNh0h+CvHlL7WA+JBgJk=
+
+Name: assets/assets/upgrade/ikon/gudang.png.import
+SHA1-Digest: jvgNg0sr3c7SQRGy/22uwhoMWR0=
+
+Name: assets/assets/upgrade/ikon/gudang.svg.import
+SHA1-Digest: 7anPoCysEpVA9iBt3Sd6VZKPB0U=
+
+Name: assets/assets/upgrade/ikon/kipas.png.import
+SHA1-Digest: 8LVT+5uG5orMKXSTvy7kMAmQZiA=
+
+Name: assets/assets/upgrade/ikon/kipas.svg.import
+SHA1-Digest: I3HqglbBjpLDReuF3AE7Ggc/uQY=
+
+Name: assets/assets/upgrade/ikon/kulkas.svg.import
+SHA1-Digest: EvqVt5UgvJCezLdsBMxrQgnmqfU=
+
+Name: assets/assets/upgrade/ikon/kurir_cepat.png.import
+SHA1-Digest: +/JMnv7x2WwfZNnfAlB8Ju2Hm4o=
+
+Name: assets/assets/upgrade/ikon/kurir_cepat.svg.import
+SHA1-Digest: +lkxmDrguT8FTVho+lujMADHUyk=
+
+Name: assets/assets/upgrade/ikon/lampu.png.import
+SHA1-Digest: owfE7TaXSwcTOzRwh0w4VTXf5sI=
+
+Name: assets/assets/upgrade/ikon/lampu.svg.import
+SHA1-Digest: xMl567GJNX95kptjrxX9JQSc/Cw=
+
+Name: assets/assets/upgrade/ikon/meja_kayu.svg.import
+SHA1-Digest: j9alAZOr5meAALtfUnGan7Zr+Rw=
+
+Name: assets/assets/upgrade/ikon/qris.png.import
+SHA1-Digest: jHLG37gm/veXAN3y1h7E1z4cEbU=
+
+Name: assets/assets/upgrade/ikon/qris.svg.import
+SHA1-Digest: Qs3hHQAjD88Ww9fZH/RIqUnpvaU=
+
+Name: assets/assets/upgrade/ikon/radio.png.import
+SHA1-Digest: gARvvSPWIlgOPmzxEW2JzG8nvkY=
+
+Name: assets/assets/upgrade/ikon/radio.svg.import
+SHA1-Digest: qhAD+T0qgkIOpqB4zfOtU1/eiKk=
+
+Name: assets/assets/upgrade/ikon/spanduk.png.import
+SHA1-Digest: dyUF1v2DD97t7Ylsig7bRz2LTDQ=
+
+Name: assets/assets/upgrade/ikon/spanduk.svg.import
+SHA1-Digest: 2HHNYxyelOzJJrCj0/3BLGnFoVI=
+
+Name: assets/assets/upgrade/ikon/tv_warung.svg.import
+SHA1-Digest: N4cs2Bj69Tj6KvUVGQUyXF5/4JY=
+
+Name: assets/assets/upgrade/ikon/wifi.png.import
+SHA1-Digest: lBa/1EctWctJqCtN+y9UqLOSHjg=
+
+Name: assets/assets/upgrade/kardus.glb.import
+SHA1-Digest: 5PLX+zkYJiWuLT7Y2o329vamaJc=
+
+Name: assets/assets/upgrade/kardus_0.jpg.import
+SHA1-Digest: zkk72Ns8QAba7GN2YhJFzsHz0D4=
+
+Name: assets/assets/upgrade/kardus_1.jpg.import
+SHA1-Digest: wdH/g1LDOW+zf7uYuDLlXH7EhHY=
+
+Name: assets/assets/upgrade/kardus_2.jpg.import
+SHA1-Digest: RhnZZVAqZndZc93Vw5XFF5zzGTM=
+
+Name: assets/assets/upgrade/kardus_bawa.glb.import
+SHA1-Digest: LFmCmIsPV8DIi4Hxo36jupx/5CQ=
+
+Name: assets/assets/upgrade/kardus_bawa_0.jpg.import
+SHA1-Digest: ETmmI6V0G4vmv7/DuAtc828tou4=
+
+Name: assets/assets/upgrade/kardus_bawa_1.jpg.import
+SHA1-Digest: UhfR/duYfALgiXr91L6ZzzfS63M=
+
+Name: assets/assets/upgrade/kardus_bawa_2.jpg.import
+SHA1-Digest: tnGjcnmEoh7RUEvFWgYK3N+oBPw=
+
+Name: assets/assets/upgrade/kipas.glb.import
+SHA1-Digest: LcfpPovEGR6r4GLDEMj+bIUMvHA=
+
+Name: assets/assets/upgrade/kipas_0.jpg.import
+SHA1-Digest: wu3chtbdJpHrIapHI2LzttwrWis=
+
+Name: assets/assets/upgrade/kipas_1.jpg.import
+SHA1-Digest: 7+xAtaq8QnHZPVJaQQ4XQRAAIG8=
+
+Name: assets/assets/upgrade/kipas_2.jpg.import
+SHA1-Digest: DRCaYGhO4L16BwwHJKe3sRWReDo=
+
+Name: assets/assets/upgrade/kulkas_0.jpg.import
+SHA1-Digest: J/yMjT0mZTVKW1siQN6AVNjqThI=
+
+Name: assets/assets/upgrade/kulkas_1.jpg.import
+SHA1-Digest: RewJNgOqijzRTG+eFAngb2t1aUw=
+
+Name: assets/assets/upgrade/kulkas_2.jpg.import
+SHA1-Digest: 92mYbqaHbLo8mgsGNLrrepNnDmg=
+
+Name: assets/assets/upgrade/meja_kayu_0.jpg.import
+SHA1-Digest: bcsEwqLQ+W9UJzmQAoctwctQGJQ=
+
+Name: assets/assets/upgrade/meja_kayu_1.jpg.import
+SHA1-Digest: xqBj4WOctcW0wnybxviTiyRquMs=
+
+Name: assets/assets/upgrade/meja_kayu_2.jpg.import
+SHA1-Digest: g1yhYE4jT9n39P9DB3wwoqvv8o4=
+
+Name: assets/assets/upgrade/motor_milik.glb.import
+SHA1-Digest: 20DiCGZ2ejCbtGzshp/kPmdB5yg=
+
+Name: assets/assets/upgrade/motor_milik_0.jpg.import
+SHA1-Digest: 2YdSVeRX+M3gSJb498ni2gScmuo=
+
+Name: assets/assets/upgrade/motor_milik_1.jpg.import
+SHA1-Digest: ixkSl/dDU8p4lYf05kBJe+yqOxA=
+
+Name: assets/assets/upgrade/motor_milik_2.jpg.import
+SHA1-Digest: 945V8qMCX6GwCBJPv4dfPTmbSRQ=
+
+Name: assets/assets/upgrade/qris.glb.import
+SHA1-Digest: 23THfdsGfsL5Bb8YBRurtO0EuQg=
+
+Name: assets/assets/upgrade/qris_0.jpg.import
+SHA1-Digest: Kg+dHJH5/Skco+0pNv748/RQk7c=
+
+Name: assets/assets/upgrade/qris_1.jpg.import
+SHA1-Digest: FpNBMBB3Dj7oAmm/9cZUGLsm9L4=
+
+Name: assets/assets/upgrade/qris_2.jpg.import
+SHA1-Digest: OGhO2UO6L011orNuengzTowA2IA=
+
+Name: assets/assets/upgrade/radio.glb.import
+SHA1-Digest: 881yoj5qUfQkzJZN/qdCS0rVs1M=
+
+Name: assets/assets/upgrade/radio_0.jpg.import
+SHA1-Digest: JQsqUwGjI7LOU6FFUnpEX7KJZq0=
+
+Name: assets/assets/upgrade/radio_1.jpg.import
+SHA1-Digest: qGRCtX8uMU4khGDKVlRZwQgNYEY=
+
+Name: assets/assets/upgrade/radio_2.jpg.import
+SHA1-Digest: 5XYvYWUWPC3ow03b+CVC+GzmstA=
+
+Name: assets/assets/upgrade/tv_warung.glb.import
+SHA1-Digest: W58Acxpzk1gHLLwwbn5i6ms1a7o=
+
+Name: assets/assets/upgrade/tv_warung_0.jpg.import
+SHA1-Digest: SdiARMYyw+0ni1yVXyl2NuCzfFg=
+
+Name: assets/assets/upgrade/tv_warung_1.jpg.import
+SHA1-Digest: gb+ok7DNyiSb/n4ycyeoaSGI4xs=
+
+Name: assets/assets/upgrade/tv_warung_2.jpg.import
+SHA1-Digest: kx4s8W4GELuAovKAlqSCn48TFDE=
+
+Name: assets/assets/upgrade/wifi.glb.import
+SHA1-Digest: 5gU0nx0fA90cM3EjnARfQIPTpaE=
+
+Name: assets/assets/upgrade/wifi_0.jpg.import
+SHA1-Digest: GpZ+64Re0PVDKLaMxjfWdicuX1o=
+
+Name: assets/assets/upgrade/wifi_1.jpg.import
+SHA1-Digest: mkUdYCXh6l03M5XbWYrAjIVkTE0=
+
+Name: assets/assets/upgrade/wifi_2.jpg.import
+SHA1-Digest: WonU4jQ5pir7kkZurSYUlW2nfKw=
+
+Name: assets/assets/video/intro_warung.ogv
+SHA1-Digest: trnqhBX9Fixx3bz7YSfPRym5qh8=
+
+Name: assets/assets/video/logo_studio.ogv
+SHA1-Digest: F1ckkaoma+LYhGp7oWcfx37VtaA=
+
+Name: assets/assets/wishlist/motor.jpg.import
+SHA1-Digest: GPqoyyapPZhJ7L2kcJrlN2W+wKQ=
+
+Name: assets/data/barang.json
+SHA1-Digest: 90x+76X2qdQgQY27E9tR9Pv5Cic=
+
+Name: assets/data/cerita.json
+SHA1-Digest: azEq2UbMudU/IpLihov3llBKN+4=
+
+Name: assets/data/event.json
+SHA1-Digest: ddlWKjZHhZQha8EQIaz6eZZ4Lgw=
+
+Name: assets/data/hasil_alam.json
+SHA1-Digest: QTTari+NYNyXi0vRY03+v++MsWw=
+
+Name: assets/data/kasir.json
+SHA1-Digest: MZPoIFENcubv6r80QEQxcektBrc=
+
+Name: assets/data/kejadian.json
+SHA1-Digest: Q2fdpVw/3xmzJibT73yMwyI0IEg=
+
+Name: assets/data/pelanggan.json
+SHA1-Digest: vN0ojhXmkR3x/661PD8wM7Gb0sE=
+
+Name: assets/data/peta.json
+SHA1-Digest: S2f136+vBdLM1ZwoI7/3wzMwyY0=
+
+Name: assets/data/pose_duduk.json
+SHA1-Digest: mD2OTQh28EgC99aD1+lJTovAXXs=
+
+Name: assets/data/tata_rak.json
+SHA1-Digest: yTs6wmRErJVURErHjuhIWpsAYf4=
+
+Name: assets/data/teks_ibu.json
+SHA1-Digest: YPakLJRA5nDV3dT33m/9qUhzyD8=
+
+Name: assets/data/terjemahan_en.json
+SHA1-Digest: AqW+IsO6aE2orKS03aEJ9QhrdSE=
+
+Name: assets/data/tugas.json
+SHA1-Digest: oZUSp3LuIxUTzVrZEiiPyyUpKrg=
+
+Name: assets/data/upgrade.json
+SHA1-Digest: LluOi2JyQ+Oxd8X/uwq5gJjE3Wc=
+
+Name: assets/data/varian_npc.json
+SHA1-Digest: t5MCVbM5sJLZOg0V0lbPYp0I9Q0=
+
+Name: assets/data/warga.json
+SHA1-Digest: kA7ID7AoJXyEfKtZUoNATwATmRU=
+
+Name: assets/gaya_hud.gd
+SHA1-Digest: I0+8q/1G0GF58Cm47QbLcaKwD2I=
+
+Name: assets/icon.svg.import
+SHA1-Digest: rvQgU/xPvy77Es1EIvUG0dWhoc8=
+
+Name: assets/ios/plugins/godot-unity-ads/UnityAds.xcframework/ios-arm6
+ 4/UnityAds.framework/Modules/UnityAds.swiftmodule/arm64-apple-ios.abi
+ .json
+SHA1-Digest: nWFiCG9kG9PPXi4Z1F0KEXLeokY=
+
+Name: assets/ios/plugins/godot-unity-ads/UnityAds.xcframework/ios-arm6
+ 4_x86_64-simulator/UnityAds.framework/Modules/UnityAds.swiftmodule/ar
+ m64-apple-ios-simulator.abi.json
+SHA1-Digest: SNAorGvH5TNdLIG8WsZ/bRLSjhE=
+
+Name: assets/ios/plugins/godot-unity-ads/UnityAds.xcframework/ios-arm6
+ 4_x86_64-simulator/UnityAds.framework/Modules/UnityAds.swiftmodule/x8
+ 6_64-apple-ios-simulator.abi.json
+SHA1-Digest: HOYqYJ0sp7PvkgpoEahFt/DwAVI=
+
+Name: assets/project.binary
+SHA1-Digest: xmXlkY5U3shk9FTEQ8e3Kjlf2X8=
+
+Name: assets/rekam/rek_promo_neopaw.gd.remap
+SHA1-Digest: tfktxOFpRAX95JtFvDPFkcDVApU=
+
+Name: assets/rekam/rek_promo_neopaw.gdc
+SHA1-Digest: +toXNe94hkGVREXOxXJJxbhp9DM=
+
+Name: assets/scenes/intro.tscn.remap
+SHA1-Digest: d/1TvR4l5NfsbbZ2LXhhXIh3HVc=
+
+Name: assets/scenes/jelajah.tscn.remap
+SHA1-Digest: 4Ygk8PUyIJoeJSheHdSYg4CFhKo=
+
+Name: assets/scenes/main_menu.tscn.remap
+SHA1-Digest: /xvrp+ZioxBwkWuFsVzxm/iwOiI=
+
+Name: assets/scenes/pengaturan.tscn.remap
+SHA1-Digest: iAqbj7JE/+S5YPyvfGkB3iuPjuk=
+
+Name: assets/scenes/pilih_penjaga.tscn.remap
+SHA1-Digest: JYZP38kcW1BxTHbpyIJlGqeXttg=
+
+Name: assets/scenes/placeholder.tscn.remap
+SHA1-Digest: wlQ1Q9frvYowTsHyQSRgenJFt2g=
+
+Name: assets/scenes/warung.tscn.remap
+SHA1-Digest: PaDMR707qiUsQvyXnU4ems3DRi0=
+
+Name: assets/scripts/adu_laris.gd.remap
+SHA1-Digest: vHJmp05OBLWxrTzrYzowxqeaMQs=
+
+Name: assets/scripts/adu_laris.gdc
+SHA1-Digest: LYLVAvMq4sPKbvB4U4M65jBjyiQ=
+
+Name: assets/scripts/ajak_ulasan.gd.remap
+SHA1-Digest: Eh6zpyshPPnPtJ7kbFU9QXfwM4A=
+
+Name: assets/scripts/ajak_ulasan.gdc
+SHA1-Digest: 5M6MTI6Dl5t+45hz8ATp5qek4Gk=
+
+Name: assets/scripts/akun_ajak.gd.remap
+SHA1-Digest: nXF4eyWwzXnJf3oHY5ERO3+sC7E=
+
+Name: assets/scripts/akun_ajak.gdc
+SHA1-Digest: byi4cNmDGn+FG1x3998JgmB7gMk=
+
+Name: assets/scripts/akun_online.gd.remap
+SHA1-Digest: 1ALrSGyOKWAWMbMolnRf9ZAFkEA=
+
+Name: assets/scripts/akun_online.gdc
+SHA1-Digest: 3uQmLd3ScmUWDjT7s/C53TZvhzg=
+
+Name: assets/scripts/akun_tautan.gd.remap
+SHA1-Digest: xhLxttD121ga5LT4LeHhKxWxPVo=
+
+Name: assets/scripts/akun_tautan.gdc
+SHA1-Digest: eJUWFvZ/E0tbCN8Hjd0AODzVUDw=
+
+Name: assets/scripts/analitik.gd.remap
+SHA1-Digest: 7dL3dPDAVw0D8aKJ1vRy6aiOh5U=
+
+Name: assets/scripts/analitik.gdc
+SHA1-Digest: IoDNlBRblul4yMq4gy+JWpCR+Mo=
+
+Name: assets/scripts/awas_kendaraan.gd.remap
+SHA1-Digest: IcOeYLvSrT/rAg/baRETsOeQKRI=
+
+Name: assets/scripts/awas_kendaraan.gdc
+SHA1-Digest: /+GLylY+sk2EmE2GEpvVGiyvbn8=
+
+Name: assets/scripts/bagikan.gd.remap
+SHA1-Digest: dQv1CQSYlo0Md5kvaDrjwZ2I+yY=
+
+Name: assets/scripts/bagikan.gdc
+SHA1-Digest: ZjInCd5ySXRFm20A+VEJXbLRtng=
+
+Name: assets/scripts/banjir.gd.remap
+SHA1-Digest: K7wFWwvBDxi1Ekh27IvMyOuBAD4=
+
+Name: assets/scripts/banjir.gdc
+SHA1-Digest: WjVKsJBBMbsVqSYkfx1iY1Ahdl4=
+
+Name: assets/scripts/bar_energi.gd.remap
+SHA1-Digest: K+lRGiu5vYmkRU5Hi9ny0LdJzVo=
+
+Name: assets/scripts/bar_energi.gdc
+SHA1-Digest: gu0rakXS4INNUTSxCZKFr8traB4=
+
+Name: assets/scripts/buku_hutang.gd.remap
+SHA1-Digest: zAS+WWlQxwv9Qmt1qus/QNo6HVM=
+
+Name: assets/scripts/buku_hutang.gdc
+SHA1-Digest: n2yYYGEvqqPsV/KVgBR5HaqtcO4=
+
+Name: assets/scripts/bungkuk.gd.remap
+SHA1-Digest: K3vqsxC72xoLtu6wiH4zkgr6iqU=
+
+Name: assets/scripts/bungkuk.gdc
+SHA1-Digest: j7ZyFvHNrZGrUvxpvEIZmMLpTKs=
+
+Name: assets/scripts/cadangan_warung.gd.remap
+SHA1-Digest: KjzELuwFcfRu++X2uSAWWUt6PIA=
+
+Name: assets/scripts/cadangan_warung.gdc
+SHA1-Digest: Tw+JQr8eAmKQUpzKyXO0CIFH8JI=
+
+Name: assets/scripts/cek_integritas.gd.remap
+SHA1-Digest: jpOjtTv0UUMHH0jGRD/CQLqmc2A=
+
+Name: assets/scripts/cek_integritas.gdc
+SHA1-Digest: hCYmEmKzyhOe9NGh75a+f8vrsV8=
+
+Name: assets/scripts/cek_versi.gd.remap
+SHA1-Digest: DAfNjzWDj1FUqu+jLaruEVcxpg0=
+
+Name: assets/scripts/cek_versi.gdc
+SHA1-Digest: R94Hr6QXxhTHjrqQJ91gM+VQ2uQ=
+
+Name: assets/scripts/cerita_ui.gd.remap
+SHA1-Digest: AoDb1T0W5fkyOnz2dP20pqFEf50=
+
+Name: assets/scripts/cerita_ui.gdc
+SHA1-Digest: U7aDHIbTdsisdhPspvSL9l3HoXM=
+
+Name: assets/scripts/dialog_bawah.gd.remap
+SHA1-Digest: zgEvPGCkL+VgN+mfHWAUb3uJfBY=
+
+Name: assets/scripts/dialog_bawah.gdc
+SHA1-Digest: ABQccaGv8Z2aOftPNjfF27uDzMg=
+
+Name: assets/scripts/doa_ui.gd.remap
+SHA1-Digest: /fLeQaU0v4YlHi6TozQkdy/2wWg=
+
+Name: assets/scripts/doa_ui.gdc
+SHA1-Digest: FTZaLouSjoaOgqI1VS/vbC83aXg=
+
+Name: assets/scripts/dukungan.gd.remap
+SHA1-Digest: CvN6++HY3n9xp0E75JPumy0yLJI=
+
+Name: assets/scripts/dukungan.gdc
+SHA1-Digest: sCaZcp1rcNdDxjQ8wInNIxeI488=
+
+Name: assets/scripts/foto_profil.gd.remap
+SHA1-Digest: qkebKjuSjdQe1UJkIuI6vFk5aNs=
+
+Name: assets/scripts/foto_profil.gdc
+SHA1-Digest: Gm1+3+2kn4CtLfolnldSI8G1rj4=
+
+Name: assets/scripts/game_state.gd.remap
+SHA1-Digest: BheM7+/xlATg7OVBF8HUPg3DPdY=
+
+Name: assets/scripts/game_state.gdc
+SHA1-Digest: bcaZP6tCjBIdvI3fgr5v2r5Qbj4=
+
+Name: assets/scripts/ganti_nama_warung.gd.remap
+SHA1-Digest: b7t9hJTqyttgjA2mRmDXUXuAShY=
+
+Name: assets/scripts/ganti_nama_warung.gdc
+SHA1-Digest: 7icWwDvZNiD7mytSx+CtvZH/ygg=
+
+Name: assets/scripts/gaya_hud.gd.remap
+SHA1-Digest: CwU+QMGnwhrez3ADvamko+9LBYg=
+
+Name: assets/scripts/gaya_hud.gdc
+SHA1-Digest: NaImZV1BhRzJkHNwh7/R6CVmGJM=
+
+Name: assets/scripts/grafik_laba.gd.remap
+SHA1-Digest: 9Wa0tGOnqe2t6mSJawebjD6lf/M=
+
+Name: assets/scripts/grafik_laba.gdc
+SHA1-Digest: RCaI9VSrKJcgCC1JjAgfhTgP6e0=
+
+Name: assets/scripts/grafik_riwayat.gd.remap
+SHA1-Digest: cuV0ul9aj3sMW4E0KShc2Tb1Hy0=
+
+Name: assets/scripts/grafik_riwayat.gdc
+SHA1-Digest: Bn1Qv509r3rF+p4uUFnT6GLYjNU=
+
+Name: assets/scripts/grosir_pasar.gd.remap
+SHA1-Digest: gA2dsTW7Gu9qNlxRFTFu3mzIg34=
+
+Name: assets/scripts/grosir_pasar.gdc
+SHA1-Digest: hCH7sx8OE99fcKmuL9mEC+WV9YY=
+
+Name: assets/scripts/hp/app_belanja.gd.remap
+SHA1-Digest: IJH44Qn1xmh9GgdoKSz/Nr8diJI=
+
+Name: assets/scripts/hp/app_belanja.gdc
+SHA1-Digest: Met+zukhfSNB7eRnDXlBmwxEkuM=
+
+Name: assets/scripts/hp/app_bukukas.gd.remap
+SHA1-Digest: hdWzYzpGQ0hJAe0e7HVRjcd92zc=
+
+Name: assets/scripts/hp/app_bukukas.gdc
+SHA1-Digest: t8x59gf5xxwM5XalNTO8rECeq3w=
+
+Name: assets/scripts/hp/app_harga.gd.remap
+SHA1-Digest: L0pgl+NLk+NQbTyr7lLSojTWyBI=
+
+Name: assets/scripts/hp/app_harga.gdc
+SHA1-Digest: 3jaxGsxI8ccV9HuUTGAPL2zW+AY=
+
+Name: assets/scripts/hp/app_kalender.gd.remap
+SHA1-Digest: BVv5mjnNCl8hjFQn3mOvAHvUd7k=
+
+Name: assets/scripts/hp/app_kalender.gdc
+SHA1-Digest: HzAumhOktf0Z8mzjtrC1p7vNdd0=
+
+Name: assets/scripts/hp/app_kalkulator.gd.remap
+SHA1-Digest: L5YCebaaTL3aN91lVr86+8aaAeo=
+
+Name: assets/scripts/hp/app_kalkulator.gdc
+SHA1-Digest: KwL9s/ldvHXEUHe6JTGaM/YxTIk=
+
+Name: assets/scripts/hp/app_kontak.gd.remap
+SHA1-Digest: 32EY+e7PsbXg7Q11R19EBm4xIQM=
+
+Name: assets/scripts/hp/app_kontak.gdc
+SHA1-Digest: gg3eZEQu317RpArM4AmgcNEW/Ac=
+
+Name: assets/scripts/hp/app_mbanking.gd.remap
+SHA1-Digest: 3oIMzdXnaeg9ILUnPkU0IUR5nM0=
+
+Name: assets/scripts/hp/app_mbanking.gdc
+SHA1-Digest: 1s/PdvnGgYMhiHFBhALLd7KJVa0=
+
+Name: assets/scripts/hp/app_misi.gd.remap
+SHA1-Digest: KnWQY4yrInBU+FxltfC+Ogl7uXw=
+
+Name: assets/scripts/hp/app_misi.gdc
+SHA1-Digest: Bvm89l1J05CK6oHUZlMh1xNAlWI=
+
+Name: assets/scripts/hp/app_ojol.gd.remap
+SHA1-Digest: pYUOx8rH/NdWRD5gTfM8h8TUK8c=
+
+Name: assets/scripts/hp/app_ojol.gdc
+SHA1-Digest: unruaw27JnbembQ54h0stwC56t8=
+
+Name: assets/scripts/hp/app_panduan.gd.remap
+SHA1-Digest: X5rq94dhUC7FPbA6yiSrnkgMjdw=
+
+Name: assets/scripts/hp/app_panduan.gdc
+SHA1-Digest: 1lYX3ON6qapKQmREZLHjO76NUJ8=
+
+Name: assets/scripts/hp/app_papan.gd.remap
+SHA1-Digest: 2EEfA7ZKZT0x1lYyiIcHXweTTNU=
+
+Name: assets/scripts/hp/app_papan.gdc
+SHA1-Digest: luHWKZFEUXSGYLvaEwYHkU0L98Y=
+
+Name: assets/scripts/hp/app_peta.gd.remap
+SHA1-Digest: A0moDmt+SFBHL1+k2np/ONVIM/A=
+
+Name: assets/scripts/hp/app_peta.gdc
+SHA1-Digest: /y/WfBilgqhhibeNRoiihdCLNTY=
+
+Name: assets/scripts/hp/app_tas.gd.remap
+SHA1-Digest: 4HQ/OHwnYV2xjGlli+yqkqOe7PI=
+
+Name: assets/scripts/hp/app_tas.gdc
+SHA1-Digest: KTDsU06ENQ3b6MSQ8M3G3IYx98s=
+
+Name: assets/scripts/hp/app_ulasan.gd.remap
+SHA1-Digest: 3OFDuXBngFJR5FWmPOtGi+4JqJ4=
+
+Name: assets/scripts/hp/app_ulasan.gdc
+SHA1-Digest: hg2PZox5fWoHC3kJu2KNh2y3t80=
+
+Name: assets/scripts/hp/app_upgrade.gd.remap
+SHA1-Digest: GJ04Eso3MNGq1VHgHnZW+SfbqXM=
+
+Name: assets/scripts/hp/app_upgrade.gdc
+SHA1-Digest: U2aNW1kQeYgO5qgWFU+SBJTmBO8=
+
+Name: assets/scripts/hp/app_wasap.gd.remap
+SHA1-Digest: sKPWBXO+PJBgMGQvjY/usFfLlXA=
+
+Name: assets/scripts/hp/app_wasap.gdc
+SHA1-Digest: 7O9Dq9kae4xY+9nSk5I+PGcYfIs=
+
+Name: assets/scripts/hp/app_wishlist.gd.remap
+SHA1-Digest: ennkOIPrxaQPjvAHtceF1dfMNV0=
+
+Name: assets/scripts/hp/app_wishlist.gdc
+SHA1-Digest: TM+gCcmCuXLQBueqqjh+CStENYI=
+
+Name: assets/scripts/hp/bar_akrab.gd.remap
+SHA1-Digest: 0fC4rJcoNn66r3IiRVzYxX7RHSo=
+
+Name: assets/scripts/hp/bar_akrab.gdc
+SHA1-Digest: h4hhDXkKHia7C8Tv/L5D8O+jLkA=
+
+Name: assets/scripts/hp/gulir_sentuh.gd.remap
+SHA1-Digest: naR5Ef2asHTP4uhLg0N/K2BJOL0=
+
+Name: assets/scripts/hp/gulir_sentuh.gdc
+SHA1-Digest: NVI+5Z5rhL1tsPIXVv3FoYSOQiE=
+
+Name: assets/scripts/hp/hp.gd.remap
+SHA1-Digest: 5k5dnUcjDji7pM+qs/6CcAJc5tI=
+
+Name: assets/scripts/hp/hp.gdc
+SHA1-Digest: Zj3DfjwRJ+2akHxbdjzqjWjY4D0=
+
+Name: assets/scripts/hp/hp_ui.gd.remap
+SHA1-Digest: P7vzck0dVY070NBv8PNBRd4lajs=
+
+Name: assets/scripts/hp/hp_ui.gdc
+SHA1-Digest: BGA9h3Dy1aud9AY8nAQPdF4lhYY=
+
+Name: assets/scripts/hp/ikon_keranjang.gd.remap
+SHA1-Digest: 0S9h2MxsfKGGrLJc9Jw4NmHebGQ=
+
+Name: assets/scripts/hp/ikon_keranjang.gdc
+SHA1-Digest: FNK0R3sRJltXa+AJBpAbF6tFpg0=
+
+Name: assets/scripts/hujan.gd.remap
+SHA1-Digest: JL2XNB74sy1XO4DN/7KZNEgYgIA=
+
+Name: assets/scripts/hujan.gdc
+SHA1-Digest: fL/Yg1kbTP2MFEgec8MmAxI7HZk=
+
+Name: assets/scripts/iklan_contoh.gd.remap
+SHA1-Digest: 8kHVonUcBpnNyEpNJYzDCh2fuhY=
+
+Name: assets/scripts/iklan_contoh.gdc
+SHA1-Digest: cEyWkOTA1ERUBLjoeKUTfgADAs8=
+
+Name: assets/scripts/iklan_unity.gd.remap
+SHA1-Digest: RD8hXMDD6U6DE67thr0RGq9tHm0=
+
+Name: assets/scripts/iklan_unity.gdc
+SHA1-Digest: ORIg79VGO+lXRm0T6uESmitHAiA=
+
+Name: assets/scripts/info_hadiah.gd.remap
+SHA1-Digest: PdqReaQAh2zY7SfkeTZowCD1Dyc=
+
+Name: assets/scripts/info_hadiah.gdc
+SHA1-Digest: dQdrpJU1ImgyJqo0DzkBEg9vYZ8=
+
+Name: assets/scripts/info_kode_pendukung.gd.remap
+SHA1-Digest: sE9uNjkrBO0IWgZneZa8ZeoEFmw=
+
+Name: assets/scripts/info_kode_pendukung.gdc
+SHA1-Digest: fx3mFuoHPNPI61vt4kc+wZyAuQo=
+
+Name: assets/scripts/info_misi.gd.remap
+SHA1-Digest: lIwQfbcoBkU2hc4MChdJ0Br0EDM=
+
+Name: assets/scripts/info_misi.gdc
+SHA1-Digest: /YcSMIgFsKGXbiPk/vOi2vou+20=
+
+Name: assets/scripts/intro.gd.remap
+SHA1-Digest: a+SqTFlQgJPNxcCd1RqBOsZNrms=
+
+Name: assets/scripts/intro.gdc
+SHA1-Digest: DfkLQ5rDioqZxouqcOXQridqkTg=
+
+Name: assets/scripts/izin_iklan_ios.gd.remap
+SHA1-Digest: gCNP/GCCtK1CNv21DB00orxmOPc=
+
+Name: assets/scripts/izin_iklan_ios.gdc
+SHA1-Digest: u+ljBLDcnRd5QUzgU4LfudDToHc=
+
+Name: assets/scripts/jajan_pasar.gd.remap
+SHA1-Digest: AsL9KKP3pBloRos/elJVTsW40rE=
+
+Name: assets/scripts/jajan_pasar.gdc
+SHA1-Digest: 33q/PsaRvDKvvv0atFlbkzw6dEM=
+
+Name: assets/scripts/jejak_tutorial.gd.remap
+SHA1-Digest: jkk6AWaRBKwOEzrlDIBkaVz40+E=
+
+Name: assets/scripts/jejak_tutorial.gdc
+SHA1-Digest: 7sxKlertlqMTcUrB4mhNtPgOlmk=
+
+Name: assets/scripts/jelajah.gd.remap
+SHA1-Digest: QqAACI+SWBElPB4EU3440ahsHCU=
+
+Name: assets/scripts/jelajah.gdc
+SHA1-Digest: 3LSE5VkYeHbJ5u29vYsTTTFihHU=
+
+Name: assets/scripts/joystick.gd.remap
+SHA1-Digest: fBbADHnw3jdz6ZjGm783rJPI/Oc=
+
+Name: assets/scripts/joystick.gdc
+SHA1-Digest: HsNM13duJGQRI0BLiWkQ0uUOtzU=
+
+Name: assets/scripts/jual_pasar.gd.remap
+SHA1-Digest: Ecd9rTirUXn6LRs9VJzppUTlOEI=
+
+Name: assets/scripts/jual_pasar.gdc
+SHA1-Digest: ISbSCVynKx/8lIylW1XugBpDG9k=
+
+Name: assets/scripts/judul_level.gd.remap
+SHA1-Digest: vfU/7FO2MqFMXTAIa+NRR7H9KAs=
+
+Name: assets/scripts/judul_level.gdc
+SHA1-Digest: yzpKWeDAc8Hs107S9x3PMZcS/2M=
+
+Name: assets/scripts/kaki_tidur.gd.remap
+SHA1-Digest: CoWKgrwtGOzNrR+A7odZkDrCpME=
+
+Name: assets/scripts/kaki_tidur.gdc
+SHA1-Digest: 5EIIB0VmIf45mF3fiiHl0Ww7kBM=
+
+Name: assets/scripts/karakter3d.gd.remap
+SHA1-Digest: Y22EkLVvOQXjGVTj5rQ1UrV0IDA=
+
+Name: assets/scripts/karakter3d.gdc
+SHA1-Digest: DZmkW+/Hh3uLn8qWg6Q+Mma+uWk=
+
+Name: assets/scripts/kartu_bagikan.gd.remap
+SHA1-Digest: QPwBJRBzAcb3L/pHMsL1AITA3hU=
+
+Name: assets/scripts/kartu_bagikan.gdc
+SHA1-Digest: TJKeq6lA0iq+8V6TVycAeC0qRX0=
+
+Name: assets/scripts/kendaraan.gd.remap
+SHA1-Digest: lFgPLUiqqtBqGr4rFXHk6HwgbTg=
+
+Name: assets/scripts/kendaraan.gdc
+SHA1-Digest: p7CsxxpNyHi2o0oQ5SMxI+J9rh8=
+
+Name: assets/scripts/kode_promo.gd.remap
+SHA1-Digest: S8sgg3nivSOyy/cAoJ7+bEmlE4w=
+
+Name: assets/scripts/kode_promo.gdc
+SHA1-Digest: gbBnquJYXzju8jDUL2pibjg2zkw=
+
+Name: assets/scripts/konfirmasi_bayar.gd.remap
+SHA1-Digest: fBE9IRbdqRS741K/rhjPmo+ArW8=
+
+Name: assets/scripts/konfirmasi_bayar.gdc
+SHA1-Digest: GKnvIW+5NTojNHcnpEfqq3mqCBA=
+
+Name: assets/scripts/kresek.gd.remap
+SHA1-Digest: 38VJLXoMDIL+XEmvLEyXMngfDSw=
+
+Name: assets/scripts/kresek.gdc
+SHA1-Digest: y+4flE+YXrA8Aqrv/O1VqdXKnQQ=
+
+Name: assets/scripts/kucing_hidup.gd.remap
+SHA1-Digest: 5orlkqs4nguVFcR/pcvCo4T5rBo=
+
+Name: assets/scripts/kucing_hidup.gdc
+SHA1-Digest: Yy9qiuQenHxhb+eN86TWE2BBa2k=
+
+Name: assets/scripts/kunci_k7_android.gd.remap
+SHA1-Digest: 2wrG7v5BhLuQinBMgGbOZEhRO7M=
+
+Name: assets/scripts/kunci_k7_android.gdc
+SHA1-Digest: HqtjkBKBrHsdk18jQgrGMhNI2Xg=
+
+Name: assets/scripts/layanan.gd.remap
+SHA1-Digest: x6m839absWpNDLbdElueC12rCdo=
+
+Name: assets/scripts/layanan.gdc
+SHA1-Digest: P4dJoQgvLfaZdptkeS5v5xe12rs=
+
+Name: assets/scripts/layar_kerja.gd.remap
+SHA1-Digest: YX1tiRGU75K+K9FaKpjMfE0yT1U=
+
+Name: assets/scripts/layar_kerja.gdc
+SHA1-Digest: FsiAeyG7aQSsNgZBhxQwuRJe17w=
+
+Name: assets/scripts/lemari_baju.gd.remap
+SHA1-Digest: bKyQ/qFMr0LTDUILH8Lkfkw/r7Y=
+
+Name: assets/scripts/lemari_baju.gdc
+SHA1-Digest: 6wpEC1JyeV6BubC4Wv138w5M+VA=
+
+Name: assets/scripts/lencana_peringkat.gd.remap
+SHA1-Digest: BbQUYiUivzc9Q0uDI+WDFEwFMek=
+
+Name: assets/scripts/lencana_peringkat.gdc
+SHA1-Digest: RY/Le52QYnVTm5hoAvu4FsDfQgI=
+
+Name: assets/scripts/lengan_bawa.gd.remap
+SHA1-Digest: NPbtsiKrxDnLbhFOiBF24epMejs=
+
+Name: assets/scripts/lengan_bawa.gdc
+SHA1-Digest: 597hpMxqdohHxPk0eBDJNPM+r4o=
+
+Name: assets/scripts/lengan_payung.gd.remap
+SHA1-Digest: JFzUNTKl6gqxx2796K1e8w4aewg=
+
+Name: assets/scripts/lengan_payung.gdc
+SHA1-Digest: Tb38emLO5ujIrX53Dp8+YFzwcD8=
+
+Name: assets/scripts/lengan_peluk.gd.remap
+SHA1-Digest: V/xx5xNb8OySYXVQ/3oQu17a8JI=
+
+Name: assets/scripts/lengan_peluk.gdc
+SHA1-Digest: mTmkAiaUQkIXLIdIeg0J1s8D97E=
+
+Name: assets/scripts/lengan_salim.gd.remap
+SHA1-Digest: feD6WDvGL3MCrxNHYOn59dJlCrw=
+
+Name: assets/scripts/lengan_salim.gdc
+SHA1-Digest: mwJFcrM5UJ3o2xswrCBaFuGEbX4=
+
+Name: assets/scripts/login_harian.gd.remap
+SHA1-Digest: ms7aLsH5W3U57VuhGVSl1Tm6qUI=
+
+Name: assets/scripts/login_harian.gdc
+SHA1-Digest: Ba/gWn5i+5TXL7A21cZfhV9yW9c=
+
+Name: assets/scripts/login_harian_ui.gd.remap
+SHA1-Digest: 8DV+FXeRxYRMdM+ZHTHqAQItpcc=
+
+Name: assets/scripts/login_harian_ui.gdc
+SHA1-Digest: o3zl8VfWVcijrWJdssn1rs4eRUU=
+
+Name: assets/scripts/main_menu.gd.remap
+SHA1-Digest: TAB5SDXy7G6/6w+SMpKH/jnbSlw=
+
+Name: assets/scripts/main_menu.gdc
+SHA1-Digest: lywqkQ1K2m+rTRnQ2Gin6aSb5f4=
+
+Name: assets/scripts/minigame/mg_adu_laris.gd.remap
+SHA1-Digest: 4KRBjQHV4S5R4tWBe+mQGatOIPI=
+
+Name: assets/scripts/minigame/mg_adu_laris.gdc
+SHA1-Digest: u/nVBQlFoEWuGwAJxILIm3oXBn0=
+
+Name: assets/scripts/minigame/mg_bersih.gd.remap
+SHA1-Digest: DNzvwMAbsjCq8ttoPoaS22w/Cpw=
+
+Name: assets/scripts/minigame/mg_bersih.gdc
+SHA1-Digest: ow0lepKVEatBdVMmY4lcE15tgiA=
+
+Name: assets/scripts/minigame/mg_bungkus.gd.remap
+SHA1-Digest: ZbziEkPOQELTY6t2YLxTxqpJ0BQ=
+
+Name: assets/scripts/minigame/mg_bungkus.gdc
+SHA1-Digest: qTv1miOGXmHv+pAHlW6nnb8enuY=
+
+Name: assets/scripts/minigame/mg_cocok.gd.remap
+SHA1-Digest: /ZgIBTGJ1SNj8YVW/c5VbVzMQcQ=
+
+Name: assets/scripts/minigame/mg_cocok.gdc
+SHA1-Digest: YMMDxhBwTd+fV1DbQtuVdbaBvd0=
+
+Name: assets/scripts/minigame/mg_dasar.gd.remap
+SHA1-Digest: 7q5UDoqNO89HmGA63gYLdLofXzw=
+
+Name: assets/scripts/minigame/mg_dasar.gdc
+SHA1-Digest: jnZa1AJEyFuc+UKoYS9RYcPPpOQ=
+
+Name: assets/scripts/minigame/mg_kembalian.gd.remap
+SHA1-Digest: 1jh66qZbUHgwL4T4eoFsMVLLgGk=
+
+Name: assets/scripts/minigame/mg_kembalian.gdc
+SHA1-Digest: e+b5xhMSVAGJOUR2zBzGq656Yuc=
+
+Name: assets/scripts/minigame/mg_langganan.gd.remap
+SHA1-Digest: CMh3yhVFVagCAFuVhs7NUaOoxN4=
+
+Name: assets/scripts/minigame/mg_langganan.gdc
+SHA1-Digest: gWs27aJhTkS9GIL/9ZbmEYEySNg=
+
+Name: assets/scripts/minigame/mg_mancing.gd.remap
+SHA1-Digest: 616CJVVXp9/njUcnHGKQn1ygNkE=
+
+Name: assets/scripts/minigame/mg_mancing.gdc
+SHA1-Digest: gtn6tCcR2AeoKugSZ5EKgqQmF5w=
+
+Name: assets/scripts/minigame/mg_ojol.gd.remap
+SHA1-Digest: nQJt9SHbyhrMQ0sgCzx7i4T5ZMw=
+
+Name: assets/scripts/minigame/mg_ojol.gdc
+SHA1-Digest: tdWJPc4cYoVVhMVzaQS/R/TpVKE=
+
+Name: assets/scripts/minigame/mg_panen.gd.remap
+SHA1-Digest: HCJhNX12dw1BS7vGzFVEkA9aPwU=
+
+Name: assets/scripts/minigame/mg_panen.gdc
+SHA1-Digest: jEt9ZZIM9Qv1nn5MiORCWREC+Mo=
+
+Name: assets/scripts/minigame/mg_petik.gd.remap
+SHA1-Digest: mskWaCWFZdpd0hY2qSefw9GtAew=
+
+Name: assets/scripts/minigame/mg_petik.gdc
+SHA1-Digest: McIBYMWcFLHqtrGcBNVK1UDWKu0=
+
+Name: assets/scripts/minigame/mg_qris.gd.remap
+SHA1-Digest: 4R2YL4L/xp+Ib8VYeqWhAMwc7Yg=
+
+Name: assets/scripts/minigame/mg_qris.gdc
+SHA1-Digest: k7cgO33rl5PU89nN9t5kGTr4ZwY=
+
+Name: assets/scripts/minigame/mg_tata.gd.remap
+SHA1-Digest: p1SPDUDLIL1N9M2MtfMvyI+19n8=
+
+Name: assets/scripts/minigame/mg_tata.gdc
+SHA1-Digest: CFpkEI1/gLGYyWTJVHlrCZeH1G4=
+
+Name: assets/scripts/minigame/mg_tumpuk.gd.remap
+SHA1-Digest: 1l+cG/MKhN74QAolYIbCw8yw2FI=
+
+Name: assets/scripts/minigame/mg_tumpuk.gdc
+SHA1-Digest: AP3mPPs5FLY/SXvdN1u7tXEs6n4=
+
+Name: assets/scripts/notif_wasap.gd.remap
+SHA1-Digest: a0Dc1EJRnKYcTaav+bSFvjZaRNM=
+
+Name: assets/scripts/notif_wasap.gdc
+SHA1-Digest: gzfHYFNlsDNcYzLK2LReXqwasvA=
+
+Name: assets/scripts/objek3d.gd.remap
+SHA1-Digest: ay3GY1WlJuojbqlPk0W3HnNRbr8=
+
+Name: assets/scripts/objek3d.gdc
+SHA1-Digest: iCvXmseOM6W3bupwZ4PLYGMKTvQ=
+
+Name: assets/scripts/panah_akrab.gd.remap
+SHA1-Digest: hU+ev8z8O01jCYr+vPb5FeiiZnA=
+
+Name: assets/scripts/panah_akrab.gdc
+SHA1-Digest: EiMahIhvbNjIVpgFere3tWIiags=
+
+Name: assets/scripts/panduan_bayar.gd.remap
+SHA1-Digest: Zwz27k1v4TxXY++9Ah3JxDk2f1o=
+
+Name: assets/scripts/panduan_bayar.gdc
+SHA1-Digest: 6uNVPAdCPC2KU4abpFJ1D92V/ng=
+
+Name: assets/scripts/panel_belanja.gd.remap
+SHA1-Digest: o8bY6CXugkbkVEie4s++gmWbOAs=
+
+Name: assets/scripts/panel_belanja.gdc
+SHA1-Digest: dYokf5YnBVHsXAd4FlnelMOX4dw=
+
+Name: assets/scripts/papan_besar.gd.remap
+SHA1-Digest: pHcIUWt2NFURQYhWlu7ggjLqbRg=
+
+Name: assets/scripts/papan_besar.gdc
+SHA1-Digest: 76Ybf1Rg/SHx2IarYsj1JlXVmFY=
+
+Name: assets/scripts/papan_kerja_ui.gd.remap
+SHA1-Digest: wm0ZV+q4t62+b1oBeKrfjkPpAUs=
+
+Name: assets/scripts/papan_kerja_ui.gdc
+SHA1-Digest: ieVhQRV9b52EgFeU6Ry6F6zxiLk=
+
+Name: assets/scripts/papan_online.gd.remap
+SHA1-Digest: zHBN8BpsCw3se8IMj61LkH3xgko=
+
+Name: assets/scripts/papan_online.gdc
+SHA1-Digest: I1bGn/1m/EnmyTFtUFvQ6cxDkZw=
+
+Name: assets/scripts/papan_peringkat.gd.remap
+SHA1-Digest: t2z2Gy5UkAC8DOjc8fzuNLv4X1I=
+
+Name: assets/scripts/papan_peringkat.gdc
+SHA1-Digest: pH8rO3QLJTL38vWeSYO3L4iPW+4=
+
+Name: assets/scripts/pelanggan.gd.remap
+SHA1-Digest: wpWuy3XdShEkL+4x5EZIX43pfTg=
+
+Name: assets/scripts/pelanggan.gdc
+SHA1-Digest: O/QgdAQx0Vd4OqUpPiJqSDGv/Hc=
+
+Name: assets/scripts/pemantau_fps.gd.remap
+SHA1-Digest: SO2pgjSIrqGN7+7vEjza1PxPz9k=
+
+Name: assets/scripts/pemantau_fps.gdc
+SHA1-Digest: L/06WK9nZj5DXMJ03y0imgQ4/1w=
+
+Name: assets/scripts/penanda_hasil_alam.gd.remap
+SHA1-Digest: cEKXIH4Fk2JqYbodICqIGbv9QsU=
+
+Name: assets/scripts/penanda_hasil_alam.gdc
+SHA1-Digest: vONWxXRUq8DdHKxAft0Ohiwe6Us=
+
+Name: assets/scripts/pengaturan.gd.remap
+SHA1-Digest: fEsG/09n6azaiPTx26leSB1YfnY=
+
+Name: assets/scripts/pengaturan.gdc
+SHA1-Digest: B42RpZClqQXEYxkNcDBzqfVL+GY=
+
+Name: assets/scripts/pengingat_bayar.gd.remap
+SHA1-Digest: wi+mwtU70TGFpWaov2HONXw3SNc=
+
+Name: assets/scripts/pengingat_bayar.gdc
+SHA1-Digest: LYfTI9B6Xy+iZ38aI3/xuHQhtmQ=
+
+Name: assets/scripts/penunjuk.gd.remap
+SHA1-Digest: GF/RCGGId/++vnz8Fref40A7iso=
+
+Name: assets/scripts/penunjuk.gdc
+SHA1-Digest: yVOrU0FLkLrrauU/uVLvnaB3Hag=
+
+Name: assets/scripts/pilih_bahasa.gd.remap
+SHA1-Digest: UPjJdbDkNtA/YZMcl3g/w2DUjlk=
+
+Name: assets/scripts/pilih_bahasa.gdc
+SHA1-Digest: 3y06dXcI9IF6aKgtVCICWCEMJhg=
+
+Name: assets/scripts/pilih_penjaga.gd.remap
+SHA1-Digest: qgsX73Q4BLERCMQJswUiWKPKP/U=
+
+Name: assets/scripts/pilih_penjaga.gdc
+SHA1-Digest: RdaejTUeSKtvxD5tjwsIQOM/MgY=
+
+Name: assets/scripts/pindah_hp.gd.remap
+SHA1-Digest: pg7T5ZpBedekmZcBdgyppSH/WHw=
+
+Name: assets/scripts/pindah_hp.gdc
+SHA1-Digest: jfbyC7rDLqjyw6+94gq542EEYbg=
+
+Name: assets/scripts/placeholder.gd.remap
+SHA1-Digest: spol5VIKzf1C5sLt+ePuphdCKZk=
+
+Name: assets/scripts/placeholder.gdc
+SHA1-Digest: y9Dx39JqPYMjCQS+FobqysJnHYc=
+
+Name: assets/scripts/popup_hadiah.gd.remap
+SHA1-Digest: 9xDW/nhu8w2+KPE0lJHIyiROIro=
+
+Name: assets/scripts/popup_hadiah.gdc
+SHA1-Digest: qfUnI6GPRczl8hGz0EOnR8Gv/EY=
+
+Name: assets/scripts/pose_bersila.gd.remap
+SHA1-Digest: 3QaD7+w/sQKKNnKa52oKEweFKT4=
+
+Name: assets/scripts/pose_bersila.gdc
+SHA1-Digest: Djc2utjcNE6dpK2eCEuOX3PA6zk=
+
+Name: assets/scripts/pratinjau_seret.gd.remap
+SHA1-Digest: ukJxhNPmWKQyEFxFmT2ZqbhXs+8=
+
+Name: assets/scripts/pratinjau_seret.gdc
+SHA1-Digest: 2XiEqSQW5zzJeGL0nmnXs1cJEwg=
+
+Name: assets/scripts/rak_kayu.gd.remap
+SHA1-Digest: PJDD9ZoLxe0/6wxaC5uU1upWG2Q=
+
+Name: assets/scripts/rak_kayu.gdc
+SHA1-Digest: tu+f3vVWMFZbesiybCaHbki4OB8=
+
+Name: assets/scripts/sinema_pamit.gd.remap
+SHA1-Digest: QwUb21Db5JClujaCgQUpy9st+pc=
+
+Name: assets/scripts/sinema_pamit.gdc
+SHA1-Digest: 7agyIPZX5TMxsGuauEz2QcA0nmo=
+
+Name: assets/scripts/sorot_tutorial.gd.remap
+SHA1-Digest: oRF2M0ss2yAmW8R60/uDv3QQ6Oo=
+
+Name: assets/scripts/sorot_tutorial.gdc
+SHA1-Digest: +xaWbTH0eFuhnupyBW7drqzT0LQ=
+
+Name: assets/scripts/spanduk_atap.gd.remap
+SHA1-Digest: 0jpq3/7qnBhaNnXwyKfHP5Pq2Uk=
+
+Name: assets/scripts/spanduk_atap.gdc
+SHA1-Digest: yLYL9etY864mj+syrWuQ2jiOB6Q=
+
+Name: assets/scripts/tagihan_sewa.gd.remap
+SHA1-Digest: czbIjV+CEhFo+z+DAUBf2lzn3ig=
+
+Name: assets/scripts/tagihan_sewa.gdc
+SHA1-Digest: SqZGycTzPQLV2z5l7GfejC5DXGw=
+
+Name: assets/scripts/tanpa_iklan.gd.remap
+SHA1-Digest: dnTk+9QE9iL126aSV8yACtcRpJY=
+
+Name: assets/scripts/tanpa_iklan.gdc
+SHA1-Digest: S2Tj7pQFxWVRcevponZLW5Ssd5Y=
+
+Name: assets/scripts/teks_tengah.gd.remap
+SHA1-Digest: L2eQYHEGusCb1+rbTdqWqrlk+Q0=
+
+Name: assets/scripts/teks_tengah.gdc
+SHA1-Digest: iSej5Eji6n0Po6Uh3mFBs4iLVn0=
+
+Name: assets/scripts/teks_tokoh.gd.remap
+SHA1-Digest: KbyBd8useHG5/3zh0GIwmPj4jg8=
+
+Name: assets/scripts/teks_tokoh.gdc
+SHA1-Digest: PuTp9E6g2rZmNZq4GfKLviCjsn8=
+
+Name: assets/scripts/tema_tenang.gd.remap
+SHA1-Digest: ZV0csqhzJVlRlim33x7P1DoMLZI=
+
+Name: assets/scripts/tema_tenang.gdc
+SHA1-Digest: iT8+95wIjut9oyX71vGFTJFE9Jc=
+
+Name: assets/scripts/terjemah.gd.remap
+SHA1-Digest: yJTsn4fPt5VpRygdKvc4z+Kr6bI=
+
+Name: assets/scripts/terjemah.gdc
+SHA1-Digest: DWWyGbD/ZZKFfslzw03pqjahvpg=
+
+Name: assets/scripts/timer_lingkaran.gd.remap
+SHA1-Digest: 4BqOoGr2hoLOjt+CGFtg/A7e94o=
+
+Name: assets/scripts/timer_lingkaran.gdc
+SHA1-Digest: Ly0GzuQ+W2LmXRKjtGPpDfVAQIs=
+
+Name: assets/scripts/tv_cuaca.gd.remap
+SHA1-Digest: Q//JdQhrIUdY8ZTw48RWwz7k6Ls=
+
+Name: assets/scripts/tv_cuaca.gdc
+SHA1-Digest: 50LPqtR/ge2y/cp2QrmBC4fAXY8=
+
+Name: assets/scripts/varian_baju.gd.remap
+SHA1-Digest: HlzEEkkNTzx5YQpExnjpjG46O5A=
+
+Name: assets/scripts/varian_baju.gdc
+SHA1-Digest: hEewneOoYJENndPDG4B9LpAR17A=
+
+Name: assets/scripts/warna_proyeksi.gd.remap
+SHA1-Digest: vYPk7rQFUS7BRwU7yAQbdTJKkDQ=
+
+Name: assets/scripts/warna_proyeksi.gdc
+SHA1-Digest: sEjRv8YVAOtWYaXa9bwK0XxxSko=
+
+Name: assets/scripts/warung.gd.remap
+SHA1-Digest: zVlu06lYnspMso6r3SlwSzbIb0g=
+
+Name: assets/scripts/warung.gdc
+SHA1-Digest: dVA3cd0JUzghrow2x0hObdl7m0M=
+
+Name: assets/scripts/yang_baru.gd.remap
+SHA1-Digest: k+x3loL4CX95ok/asW5oSTrBKA8=
+
+Name: assets/scripts/yang_baru.gdc
+SHA1-Digest: ypqm/y0aptr0KD2F9si4UDxItLE=
+
+Name: assets/shader/kabur_ringan.gdshader
+SHA1-Digest: BHUHFM7gECtWBuxfghq5V4K8wS8=
+
+Name: assets/shader/nama_platinum.gdshader
+SHA1-Digest: rEDGFvfftJpAq8157CC1Y5kvXpA=
+
+Name: assets/shader/npc_garis_tepi.gdshader
+SHA1-Digest: bFsdrtZDA11RwI9EvVqiVn+SQPA=
+
+Name: assets/shader/npc_warna.gdshader
+SHA1-Digest: u+O1EdUKPTUoxGuUIixibLozTi0=
+
+Name: assets/shader/partikel_warna.gdshader
+SHA1-Digest: 00noeRud/upqVWxwJts0LpXE36c=
+
+Name: assets/shader/payung_warna.gdshader
+SHA1-Digest: mqaLWISpA+WcDYa8RYF8yQ9zslg=
+
+Name: assets/shader/rak.gdshader
+SHA1-Digest: 1UfL/J9M9k5WE9JAg7aoAwVeRyM=
+
+Name: assets/shader/rak_isi.gdshader
+SHA1-Digest: X83vYoIsssA3Ru1fzmHsNPm6qkw=
+
+Name: assets/shader/spanduk_atap.gdshader
+SHA1-Digest: SAlVVUe2+wf+3CQanuW0oGWjbaw=
+
+Name: assets/shader/varian_baju.gdshader
+SHA1-Digest: 4vSntjzEelw+47b6HT3x9BGb1Vg=
+
+Name: assets/ui/tema.tres.remap
+SHA1-Digest: z3H6uX9MtnYhPRtO7jMs3A3E/nA=
+
+Name: stamp-cert-sha256
+SHA1-Digest: Bs40BvDZ1xrbgQrPTD2x5w/NfHQ=
+

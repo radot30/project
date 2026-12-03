@@ -1,0 +1,433 @@
+{
+	"_keterangan": "Area-area desa untuk mode jalan-jalan (scripts/jelajah.gd). Penutup tiang (tanpa masker, lebar <= 130 px) dan pot (masker tanaman) otomatis jadi halangan penuh kecuali \"blok\": false. jalan = lajur jalan raya untuk angkot & mobil bak (lajur_kanan = yang melaju ke kanan-bawah, di_depan = jalan lebih dekat ke kamera daripada orang di trotoar, pudar_x = [x_hilang, x_terlihat]: jalan menghilang ke latar kabur di kiri, kendaraan muncul/menghilang perlahan di situ; kabur = kendaraan dibuat sedikit blur, angka = kekuatan). Semua koordinat dalam piksel gambar area. lantai = poligon yang boleh diinjak; halangan = poligon yang tidak boleh diinjak walaupun di dalam lantai. penutup = bagian gambar (gerbang, semak) yang digambar di depan orang kalau orang berdiri di belakangnya (dasar = garis kaki benda). jalur_npc = jalur warga yang lalu-lalang (dari ujung ke ujung). pintu = titik interaksi (tombol aksi muncul saat dekat): area:<id>:<titik muncul>, warung, kamar, tidur, pesan:<teks>. tepi = pindah area saat berjalan melewati batas (min_x / min_y = hanya berlaku di bagian itu, penunjuk = titik papan petunjuk). tinggi_dewasa = tinggi orang dewasa (piksel). lebar_pandangan = lebar gambar yang terlihat di layar.",
+	"skala_titik": 1.0,
+	"area": {
+		"warung": {
+			"nama": "Warung & Masjid",
+			"_catatan": "Memakai latar yang sama dengan layar berjualan (assets/latar/latar_warung_kosong.png, 1536x1024) dan lapisan rak setengah/penuh yang sama.",
+			"gambar": "res://assets/latar/latar_warung_kosong.png",
+			"papan_nama": {"posisi": [557, 355], "ukuran": [109, 52], "miring": 0.31},
+			"tulisan_atap": {"sudut": [[734.8, 198.1], [1134.7, 300.3], [1063.7, 369.7], [650.9, 258.7]]},
+			"_upgrade": "Barang upgrade warung (data/upgrade.json) ikut tampil di sini; koordinat latar sama dengan layar berjualan.",
+			"upgrade_warung": true,
+			"_rak": "Latar warung baru (27 Okt) sudah dilukis dengan rak penuh, jadi lapisan rak lama dihapus (cadangan_latar_lama/).",
+			"malam": {"gambar": "res://assets/latar/latar_warung_kosong_malam.png"},
+			"_basah": "Setelah hujan (sampai hari berganti) dipakai gambar basah; basah menimpa versi siang, malam_basah menimpa versi malam.",
+			"basah": {"gambar": "res://assets/latar/latar_warung_kosong_basah.png"},
+			"malam_basah": {"gambar": "res://assets/latar/latar_warung_kosong_malam_basah.png"},
+			"tinggi_dewasa": 184,
+			"_tinggi_kendaraan": "Kendaraan memakai skala tinggi_kendaraan (orang di area ini diperkecil 10% lagi, kendaraan tetap).",
+			"tinggi_kendaraan": 204,
+			"zebra": {"diinjak": true, "dekat": [691, 751], "jauh": [227, 953], "arah_jalan": [1, 0.46], "panjang": 150, "lebar_garis": 40, "alfa": 0.85, "_catatan": "Di celah antara dua garis putus-putus tengah jalan dan di kanan tiang listrik."},
+			"jalan": {"lajur_kanan": [[-700, 150], [2300, 1680]], "lajur_kiri": [[2300, 2078], [-700, 206]], "di_depan": true},
+			"lebar_pandangan": 1300,
+			"lantai": [
+				[[0, 368], [100, 393], [236, 427], [246, 447], [287, 465], [345, 486], [385, 504], [415, 516], [462, 536], [487, 550], [525, 561], [578, 583], [620, 584], [645, 587], [668, 606], [1050, 794], [1075, 812], [1112, 822], [1125, 852], [1290, 912], [1300, 930], [1335, 943], [1420, 946], [1536, 990], [1536, 1024], [1350, 1024], [1299, 1032], [1200, 992], [1021, 902], [805, 800], [612, 707], [408, 614], [200, 520], [0, 430]]
+			],
+			"_lantai": "Lantai dalam warung sengaja tidak ada: di mode jalan-jalan Pak Misran hanya sampai trotoar depan warung, masuk lewat tombol \"Masuk warung\".",
+			"halangan": [],
+			"penutup": [
+				{"titik": [[659, 290], [676, 290], [676, 568], [659, 568]], "dasar": 566},
+				{"titik": [[1090, 640], [1112, 632], [1112, 808], [1090, 808]], "dasar": 806}
+			],
+			"jalur_npc": [[-20, 395], [300, 505], [600, 630], [900, 762], [1200, 900], [1450, 1005], [1560, 1040]],
+			"ujung_jalur": ["rumah", "masjid"],
+			"lajur": 18,
+			"muncul": {"kiri": [30, 400], "depan_warung": [820, 728], "seberang": [700, 712], "kanan": [1400, 985], "masjid": [1450, 965], "motor": [318, 492]},
+			"motor_parkir": {"_catatan": "27 Nov (1.3, ide user): motor Pak Misran (upgrade.json motor_milik) di trotoar kiri warung bisa dinaiki ke pasar.", "di_pasar": false, "pintu": [250, 465], "radius": 110, "label": "Naik motor ke Pasar"},
+			"pintu": [
+				{"posisi": [840, 730], "radius": 110, "label": "Masuk warung", "aksi": "warung"},
+				{"_catatan": "21 Nov (user): Adu Laris di depan warung (dulu di pos ronda). Bisa kapan saja sejak 27 Nov (jelajah._menu_adu_laris).", "posisi": [1040, 826], "radius": 60, "label": "Adu Laris", "aksi": "adu_laris"},
+				{"posisi": [1460, 960], "radius": 70, "label": "Ke masjid", "aksi": "area:masjid:kiri", "arah": [1, 0.46]},
+				{"posisi": [252, 943], "radius": 55, "label": "Seberangi jalan ke sawah", "otomatis": true, "aksi": "area:sawah:trotoar", "arah": [-0.92, 0.4], "samping": [1, 0.46], "angkat_papan": 0.3, "penunjuk_lain": [[700, 706]], "_penunjuk_lain": "Penunjuk kedua di ujung zebra sisi warung (letak semula), supaya pemain tahu jalan ke sawah."}
+			],
+			"tepi": [
+				{"sisi": "kiri", "batas": 15, "aksi": "area:rumah:kanan"},
+				{"sisi": "bawah", "batas": 1008, "min_x": 1340, "aksi": "area:masjid:kiri"}
+			],
+			"label": [
+				{"teks": "Warung Pak Misran", "posisi": [800, 150]},
+				{"teks": "Masjid Al-Ikhlas", "posisi": [1430, 40]},
+				{"teks": "◀ Rumah warga", "posisi": [60, 300]},
+				{"teks": "Masjid ▼", "posisi": [1330, 985]},
+				{"teks": "Sawah (seberang jalan) ▼", "posisi": [430, 820]}
+			]
+		},
+		"masjid": {
+			"nama": "Masjid Al-Ikhlas",
+			"_catatan": "Gambar dipotong dari area warung lama (alat/potong_masjid.gd); koordinat = koordinat lama - 640.",
+			"gambar": "res://assets/peta/area_masjid.png",
+			"malam": {"gambar": "res://assets/peta/area_masjid_malam.png"},
+			"basah": {"gambar": "res://assets/peta/area_masjid_basah.png"},
+			"malam_basah": {"gambar": "res://assets/peta/area_masjid_malam_basah.png"},
+			"tinggi_dewasa": 130,
+			"jalan": {"lajur_kanan": [[-700, 466], [1700, 1474]], "lajur_kiri": [[1700, 1605], [-700, 525]], "di_depan": true},
+			"lebar_pandangan": 1000,
+			"lantai": [
+				[[0, 657], [163, 720], [193, 701], [232, 711], [292, 675], [301, 643], [296, 749], [378, 800], [450, 850], [543, 893], [616, 923], [662, 918], [722, 925], [780, 938], [780, 941], [520, 943], [395, 902], [120, 766], [2, 718]],
+				[[310, 618], [469, 646], [376, 772], [370, 799], [439, 850], [378, 800], [278, 760]],
+				[[327, 629], [284, 606], [298, 655], [280, 760]],
+				[[196, 504], [320, 565], [382, 587], [412, 569], [440, 549], [600, 440], [627, 450], [629, 466], [632, 482], [630, 498], [721, 530], [790, 552], [824, 562], [857, 541], [892, 556], [930, 568], [951, 572], [928, 601], [910, 599], [885, 603], [860, 623], [827, 645], [807, 658], [777, 675], [734, 706], [714, 704], [702, 721], [685, 730], [673, 713], [660, 719], [632, 709], [596, 696], [556, 677], [521, 664], [456, 718], [449, 720], [439, 720], [416, 720], [302, 619], [286, 608], [178, 546]]
+			],
+			"_halangan": "Pot tanaman di depan pintu masjid.",
+			"halangan": [],
+			"penutup": [
+				{"titik": [[197, 491], [209, 480], [222, 488], [219, 493], [219, 501], [220, 510], [241, 518], [241, 540], [236, 542], [236, 702], [180, 696], [178, 540], [178, 518], [199, 510], [199, 497]], "dasar": 702, "blok": false, "tutup": true, "halus": true},
+				{"titik": [[220, 572], [264, 534], [273, 534], [273, 664], [222, 702]], "dasar": 682, "masker": "hijau", "blok": false, "tutup": true},
+				{"titik": [[381, 626], [387, 624], [396, 607], [409, 595], [418, 590], [418, 586], [422, 584], [426, 585], [433, 595], [409, 608], [409, 776], [380, 776]], "dasar": 776, "masker": "hijau", "blok": false, "tutup": true},
+				{"titik": [[425, 575], [436, 563], [439, 559], [443, 564], [451, 572], [454, 577], [452, 580], [452, 589], [454, 596], [473, 602], [474, 610], [471, 613], [471, 621], [471, 627], [470, 630], [470, 806], [406, 782], [404, 628], [404, 606], [427, 596]], "dasar": 800, "blok": false, "tutup": true, "halus": true},
+				{"titik": [[460, 656], [496, 669], [506, 664], [498, 653], [517, 655], [528, 651], [531, 636], [540, 641], [546, 651], [555, 653], [567, 648], [570, 661], [581, 669], [574, 672], [587, 685], [595, 685], [605, 688], [612, 681], [618, 688], [624, 683], [627, 710], [666, 822], [521, 781], [460, 726]], "dasar": 822, "masker": "hijau", "blok": false},
+				{"titik": [[456, 716], [622, 776], [622, 842], [456, 782]], "dasar": 805, "blok": false},
+				{"titik": [[624, 680], [648, 666], [646, 649], [652, 641], [657, 636], [661, 632], [665, 632], [666, 637], [673, 643], [677, 647], [675, 651], [675, 664], [680, 668], [693, 674], [699, 676], [699, 684], [695, 687], [695, 698], [765, 722], [733, 787], [680, 842], [624, 842]], "dasar": 830, "blok": false, "tutup": true, "halus": true},
+				{"titik": [[690, 360], [722, 360], [722, 492], [690, 492]], "dasar": 490, "blok": false},
+				{"titik": [[830, 400], [860, 400], [860, 532], [830, 532]], "dasar": 530, "blok": false},
+				{"titik": [[714, 754], [704, 761], [693, 755], [680, 737], [695, 700], [705, 695], [714, 693], [714, 684], [712, 678], [700, 669], [705, 666], [720, 667], [727, 671], [732, 666], [729, 655], [719, 646], [725, 642], [737, 641], [732, 627], [734, 617], [747, 620], [758, 631], [768, 625], [777, 622], [783, 629], [778, 642], [780, 649], [786, 638], [792, 643], [799, 643], [804, 639], [813, 639], [814, 647], [820, 648], [827, 654], [828, 660], [825, 666], [824, 717], [730, 767], [719, 764]], "dasar": 767, "blok": false, "halus": true, "_catatan": "Benda tembus (dibuat di Penyunting Lantai)."},
+				{"titik": [[874, 629], [870, 604], [893, 588], [916, 597], [998, 544], [1025, 620], [956, 662], [884, 636]], "dasar": 662, "blok": false, "halus": true, "_catatan": "Benda tembus (dibuat di Penyunting Lantai).", "tutup": true}
+			],
+			"jalur_npc": [[-20, 668], [160, 725], [360, 825], [610, 935], [800, 1000]],
+			"ujung_jalur": ["warung", "sd"],
+			"lajur": 13,
+			"muncul": {"kiri": [40, 680], "dalam": [325, 700], "kanan": [680, 928]},
+			"pintu": [
+				{"posisi": [295, 565], "radius": 60, "label": "Masjid", "aksi": "dialog:masjid"},
+				{"posisi": [760, 575], "radius": 60, "label": "Tempat wudhu", "aksi": "dialog:wudhu"},
+				{"posisi": [965, 550], "radius": 45, "label": "Bedug", "aksi": "dialog:bedug"}
+			],
+			"tepi": [
+				{"sisi": "kiri", "batas": 15, "aksi": "area:warung:masjid"},
+				{"sisi": "kanan", "batas": 760, "min_y": 900, "penunjuk": [748, 932], "arah": [1, 0.45], "aksi": "area:sd:kiri", "_catatan": "10 Nov (0.37, laporan tester): dulu tepi bawah y>930 sepanjang trotoar sempit, jadi dari SD baru melangkah ke arah warung sudah terlempar balik ke SD. Kini keluar hanya di ujung kanan trotoar."}
+			],
+			"label": [
+				{"teks": "Masjid Al-Ikhlas", "posisi": [360, 40]},
+				{"teks": "Tempat wudhu", "posisi": [690, 300]},
+				{"teks": "Bedug", "posisi": [900, 360]}
+			]
+		},
+		"rumah": {
+			"nama": "Rumah Warga",
+			"gambar": "res://assets/peta/area_rumah.png",
+			"malam": {"gambar": "res://assets/peta/area_rumah_malam.png"},
+			"basah": {"gambar": "res://assets/peta/area_rumah_basah.png"},
+			"malam_basah": {"gambar": "res://assets/peta/area_rumah_malam_basah.png"},
+			"tinggi_dewasa": 122,
+			"jalan": {"lajur_kanan": [[-700, 63], [633, 650], [1000, 850], [1290, 1025], [2400, 1675]], "lajur_kiri": [[2400, 1726], [-700, 83]], "di_depan": true, "_catatan": "Lajur kanan mengikuti tikungan tepi trotoar dekat rumah Pak Haji Rasyid (jarak ~75-95 px dari trotoar)."},
+			"lebar_pandangan": 1250,
+			"lantai": [
+				[[60, 330], [253, 350], [392, 383], [473, 417], [506, 411], [552, 427], [545, 443], [590, 468], [660, 467], [691, 479], [692, 508], [919, 612], [954, 594], [1000, 612], [1200, 682], [1206, 712], [1201, 735], [1237, 758], [1291, 783], [1329, 804], [1450, 872], [1560, 935], [1360, 924], [1184, 827], [800, 632], [400, 463], [60, 352]],
+				[[110, 300], [250, 300], [258, 356], [110, 342]]
+			],
+			"_lantai_pos_ronda": "12 Nov (laporan tester #34): lantai pos ronda dulu terpisah 5 px dari trotoar. Di HP lambat langkah bisa melompati celah lalu terjebak. Kini tumpang tindih dengan lantai utama (cek: alat/uji_lantai_nyambung.gd).",
+			"_halangan": "Pot kecil di depan pos ronda.",
+			"halangan": [
+				[[110, 302], [133, 286], [156, 302], [133, 322]]
+			],
+			"penutup": [
+				{"titik": [[118, 268], [146, 268], [146, 316], [118, 316]], "dasar": 316, "masker": "tanaman"}
+			],
+			"jalur_npc": [[70, 342], [400, 430], [800, 583], [1200, 748], [1460, 935]],
+			"ujung_jalur": ["", "warung"],
+			"lajur": 10,
+			"muncul": {"kanan": [1380, 860], "rumah_misran": [690, 510], "pos_ronda": [200, 325], "angkot": [84, 342]},
+			"pintu": [
+				{"posisi": [180, 315], "radius": 55, "label": "Pos ronda", "aksi": "dialog:pos_ronda"}, {"_catatan": "7 Nov: ujung jalan dekat pos ronda (permintaan user) -> naik angkot ke Pasar, ongkos Rp2.000 (jelajah._naik_angkot).", "posisi": [72, 342], "radius": 42, "label": "Naik angkot ke Pasar (Rp2.000)", "aksi": "angkot:pasar"},
+				{"posisi": [350, 370], "radius": 50, "label": "Rumah Pak RT", "aksi": "dialog:rumah_rt"},
+				{"posisi": [560, 440], "radius": 50, "label": "Rumah Nenek", "aksi": "dialog:rumah_nenek"},
+				{"posisi": [690, 495], "radius": 50, "label": "Masuk rumah Pak Misran", "aksi": "area:kamar:pintu", "arah": [0.9, -0.45], "penunjuk": [668, 482]},
+				{"posisi": [1100, 680], "radius": 65, "label": "Rumah Pak Haji Rasyid", "aksi": "dialog:rumah_haji_rasyid"}
+			],
+			"tepi": [
+				{"sisi": "bawah", "batas": 922, "min_x": 1300, "aksi": "area:warung:kiri"}
+			],
+			"label": [
+				{"teks": "Pos ronda", "posisi": [110, 160]},
+				{"teks": "Rumah Pak RT", "posisi": [330, 110]},
+				{"teks": "Rumah Nenek", "posisi": [560, 130]},
+				{"teks": "Rumah Pak Misran", "posisi": [780, 180]},
+				{"teks": "Rumah Pak Haji Rasyid", "posisi": [1330, 60]},
+				{"teks": "Warung & Masjid ▶", "posisi": [1430, 960]}
+			]
+		},
+		"kamar": {
+			"nama": "Rumah Pak Misran",
+			"_catatan": "Gambar kamar baru 24 Okt (ASET GAME: Sunlit/Cozy Isometric Bedroom). Siang & malam posisinya sama. Layar TV hijau hanya di gambar siang; tayangan TV (jelajah._pasang_tv) dipasang di keempat sudut 'tv.layar' dan memakai warna hijau gambar siang sebagai masker.",
+			"gambar": "res://assets/peta/area_kamar_malam.png",
+			"jam_dinding": {"pusat": [1205.8, 185], "arah_3": [29.5, 10], "arah_12": [1.2, -30.5]},
+			"siang": {"gambar": "res://assets/peta/area_kamar_siang.png", "jam_dinding": {"pusat": [1205.8, 185], "arah_3": [29.5, 10], "arah_12": [1.2, -30.5]}},
+			"tv": {"layar": [[249, 452], [360, 380], [361, 472], [250, 545]], "masker": "res://assets/peta/area_kamar_siang.png"},
+			"catatan_hutang": {"pojok": [1125, 285], "sisi_atas": [50, 21], "sisi_kiri": [-2, 60]},
+			"tinggi_dewasa": 320,
+			"lebar_pandangan": 1672,
+			"dalam_ruangan": true,
+			"kasur": [873, 418],
+			"arah_kasur": [1, 0.49], "luruskan_kaki_tidur": true,
+			"sajadah": {"_catatan": "27 Nov (1.3): sajadah hijau di gambar kamar. duduk = titik pinggul Pak Misran bersila (sholat/tahajud), arah = menghadap ujung sajadah dekat tembok", "duduk": [1128, 758], "arah": [1, -1]},
+			"lantai": [
+				[[265, 700], [700, 942], [1199, 942], [1559, 650], [1500, 655], [1460, 665], [1418, 640], [1415, 615], [1389, 628], [1219, 550], [1209, 522], [1162, 515], [1160, 462], [1059, 412], [939, 505], [650, 358], [625, 420], [470, 520], [430, 500], [428, 560], [425, 590]]
+			],
+			"halangan": [],
+			"penutup": [],
+			"jalur_npc": [],
+			"muncul": {"pintu": [950, 860], "kasur": [880, 520]},
+			"pintu": [
+				{"posisi": [880, 500], "radius": 100, "label": "Tidur", "aksi": "tidur"},
+				{"posisi": [330, 640], "radius": 90, "label": "Matikan TV", "aksi": "tv"},
+				{"posisi": [1345, 615], "radius": 100, "label": "Lemari baju", "aksi": "lemari"},
+				{"posisi": [1075, 505], "radius": 85, "label": "Catatan hutang", "aksi": "buku_hutang"},
+				{"posisi": [950, 890], "radius": 110, "label": "Keluar rumah", "aksi": "area:rumah:rumah_misran"}
+			],
+			"tepi": [],
+			"label": []
+		},
+		"kamar_baru": {
+			"nama": "Rumah Pak Misran",
+			"_catatan": "Kamar sesudah renovasi rumah (GameState.rumah_renovasi; jelajah._masuk_area mengganti kamar -> kamar_baru). Gambar ASET GAME 27 Okt: siang = Cozy Tropical Isometric Bedroom Retreat.png, malam = ChatGPT Image 03_39_06 (1669x942, posisi sama). Jam dinding siang sudah berjarum (dilukis); malam tanpa jarum -> jarum digambar kode (jam_dinding). Kasur menghadap kebalikan kamar lama: kepala kanan atas -> arah_kasur.",
+			"gambar": "res://assets/peta/area_kamar_baru_malam.png",
+			"jam_dinding": {"pusat": [1240, 180], "arah_3": [26, 9.6], "arah_12": [-1, -28]},
+			"siang": {"gambar": "res://assets/peta/area_kamar_baru.png"},
+			"tinggi_dewasa": 300,
+			"lebar_pandangan": 1669,
+			"dalam_ruangan": true,
+			"kasur": [895, 430],
+			"arah_kasur": [-0.9, 1.0],
+			"sajadah": {"_catatan": "27 Nov (1.3): sajadah hijau di gambar kamar baru", "duduk": [1121, 681], "arah": [1, -0.94]},
+			"_lantai": "Hanya lantai depan yang bisa diinjak (batas tak terlihat tepat di depan meja belajar, kursi santai, kasur, nakas, dan lemari), supaya Pak Misran tidak pernah berdiri di belakang perabot dan tampak menumpuk/menginjaknya.",
+			"lantai": [
+				[[550, 941], [433, 859], [534, 776], [443, 617], [363, 562], [550, 420], [640, 400], [690, 430], [912, 532], [1085, 385], [1165, 437], [1215, 405], [1258, 500], [1455, 605], [1505, 628], [1600, 626], [1213, 941]]
+			],
+			"halangan": [],
+			"penutup": [],
+			"jalur_npc": [],
+			"muncul": {"pintu": [867, 880], "kasur": [850, 540]},
+			"pintu": [
+				{"posisi": [853, 520], "radius": 120, "label": "Tidur", "aksi": "tidur"},
+				{"posisi": [400, 540], "radius": 120, "label": "Lihat ramalan cuaca", "_catatan": "17 Nov (form Bantuan #67): dulu [600, 560] di tengah karpet, jauh dari TV (TV di kiri ±[270, 420])", "aksi": "tv"},
+				{"posisi": [470, 760], "radius": 110, "label": "Buka buku hutang", "aksi": "buku_hutang"},
+				{"posisi": [1385, 565], "radius": 110, "label": "Lemari baju", "aksi": "lemari"},
+				{"posisi": [867, 915], "radius": 110, "label": "Keluar rumah", "aksi": "area:rumah:rumah_misran"}
+			],
+			"tepi": [],
+			"label": []
+		},
+		"sawah": {
+			"nama": "Sawah",
+			"gambar": "res://assets/peta/area_sawah.png",
+			"kabur": {"gambar": "res://assets/peta/area_sawah_kabur.png", "posisi": [606, 0]},
+			"malam": {"gambar": "res://assets/peta/area_sawah_malam.png", "kabur": {"gambar": "res://assets/peta/area_sawah_malam_kabur.png", "posisi": [606, 0]}},
+			"basah": {"gambar": "res://assets/peta/area_sawah_basah.png", "kabur": {"gambar": "res://assets/peta/area_sawah_basah_kabur.png", "posisi": [606, 0]}},
+			"malam_basah": {"gambar": "res://assets/peta/area_sawah_malam_basah.png", "kabur": {"gambar": "res://assets/peta/area_sawah_malam_basah_kabur.png", "posisi": [606, 0]}},
+			"tinggi_dewasa": 87,
+			"zebra": {"diinjak": true, "dekat": [1062, 435], "jauh": [1276, 353], "arah_jalan": [1, 0.38], "panjang": 70, "lebar_garis": 16, "alfa": 0.6, "_catatan": "Lurus menuju warung di seberang, melintang di celah antara dua garis putus-putus tengah jalan (titik tengah 1172,393)."},
+			"jalan": {"lajur_kanan": [[700, 182], [2300, 838]], "lajur_kiri": [[2300, 909], [700, 221]], "di_depan": false, "pudar_x": [820, 1000], "kabur": 2.5},
+			"lebar_pandangan": 1150,
+			"lantai": [
+				[[737, 287], [1200, 498], [1672, 714], [1672, 752], [1200, 535], [832, 373], [714, 302]],
+				[[906, 401], [975, 436], [972, 448], [955, 440], [932, 446]],
+				[[860, 488], [915, 455], [955, 436], [975, 446], [968, 466], [925, 490], [893, 516], [888, 505], [854, 505]],
+				[[945, 430], [985, 436], [1014, 450], [1002, 464], [986, 474], [922, 492], [958, 452]],
+				[[700, 525], [825, 494], [862, 487], [908, 504], [810, 534], [732, 557]],
+				[[200, 520], [274, 525], [342, 509], [383, 502], [430, 498], [480, 500], [520, 503], [600, 508], [650, 517], [690, 522], [776, 540], [778, 543], [751, 550], [732, 557], [713, 561], [702, 569], [713, 580], [730, 600], [753, 613], [800, 633], [850, 660], [900, 688], [955, 716], [1000, 726], [1050, 738], [1110, 745], [1200, 758], [1430, 790], [1430, 838], [1400, 836], [1350, 832], [1300, 828], [1250, 818], [1200, 806], [1150, 790], [1110, 777], [1050, 771], [990, 767], [950, 759], [930, 749], [900, 731], [850, 703], [800, 677], [750, 649], [728, 638], [688, 624], [687, 595], [657, 575], [633, 558], [615, 545], [586, 534], [520, 520], [470, 514], [420, 516], [360, 527], [300, 537], [200, 539]],
+				[[745, 638], [720, 650], [596, 667], [400, 698], [110, 742], [105, 731], [400, 675], [597, 647], [695, 622], [728, 630]]
+			],
+			"_halangan": "Kaki dan lantai saung kanan (tidak bisa ditembus).",
+			"halangan": [
+				[[1205, 752], [1240, 700], [1418, 758], [1418, 792], [1320, 812]]
+			],
+			"_penutup": "Daun pisang & kelapa yang menjorok ke trotoar, dan semak di tepi bawah trotoar, menutupi orang yang lewat di belakangnya (memudar).",
+			"penutup": [
+				{"titik": [[780, 318], [1200, 498], [1672, 714], [1672, 800], [1200, 585], [780, 400]], "dasar": 0, "masker": "daun"},
+				{"titik": [[690, 240], [725, 275], [745, 246], [765, 278], [784, 284], [799, 277], [820, 276], [825, 289], [811, 291], [787, 310], [793, 314], [821, 313], [818, 328], [830, 372], [690, 372]], "dasar": 365, "masker": "daun"},
+				{"titik": [[1318, 525], [1452, 525], [1456, 686], [1318, 640]], "dasar": 666, "masker": "daun"},
+				{"_catatan": "Rumpun rumput kanan mulut jalan setapak (memudar saat Pak Misran di belakang/di dalamnya).", "titik": [[992, 449], [1014, 445], [1028, 456], [1046, 469], [1049, 486], [990, 500], [978, 468]], "dasar": 497, "masker": "daun"},
+				{"_catatan": "Rumpun rumput kiri mulut jalan setapak.", "titik": [[860, 400], [935, 425], [930, 448], [900, 462], [855, 470]], "dasar": 466, "masker": "daun"},
+				{"titik": [[1452, 470], [1672, 470], [1672, 760], [1452, 760]], "dasar": 855, "masker": "daun", "alfa": 0.55},
+				{"titik": [[732, 527], [742, 522], [752, 526], [752, 529], [805, 517], [807, 513], [812, 514], [835, 510], [838, 507], [843, 508], [867, 503], [867, 494], [876, 489], [885, 493], [885, 536], [870, 540], [752, 551], [732, 549]], "dasar": 540},
+				{"titik": [[886, 521], [885, 495], [877, 490], [866, 493], [867, 501], [818, 516], [807, 516], [803, 519], [760, 531], [754, 531], [753, 527], [744, 524], [733, 526], [732, 549], [732, 556], [737, 570], [753, 571]], "dasar": 571, "blok": false, "halus": true, "_catatan": "Benda tembus (dibuat di Penyunting Lantai).", "tutup": true}
+			],
+			"_jalur": "Trotoar sisi sawah = jalur paving sempit di bawah kerb (tepi atas y = 340 + 0,43 x (x - 830)), lebar ~35 px.",
+			"jalur_npc": [[785, 335], [1200, 517], [1672, 733]],
+			"ujung_jalur": ["", ""],
+			"lajur": 9,
+			"muncul": {"trotoar": [1068, 452]},
+			"npc_diam": [
+				{"tipe": "petani", "posisi": [380, 512], "hadap": [1, 0.4]}
+			],
+			"pintu": [
+				{"posisi": [1262, 358], "radius": 32, "label": "Seberangi jalan ke warung", "otomatis": true, "aksi": "area:warung:seberang", "arah": [0.94, -0.36], "samping": [1, 0.38], "penunjuk_lain": [[1068, 448]]},
+				{"posisi": [255, 508], "radius": 60, "label": "Saung", "aksi": "dialog:saung_kiri"},
+				{"posisi": [1310, 800], "radius": 60, "label": "Saung", "aksi": "dialog:saung_kanan"},
+				{"_catatan": "8 Nov: tepi sungai di bawah jembatan (dipilih user) -> mini-game memancing (scripts/minigame/mg_mancing.gd).", "posisi": [880, 690], "radius": 70, "label": "Memancing", "aksi": "mancing", "hadap": [0.86, -0.5]},
+				{"_catatan": "7 Nov: dipindah sesuai foto user ke trotoar sisi sawah di kanan pohon pisang dekat jalan (dulu 650,522) -> kebun buah (mg_petik.gd). Penanda beranimasi: scripts/penanda_hasil_alam.gd.", "posisi": [850, 362], "penanda": [812, 350], "radius": 55, "label": "Petik buah", "aksi": "petik", "hadap": [-0.92, -0.38]}
+			],
+			"tepi": [],
+			"label": [
+				{"teks": "Sawah warga", "posisi": [300, 700]},
+				{"teks": "Saung", "posisi": [200, 330]},
+				{"teks": "Saung", "posisi": [1270, 560]},
+				{"teks": "Warung & Masjid ▲", "posisi": [1250, 230]}
+			]
+		},
+		"pasar": {"nama": "Pasar", "_keterangan": "7 Nov 2026: pasar di luar kampung, hanya bisa dicapai naik angkot Rp2.000 dari ujung jalan dekat pos ronda (Rumah Warga). Bu Ida berjualan di depan kios buah 05.00-21.00 (27 Nov, dulu 06.00) dan membeli ikan & buah dari Tas (jelajah._buka_jual). Gambar dari user (4 varian, siang = Indonesian Village Market Diorama.png).", "gambar": "res://assets/peta/area_pasar.png", "malam": {"gambar": "res://assets/peta/area_pasar_malam.png"}, "basah": {"gambar": "res://assets/peta/area_pasar_basah.png"}, "malam_basah": {"gambar": "res://assets/peta/area_pasar_malam_basah.png"}, "tinggi_dewasa": 160, "jalan": {"lajur_kanan": [[-700, 1270], [2400, 76]], "lajur_kiri": [[2400, 207], [-700, 1509]], "di_depan": true, "hadap": [-135.0, 45.0], "_catatan": "Lajur dekat trotoar y = 1000 - 0,385x, lajur seberang y = 1215 - 0,42x (garis putus-putus tengah y = 1125 - 0,42x)."}, "lebar_pandangan": 1150, "_lantai": "7 Nov malam: batas atas dimundurkan +-25 px dari dasar peti/karung/tong supaya Pak Misran tidak menimpa dagangan. Trotoar paving antara bibir kios/halte dan kerb (tepi kerb y = 875 - 0,35x; kaki dibatasi 20 px di atasnya). Halte & pot tanaman tidak bisa dimasuki.", "lantai": [[[5, 714], [140, 714], [450, 614], [540, 596], [548, 520], [600, 514], [650, 494], [700, 468], [780, 455], [850, 410], [950, 372], [1050, 346], [1150, 340], [1230, 350], [1300, 320], [1400, 290], [1500, 266], [1600, 250], [1665, 236], [1665, 272], [5, 853]]], "halangan": [], "penutup": [], "jalur_npc": [[0, 775], [300, 705], [900, 485], [1300, 355], [1672, 240]], "ujung_jalur": ["", ""], "lajur": 9, "muncul": {"halte": [300, 705], "motor": [650, 594]}, "motor_parkir": {"_catatan": "27 Nov (1.3, ide user): motor Pak Misran diparkir di trotoar dekat jalan depan lapak Bu Ida (jelajah._naik_motor).", "di_pasar": true, "pintu": [700, 612], "radius": 95, "label": "Naik motor pulang", "visual": {"model": "motor_milik.glb", "posisi": [735, 628], "tinggi_m": 1.1, "hadap": 45}}, "npc_diam": [{"tipe": "ibu_rumah_tangga", "posisi": [640, 508], "hadap": [0.35, 1], "jam": [5, 21], "penjual": true, "_catatan": "Bu Ida berjualan di depan kios buah sampai 21.00."}, {"tipe": "nenek_hijau", "posisi": [900, 402], "hadap": [0.35, 1], "jam": [5, 21], "penjual": true, "jajan": true, "_catatan": "9 Nov: Nini Onah (varian nenek_hijau, wajah Nenek Sumi) menjual nasi pecel & kue di depan kios sebelah Bu Ida, energi +~20%, sekali sehari (GameState.beli_jajan)."}, {"tipe": "haji_krem", "posisi": [1115, 358], "hadap": [0.35, 1], "jam": [5, 21], "penjual": true, "grosir": true, "_catatan": "11 Nov: Haji Maman (varian haji_krem) juragan grosir di depan pot tanaman hijau (antara kios toples & kios buah, pilihan user); harga acak harian, barang masuk Tas (scripts/grosir_pasar.gd, GameState.beli_grosir)."}], "pintu": [{"posisi": [300, 705], "radius": 55, "label": "Naik angkot pulang (Rp2.000)", "aksi": "angkot:rumah"}], "tepi": [], "label": [{"teks": "Pasar", "posisi": [960, 40]}]},
+		"sd": {
+			"nama": "SD Negeri Sukamaju",
+			"gambar": "res://assets/peta/area_sd.png",
+			"malam": {"gambar": "res://assets/peta/area_sd_malam.png"},
+			"basah": {"gambar": "res://assets/peta/area_sd_basah.png"},
+			"malam_basah": {"gambar": "res://assets/peta/area_sd_malam_basah.png"},
+			"_skala": "Diukur dari pagar: tiang pagar ~170 px (~2 m), tembok pagar ~100 px (~1,2 m) -> orang dewasa ~145 px.",
+			"tinggi_dewasa": 126,
+			"lebar_pandangan": 1150,
+			"lantai": [
+				[[0, 555], [1, 535], [102, 588], [190, 631], [408, 740], [448, 739], [486, 725], [745, 858], [820, 901], [933, 950], [996, 979], [1094, 1015], [1110, 1024], [848, 1024], [730, 960], [380, 780], [0, 588]],
+				[[482, 725], [742, 862], [748, 812], [832, 766], [872, 745], [982, 765], [1046, 732], [1098, 713], [1134, 694], [1165, 683], [1214, 666], [1271, 630], [1292, 582], [1240, 556], [1212, 552], [1185, 532], [1142, 507], [1112, 512], [1088, 496], [1040, 462], [1010, 468], [985, 448], [962, 426], [935, 428], [916, 418], [900, 404], [830, 386], [805, 400], [790, 412], [760, 418], [728, 430], [655, 448], [640, 446], [612, 453], [570, 464], [545, 470], [515, 479], [480, 483], [425, 505], [400, 508], [370, 518], [368, 517], [361, 529], [372, 568], [458, 603], [524, 637], [554, 655], [553, 672], [510, 706], [490, 716]]
+			],
+			"_halangan": "Kaki tiang bendera, pot di samping tiang gerbang kiri, dan alas tiang gerbang kiri & kanan selebar alas + setengah badan (7 Nov: Pak Misran tidak masuk ke dalam tiang).",
+			"halangan": [
+				[[552, 526], [580, 513], [611, 530], [611, 537], [580, 552], [551, 536]],
+				[[478, 660], [512, 636], [547, 658], [547, 674], [512, 700], [478, 676]],
+				[[392, 720], [392, 734], [450, 748], [504, 734], [504, 718], [450, 700]],
+				[[733, 846], [733, 866], [797, 883], [845, 870], [845, 848], [790, 830]]
+			],
+			"penutup": [
+				{"titik": [[450, 555], [491, 573], [491, 592], [487, 598], [487, 728], [450, 740], [408, 730], [408, 598], [405, 592], [405, 573]], "dasar": 736},
+				{"titik": [[797, 668], [848, 694], [848, 718], [842, 721], [842, 738], [828, 742], [828, 866], [797, 877], [750, 862], [750, 721], [745, 718], [745, 694]], "dasar": 872},
+				{"titik": [[576, 180], [587, 180], [587, 499], [595, 505], [595, 521], [606, 526], [612, 530], [611, 537], [581, 551], [550, 537], [551, 526], [567, 521], [567, 515], [568, 503], [576, 500]], "dasar": 528, "blok": false, "halus": true, "tutup": true},
+				{"titik": [[483, 600], [548, 600], [548, 697], [483, 697]], "dasar": 695, "masker": "tanaman"},
+				{"titik": [[841, 762], [888, 736], [902, 730], [906, 723], [908, 712], [923, 706], [926, 697], [926, 686], [937, 680], [937, 667], [949, 663], [960, 667], [970, 657], [980, 658], [981, 664], [994, 671], [1005, 676], [1006, 687], [1014, 683], [1011, 672], [1011, 661], [1023, 652], [1049, 652], [1036, 638], [1031, 626], [1043, 618], [1063, 627], [1054, 612], [1072, 609], [1085, 622], [1103, 605], [1110, 599], [1120, 611], [1133, 613], [1148, 613], [1157, 616], [1150, 631], [1157, 634], [1173, 635], [1182, 630], [1193, 635], [1200, 640], [1207, 648], [1216, 642], [1215, 630], [1222, 625], [1220, 614], [1219, 604], [1233, 598], [1244, 595], [1250, 590], [1253, 583], [1241, 576], [1239, 563], [1248, 555], [1276, 551], [1317, 614], [1305, 696], [1018, 857]], "dasar": 857, "blok": false, "halus": true, "_catatan": "Benda tembus (dibuat di Penyunting Lantai)."},
+				{"titik": [[540, 644], [540, 637], [549, 632], [539, 624], [527, 621], [530, 614], [533, 606], [525, 603], [513, 599], [501, 599], [494, 600], [488, 600], [486, 615], [486, 591], [487, 587], [493, 582], [493, 574], [452, 554], [419, 566], [411, 560], [401, 559], [406, 550], [405, 542], [397, 539], [381, 542], [378, 540], [378, 531], [368, 531], [361, 535], [358, 531], [347, 532], [342, 525], [338, 522], [336, 536], [332, 542], [334, 550], [305, 587], [397, 635], [461, 667], [524, 640]], "dasar": 667, "blok": false, "halus": true, "_catatan": "Benda tembus (dibuat di Penyunting Lantai).", "tutup": true},
+				{"titik": [[753, 806], [754, 711], [746, 699], [747, 690], [795, 669], [848, 693], [849, 705], [843, 710], [844, 731], [871, 744], [900, 785], [911, 825], [834, 897], [752, 857]], "dasar": 857, "blok": false, "halus": true, "_catatan": "Benda tembus (dibuat di Penyunting Lantai).", "tutup": true}
+			],
+			"jalur_npc": [[-20, 570], [160, 641], [470, 792], [760, 922], [960, 985], [1070, 1045]],
+			"ujung_jalur": ["masjid", "pesantren"],
+			"lajur": 8,
+			"muncul": {"kiri": [40, 578], "kanan": [1030, 995], "gerbang": [640, 720]},
+			"pintu": [
+				{"posisi": [990, 455], "radius": 70, "label": "Sekolah Dasar", "aksi": "dialog:sekolah"}
+			],
+			"tepi": [
+				{"sisi": "kiri", "batas": 15, "aksi": "area:masjid:kanan"},
+				{"sisi": "bawah", "batas": 998, "min_x": 860, "penunjuk": [975, 985], "aksi": "area:pesantren:kiri"}
+			],
+			"label": [
+				{"teks": "SD Negeri Sukamaju", "posisi": [940, 200]},
+				{"teks": "Lapangan upacara", "posisi": [820, 470]}
+			]
+		},
+		"pesantren": {
+			"nama": "Pondok Pesantren Al-Hikmah",
+			"gambar": "res://assets/peta/area_pesantren.png",
+			"malam": {"gambar": "res://assets/peta/area_pesantren_malam.png"},
+			"basah": {"gambar": "res://assets/peta/area_pesantren_basah.png"},
+			"malam_basah": {"gambar": "res://assets/peta/area_pesantren_malam_basah.png"},
+			"_skala": "Diukur dari pagar: tiang pagar ~200 px (~2 m), tembok pagar ~110 px -> orang dewasa ~165 px.",
+			"tinggi_dewasa": 144,
+			"lebar_pandangan": 1200,
+			"lantai": [
+				[[0, 550], [470, 790], [551, 794], [570, 772], [605, 754], [814, 864], [812, 898], [847, 913], [872, 938], [945, 968], [1033, 1006], [1100, 1008], [1100, 1024], [830, 1024], [450, 820], [0, 590]],
+				[[603, 758], [813, 862], [826, 836], [971, 754], [1001, 770], [1041, 793], [1085, 815], [1129, 840], [1233, 768], [1081, 692], [1040, 676], [1012, 650], [1011, 600], [958, 572], [909, 589], [858, 592], [816, 586], [781, 569], [745, 519], [653, 476], [637, 484], [606, 463], [605, 432], [627, 387], [561, 373], [527, 402], [380, 455], [330, 462], [270, 499], [337, 535], [385, 571], [478, 616], [554, 622], [580, 622], [605, 640], [668, 686], [683, 703], [674, 721]]
+			],
+			"_halangan": "Pot di samping tiang gerbang kiri, pot di ujung kiri teras, dan alas tiang gerbang kiri (7 Nov: dulu tepi lantai memotong pojok tiang, Pak Misran terlihat masuk ke tiang).",
+			"halangan": [
+				[[594, 698], [626, 676], [647, 686], [652, 689], [650, 716], [623, 730], [594, 712]],
+				[[610, 444], [637, 424], [664, 444], [664, 456], [637, 476], [610, 460]],
+				[[492, 748], [492, 764], [557, 782], [617, 773], [617, 748], [557, 733]]
+			],
+			"penutup": [
+				{"titik": [[555, 566], [593, 585], [600, 592], [600, 632], [598, 636], [598, 770], [557, 777], [513, 758], [512, 636], [510, 632], [510, 592], [518, 585]], "dasar": 772},
+				{"titik": [[914, 684], [950, 704], [962, 712], [962, 757], [958, 760], [958, 770], [935, 778], [935, 870], [905, 878], [867, 866], [867, 760], [865, 757], [865, 712], [878, 704]], "dasar": 866},
+				{"titik": [[596, 602], [654, 602], [654, 732], [596, 732]], "dasar": 730, "masker": "tanaman"},
+				{"titik": [[612, 398], [653, 398], [653, 468], [612, 468]], "dasar": 466, "masker": "tanaman"},
+				{"titik": [[318, 470], [330, 474], [340, 472], [343, 478], [345, 485], [347, 491], [359, 490], [367, 495], [367, 501], [362, 511], [368, 519], [375, 523], [385, 522], [386, 513], [393, 506], [402, 503], [406, 499], [406, 485], [418, 485], [431, 483], [439, 489], [448, 484], [455, 489], [461, 488], [466, 494], [463, 501], [467, 507], [472, 513], [477, 504], [483, 507], [490, 506], [501, 509], [501, 519], [506, 526], [512, 526], [521, 522], [532, 531], [538, 532], [542, 538], [543, 551], [542, 561], [523, 571], [527, 578], [535, 577], [556, 566], [591, 584], [592, 591], [593, 595], [604, 601], [604, 615], [614, 614], [615, 605], [624, 606], [629, 615], [635, 607], [642, 604], [647, 610], [643, 621], [646, 623], [659, 621], [662, 625], [651, 631], [662, 637], [665, 643], [665, 651], [657, 649], [654, 653], [660, 660], [665, 672], [658, 673], [654, 668], [655, 677], [651, 683], [653, 689], [653, 694], [652, 699], [651, 707], [650, 716], [624, 730], [602, 721], [474, 642], [421, 612], [362, 579], [244, 515], [285, 480], [296, 476], [305, 469]], "dasar": 730, "blok": false, "halus": true, "_catatan": "Benda tembus (dibuat di Penyunting Lantai)."},
+				{"titik": [[960, 747], [967, 740], [968, 728], [983, 723], [987, 735], [997, 730], [995, 714], [1006, 713], [1019, 724], [1038, 745], [1034, 717], [1035, 705], [1043, 697], [1054, 707], [1062, 727], [1069, 742], [1077, 738], [1084, 739], [1084, 748], [1090, 745], [1111, 736], [1129, 733], [1144, 738], [1149, 742], [1128, 756], [1120, 767], [1116, 774], [1121, 779], [1119, 784], [1134, 785], [1154, 791], [1162, 798], [1171, 802], [1169, 789], [1183, 792], [1185, 799], [1196, 795], [1196, 803], [1178, 818], [1110, 880], [951, 808]], "dasar": 880, "blok": false, "halus": true, "_catatan": "Benda tembus (dibuat di Penyunting Lantai)."},
+				{"titik": [[864, 832], [865, 737], [862, 733], [862, 717], [877, 709], [878, 702], [914, 682], [951, 703], [951, 711], [964, 719], [964, 735], [960, 740], [993, 812], [930, 822], [908, 870], [840, 865], [840, 842]], "dasar": 878, "blok": false, "halus": true, "_catatan": "Benda tembus (dibuat di Penyunting Lantai).", "tutup": true}
+			],
+			"jalur_npc": [[-20, 575], [300, 712], [600, 860], [900, 967], [1150, 1060]],
+			"ujung_jalur": ["sd", ""],
+			"lajur": 14,
+			"muncul": {"kiri": [40, 585], "gerbang": [750, 850], "kanan": [1030, 995]},
+			"pintu": [
+				{"posisi": [960, 560], "radius": 75, "label": "Pesantren", "aksi": "dialog:pesantren"}
+			],
+			"tepi": [
+				{"sisi": "kiri", "batas": 15, "aksi": "area:sd:kanan"}
+			],
+			"label": [
+				{"teks": "Pondok Pesantren Al-Hikmah", "posisi": [880, 250]}
+			]
+		}
+	},
+	"dialog": {
+		"_keterangan": "Percakapan di kotak dialog bawah (scripts/dialog_bawah.gd). siapa = bapak, id pelanggan (nenek, petani, santri_putih, ...), id tokoh (haji_doni), atau kosong (narasi). nama = nama tampil (boleh dikosongkan).",
+		"masjid": [
+			{"siapa": "haji_doni", "teks": "Assalamualaikum, Pak Misran. Masjidnya sedang sepi, tapi pintunya selalu terbuka."},
+			{"siapa": "bapak", "teks": "Waalaikumsalam, Haji Doni. Insyaallah nanti Jumat saya ke sini lagi."}
+		],
+		"bedug": [
+			{"siapa": "", "teks": "Bedug tua Masjid Al-Ikhlas. Kulitnya sudah mengilap karena sering ditabuh menjelang azan Maghrib."},
+			{"siapa": "bapak", "teks": "Dulu waktu kecil, saya paling senang disuruh menabuh bedug ini."}
+		],
+		"wudhu": [
+			{"siapa": "bapak", "teks": "Airnya dingin dan segar. Alhamdulillah, badan jadi terasa ringan lagi."}
+		],
+		"pos_ronda": [
+			{"siapa": "bapak", "teks": "Pos ronda RT 05. Malam nanti giliran bapak-bapak berjaga di sini."}
+		],
+		"rumah_rt": [
+			{"siapa": "bapak", "teks": "Rumah Pak RT. Sepertinya beliau sedang keluar. Nanti saja saya mampir lagi."}
+		],
+		"rumah_nenek": [
+			{"siapa": "bapak", "teks": "Rumah Nenek Sumi. Pintunya tertutup, sandalnya juga tidak ada di teras."},
+			{"siapa": "bapak", "teks": "Oh iya, hari ini ada pengajian ibu-ibu di masjid. Nanti saja saya mampir lagi."}
+		],
+		"rumah_haji_rasyid": [
+			{"siapa": "bapak", "teks": "Rumah Pak Haji Rasyid, pemilik kios warung. Sewa dibayar setiap Minggu malam, jangan sampai telat."}
+		],
+		"saung_kiri": [
+			{"siapa": "petani", "teks": "Mampir, Pak Misran! Istirahat dulu di saung, angin sawahnya sejuk."},
+			{"siapa": "bapak", "teks": "Padinya sudah mulai menguning ya, Pak. Semoga panennya berkah."}
+		],
+		"saung_kanan": [
+			{"siapa": "bapak", "teks": "Saung tempat petani beristirahat. Duduk sebentar di sini rasanya tenang sekali."}
+		],
+		"sekolah": [
+			{"siapa": "bapak", "teks": "SD Negeri Sukamaju. Ramai suara anak-anak belajar. Semoga jadi orang sukses semua."}
+		],
+		"pesantren": [
+			{"siapa": "santri_putih", "teks": "Assalamualaikum, Pak Misran. Nanti sore kami mampir ke warung, ya!"},
+			{"siapa": "bapak", "teks": "Waalaikumsalam. Boleh, boleh. Belajar yang rajin, ya."}
+		],
+		"warung_tutup": [
+			{"siapa": "bapak", "teks": "Warung sudah tutup hari ini. Saatnya pulang dan istirahat di rumah."}
+		],
+		"belum_malam": [
+			{"siapa": "bapak", "teks": "Masih siang. Belum waktunya tidur, warung masih menunggu."}
+		],
+		"harus_ronda": [
+			{"siapa": "bapak", "teks": "Eh, malam ini malam Jumat, giliran ronda. Saya harus ke pos ronda dulu menemui Pak RT."}
+		],
+		"masih_sore": [
+			{"siapa": "bapak", "teks": "Masih sore, mending keliling dulu. Tidurnya nanti saja, mulai jam sembilan malam."}
+		],
+		"bangun": [
+			{"siapa": "bapak", "teks": "Alhamdulillah, sudah pagi. Warung buka jam sembilan. Keluar rumah, lalu jalan ke kanan."}
+		],
+		"bangun_ronda": [
+			{"siapa": "bapak", "teks": "Astaghfirullah, sudah jam delapan! Semalam ronda sampai larut, jadi bangun kesiangan."},
+			{"siapa": "", "teks": "Efek begadang ronda: Pak Misran baru bangun pukul 08.00. Hari Jumat warung libur, jadi bebas keliling kampung sampai Jumatan."},
+			{"siapa": "bapak", "teks": "Hari Jumat warung libur. Nanti jam setengah dua belas jangan lupa Jumatan."}
+		]
+	},
+	"peta": {
+		"gambar": "res://assets/peta/peta_desa.png",
+		"_keterangan": "Titik di peta desa (piksel gambar peta, 1254x1254). area kosong = hiasan, tidak bisa dituju.",
+		"tempat": [
+			{"nama": "Warung Pak Misran", "posisi": [735, 615], "area": "warung", "muncul": "depan_warung"},
+			{"nama": "Masjid", "posisi": [960, 545], "area": "masjid", "muncul": "dalam"},
+			{"nama": "Rumah Warga", "posisi": [300, 520], "area": "rumah", "muncul": "kanan"},
+			{"nama": "Rumah Pak Misran", "posisi": [450, 470], "area": "rumah", "muncul": "rumah_misran"},
+			{"nama": "Sawah", "posisi": [520, 1020], "area": "sawah", "muncul": "trotoar"},
+			{"nama": "Sekolah Dasar", "posisi": [290, 230], "area": "sd", "muncul": "gerbang"},
+			{"nama": "Lapangan Bola", "posisi": [665, 200], "area": ""},
+			{"nama": "Pesantren", "posisi": [960, 240], "area": "pesantren", "muncul": "gerbang"}
+		]
+	}
+}

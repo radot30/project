@@ -1,0 +1,17 @@
+Manifest-Version: 1.0
+
+Name: AndroidManifest.xml
+SHA1-Digest: 3ofb9xJVDLSMa63nBJKwfyGW+DA=
+
+Name: lib/arm64-v8a/libc++_shared.so
+SHA1-Digest: VgnfNZsn8hQ15TUcaXeRAn066J8=
+
+Name: lib/arm64-v8a/libgodot_android.so
+SHA1-Digest: lF3TblyiwZBRi6FiaEs7ammaPk0=
+
+Name: lib/arm64-v8a/libunitycoherencenative.so
+SHA1-Digest: vNrEvSu61a9oVHZJLPzXPLaysWE=
+
+Name: stamp-cert-sha256
+SHA1-Digest: 5vTkm69vqAbusD/fho7oWwc7j+I=
+

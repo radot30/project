@@ -1,0 +1,42 @@
+{
+	"_keterangan": "Kejadian acak di warung. mulai_hari = hari pertama kejadian boleh muncul. peluang_harian = peluang ada satu kejadian siang dalam sehari. siang = kejadian saat warung buka; bobot = seberapa sering dipilih; jam = rentang jam mulai [dari, sampai]; lama = lama kejadian dalam menit game [min, maks] (0 = langsung selesai, berupa pilihan). efek: jeda = pengali jeda kedatangan pelanggan (lebih kecil = lebih ramai), kategori/barang = pengali peluang barang dipesan (0 = tidak ada yang beli), tipe = tipe pelanggan yang lebih sering datang selama kejadian, redup = warna layar dikali warna ini, hujan = tampilkan hujan (hujan harian sekarang diatur cuaca di GameState, bukan kejadian). penangkal = upgrade yang mencegah efek (genset, cctv). pagi = pengumuman di Grup Warga RT pagi harinya [peluang, pengirim, teks] ({jam} diganti jam kejadian). pencurian = kejadian malam, ketahuan saat warung dibuka. palak/borongan = kejadian berupa pilihan.",
+	"mulai_hari": 2,
+	"_setelan_30okt": "30 Okt (permintaan user): per hari buka: mati listrik 10,6%, rombongan 13,2%, preman palak 7,9% (CCTV 2,5%), borongan 13,2%, tanpa kejadian 55%. Pencurian malam 8% (CCTV 2%). Dulu: peluang_harian 0,7, bobot 3 / 2 / 1,5 / 2, pencurian 10%.",
+	"peluang_harian": 0.45,
+	"siang": [
+		{"id": "mati_listrik", "bobot": 2, "jam": [9.0, 15.0], "lama": [90, 150], "penangkal": "genset",
+			"efek": {"jeda": 1.25, "kategori": {"minuman": 0.0}, "redup": [0.62, 0.62, 0.72]},
+			"judul_mulai": "Listrik padam!", "isi_mulai": "Kulkas mati, minumannya tidak dingin. Tidak ada yang beli minuman sampai listrik menyala lagi.",
+			"judul_tangkal": "Listrik padam!", "isi_tangkal": "Genset langsung menyala. Warung tetap terang, kulkas tetap dingin.",
+			"judul_selesai": "Listrik menyala lagi", "isi_selesai": "Kulkas dingin lagi, minuman kembali laris.",
+			"pagi": [0.6, "Pak RT", "Info dari PLN: hari ini ada pemadaman bergilir sekitar jam {jam}. Siapkan lilin, Bapak-Ibu."]},
+		{"id": "rombongan", "bobot": 2.5, "jam": [9.0, 12.0], "lama": [240, 300],
+			"efek": {"jeda": 0.7, "barang": {"air_mineral": 2.5, "teh_botol": 2.0, "sachet": 2.0, "minuman_energi": 1.8, "ciki": 1.3},
+				"tipe": {"tukang": 4.0, "petani": 4.0, "ojek": 3.0, "kantoran": 2.0}},
+			"judul_mulai": "Rombongan datang!", "isi_mulai": "Bapak-bapak kerja bakti di kampung sampai sore. Bolak-balik mampir beli minum dan camilan. Siapkan air mineral dan kopi!",
+			"judul_selesai": "Rombongan sudah pulang", "isi_selesai": "Kerja bakti selesai. Warung kembali seperti biasa.",
+			"pagi": [0.8, "Bu RT", "Bapak-bapak, hari ini kerja bakti bersihkan selokan ya, mulai jam {jam} sampai sore. Jangan lupa bawa cangkul!"]},
+		{"id": "palak", "bobot": 1.5, "jam": [10.0, 16.0], "lama": [0, 0], "penangkal": "cctv"},
+		{"id": "borongan", "bobot": 2.5, "jam": [9.0, 15.0], "lama": [0, 0]},
+		{"id": "gajian", "bobot": 4, "jam": [9.0, 9.5], "lama": [540, 600], "efek": {"jeda": 0.7, "banyak": 0.2, "tipe": {"ibu_rumah_tangga": 2.0, "tukang": 1.8, "kantoran": 1.5}}, "judul_mulai": "Tanggal muda!", "isi_mulai": "Hari ini gajian pabrik di ujung kampung. Warga lebih ramai belanja dan belanjanya lebih banyak. Pastikan stok cukup!", "judul_selesai": "Tanggal muda berlalu", "isi_selesai": "Ramainya gajian sudah reda. Warung kembali seperti biasa.", "pagi": [1.0, "Bu RT", "Alhamdulillah, hari ini gajian pabrik garmen, Ibu-ibu. Tanggal muda, waktunya belanja!"], "_catatan": "11 Nov: hanya tanggal 25 s.d. 3 (GameState._bobot_kejadian). efek banyak = tambahan peluang belanja banyak jenis."},
+		{"id": "arisan", "bobot": 2, "jam": [16.0, 17.0], "lama": [0, 0], "_catatan": "11 Nov: pesanan dikabari pagi (data 'arisan'), diambil sore."}
+	],
+	"preman_nongkrong": {"lama": [180, 240], "efek": {"jeda": 8.0},
+		"judul_selesai": "Preman sudah pergi", "isi_selesai": "Akhirnya preman itu pergi. Warga mulai berani lewat dan mampir lagi."},
+	"pencurian": {"peluang": 0.08, "mulai_hari": 5, "pengali_cctv": 0.25, "maks_jenis": 2, "maks_unit": 3, "maks_nilai": 40000},
+	"palak": {"setoran": [[1, 10000], [4, 15000], [6, 20000]], "reputasi_tolak": -1.0},
+	"borongan": {
+		"pemesan": [
+			["Bu RT", "arisan ibu-ibu nanti sore"],
+			["Pak Slamet", "pengajian di masjid habis Isya"],
+			["Bu Ningsih", "syukuran khitanan anak saya"],
+			["Mas Fajar", "nonton bola bareng nanti malam"],
+			["Pak Darto", "rapat karang taruna"]
+		],
+		"barang": ["air_mineral", "teh_botol", "kopi_susu", "soda", "ciki", "biskuit", "permen", "mi_goreng", "mi_rebus"],
+		"jenis": [2, 3], "unit": [3, 8], "reputasi": 2.0
+	},
+	"arisan": {"pemesan": [["Bu RT", "arisan ibu-ibu RT"], ["Bu Ningsih", "arisan ibu-ibu PKK"], ["Bu Yati", "arisan keluarga"]], "barang": ["ciki", "biskuit", "kerupuk", "rengginang", "teh_botol", "kopi_bubuk", "permen", "roti"], "jenis": [2, 4], "unit": [3, 6], "peluang_tip": 0.5, "tip": [5000, 10000, 15000], "reputasi": 1.0},
+	"uang_palsu": {"peluang": 0.05, "mulai_hari": 8, "pengali_qris": 0.7, "min_tunai": 50000, "_catatan": "11 Nov: ketahuan saat tutup, hanya uang tunai"},
+	"tikus": {"peluang": 0.07, "mulai_hari": 6, "pengali_neo": 0.2, "tingkat_neo": 2, "barang": ["beras", "gula", "kerupuk", "rengginang", "biskuit", "roti"], "maks_jenis": 2, "maks_unit": 2, "_catatan": "11 Nov: malam, ketahuan saat buka; jarang kalau Neo minimal Tetangga akrab"}
+}
