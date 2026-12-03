@@ -1,12 +1,12 @@
 ; Engine configuration file.
-; Generated for Waroeng Simulator (Godot 4.3)
+; Waroeng Simulator 3D (Godot 4.3)
 
 config_version=5
 
 [application]
 
-config/name="Waroeng Simulator"
-config/description="Simulasi warung kelontong Indonesia dengan antrean pembeli acak, kasir uang pas, stok & kulakan, laba harian, upgrade warung, dan fitur Auto Melayani Pembeli."
+config/name="Waroeng Simulator 3D"
+config/description="Simulasi warung kelontong 3D isometrik Indonesia dengan antrean pembeli acak, kasir uang pas, stok & kulakan, laba harian, upgrade 3D, dan fitur Auto Melayani Pembeli."
 run/main_scene="res://scenes/main_menu.tscn"
 config/features=PackedStringArray("4.3", "GL Compatibility")
 config/icon="res://icon.svg"
@@ -18,13 +18,13 @@ GameState="*res://scripts/game_state.gd"
 
 [display]
 
-window/size/viewport_width=720
-window/size/viewport_height=1280
-window/size/window_width_override=420
-window/size/window_height_override=746
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/size/window_width_override=1024
+window/size/window_height_override=576
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
-window/handheld/orientation=1
+window/handheld/orientation=0
 
 [input_devices]
 
@@ -35,3 +35,4 @@ pointing/emulate_touch_from_mouse=true
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
 textures/vram_compression/import_etc2_astc=true
+anti_aliasing/quality/msaa_3d=1

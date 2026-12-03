@@ -1,59 +1,78 @@
 extends Control
 
 const CUSTOMER_POOL := [
-	{"name": "Pak RT", "icon": "👴", "color": "#8D6E63"},
-	{"name": "Ibu Ani", "icon": "👩", "color": "#EC407A"},
-	{"name": "Bang Ojek", "icon": "🏍", "color": "#43A047"},
-	{"name": "Anak Sekolah", "icon": "🎒", "color": "#42A5F5"},
-	{"name": "Mas Kantoran", "icon": "💼", "color": "#5C6BC0"},
-	{"name": "Nenek Siti", "icon": "👵", "color": "#AB47BC"},
-	{"name": "Kang Tukang", "icon": "🧢", "color": "#FB8C00"},
-	{"name": "Mbak Kos", "icon": "👜", "color": "#26A69A"},
-	{"name": "Pak Haji", "icon": "🕌", "color": "#66BB6A"},
-	{"name": "Dek Budi", "icon": "👦", "color": "#FFA726"},
+	{"name": "Nini Onah", "greet": "Wilujeng enjing! Beli ini ya, uang pas.", "color": "#8BC34A"},
+	{"name": "Pak RT", "greet": "Permisi, mau belanja keperluan rumah.", "color": "#8D6E63"},
+	{"name": "Ibu Ani", "greet": "Beli yang ini dong, uangnya pas ya!", "color": "#EC407A"},
+	{"name": "Bang Ojek", "greet": "Numpang jajan bentar sebelum narik!", "color": "#43A047"},
+	{"name": "Anak Sekolah", "greet": "Beli jajan dong, ini uang pasnya.", "color": "#42A5F5"},
+	{"name": "Mas Kantoran", "greet": "Halo, mau beli cepat ya, uang pas.", "color": "#5C6BC0"},
+	{"name": "Kang Tukang", "greet": "Haus nih, beli ini ya!", "color": "#FB8C00"},
+	{"name": "Mbak Kos", "greet": "Stok anak kos habis, beli ini ya!", "color": "#26A69A"},
+	{"name": "Pak Haji", "greet": "Assalamualaikum, belanja sebentar ya.", "color": "#66BB6A"},
 ]
 
-# State antrean pembeli
-# Tiap item: {uid, name, icon, color, items: [{id, qty}], patience, max_patience, auto_progress}
+# Antrean pembeli: {uid, name, greet, color, items: [{id, qty, filled}], patience, max_patience, auto_progress}
 var _queue: Array = []
 var _next_uid: int = 1
-var _spawn_timer: float = 1.4
+var _spawn_timer: float = 1.2
 var _paused: bool = false
 var _day_ended: bool = false
 var _active_auto_uid: int = -1
 var _low_stock_warned: bool = false
 
-# Referensi UI HUD
-var _lbl_day_time: Label
+# 3D World
+var _world_3d: Warung3DWorld
+var _icon_cache: Dictionary = {}
+
+# Referensi HUD
+var _lbl_clock: Label
+var _lbl_day_weather: Label
+var _lbl_stars: Label
+var _lbl_level: Label
 var _lbl_cash: Label
 var _lbl_profit: Label
-var _lbl_rating: Label
 var _energy_bar: ProgressBar
 var _btn_auto_pill: Button
-var _queue_container: VBoxContainer
-var _queue_header_lbl: Label
+
+# Referensi Panel Produk Kiri & Kanan
+var _dapur_grid: GridContainer
+var _minuman_grid: GridContainer
+var _stock_badges: Dictionary = {}
+var _price_badges: Dictionary = {}
+var _tile_buttons: Dictionary = {}
+
+# Referensi Sticky Note Pesanan & Dialog Tengah
+var _order_card: PanelContainer
+var _order_title_lbl: Label
+var _order_list_box: VBoxContainer
+var _order_patience_bar: ProgressBar
+var _order_auto_bar: ProgressBar
+var _order_auto_lbl: Label
+var _order_serve_btn: Button
+var _order_reject_btn: Button
+var _dialog_lbl: Label
+var _queue_pill_lbl: Label
+
 var _toast_panel: PanelContainer
 var _toast_lbl: Label
 var _toast_timer: float = 0.0
 var _modal_layer: Control
 
-# Cache bar per customer uid agar update 60 FPS ringan tanpa rebuild node
-var _patience_bars: Dictionary = {}
-var _auto_bars: Dictionary = {}
-
 func _ready() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
+	_preload_icons()
 	_build_ui()
-	GameState.state_changed.connect(_refresh_hud)
+	GameState.state_changed.connect(_refresh_all)
 	GameState.auto_serve_changed.connect(_on_auto_serve_changed)
 	GameState.notification_pushed.connect(_show_toast)
 	GameState.sale_completed.connect(_on_sale_completed)
-	_refresh_hud()
+	_refresh_all()
 	_spawn_customer()
 
 func _exit_tree() -> void:
-	if GameState.state_changed.is_connected(_refresh_hud):
-		GameState.state_changed.disconnect(_refresh_hud)
+	if GameState.state_changed.is_connected(_refresh_all):
+		GameState.state_changed.disconnect(_refresh_all)
 	if GameState.auto_serve_changed.is_connected(_on_auto_serve_changed):
 		GameState.auto_serve_changed.disconnect(_on_auto_serve_changed)
 	if GameState.notification_pushed.is_connected(_show_toast):
@@ -61,155 +80,257 @@ func _exit_tree() -> void:
 	if GameState.sale_completed.is_connected(_on_sale_completed):
 		GameState.sale_completed.disconnect(_on_sale_completed)
 
+func _preload_icons() -> void:
+	for pid in GameState.products.keys():
+		var path: String = str(GameState.products[pid]["icon"])
+		if ResourceLoader.exists(path):
+			_icon_cache[pid] = load(path)
+
 func _build_ui() -> void:
-	var bg := ColorRect.new()
-	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
-	bg.color = UiTheme.COL_BG_DARK
-	add_child(bg)
+	# 1. FULLSCREEN 3D ISOMETRIC WARUNG VIEWPORT
+	var svc := SubViewportContainer.new()
+	svc.set_anchors_preset(Control.PRESET_FULL_RECT)
+	svc.stretch = true
+	add_child(svc)
 
-	var main_v := VBoxContainer.new()
-	main_v.set_anchors_preset(Control.PRESET_FULL_RECT)
-	main_v.add_theme_constant_override("separation", 8)
-	add_child(main_v)
+	var sv := SubViewport.new()
+	sv.handle_input_locally = false
+	sv.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	svc.add_child(sv)
 
-	# 1. TOP HUD BAR
-	var hud_panel := PanelContainer.new()
-	hud_panel.add_theme_stylebox_override("panel", UiTheme.make_panel(UiTheme.COL_BG_PANEL, 0, UiTheme.COL_BORDER, 0, 14, 10))
-	main_v.add_child(hud_panel)
+	_world_3d = Warung3DWorld.new()
+	sv.add_child(_world_3d)
 
-	var hud_v := VBoxContainer.new()
-	hud_v.add_theme_constant_override("separation", 6)
-	hud_panel.add_child(hud_v)
+	# 2. TOP HUD BAR (Gaya Warung Simulator Landscape)
+	var top_bar := PanelContainer.new()
+	top_bar.set_anchors_preset(Control.PRESET_TOP_WIDE)
+	top_bar.offset_bottom = 78
+	top_bar.add_theme_stylebox_override("panel", UiTheme.make_panel(Color(0.08, 0.06, 0.04, 0.72), 0, Color(0, 0, 0, 0), 0, 18, 8))
+	add_child(top_bar)
 
-	# Baris atas HUD: Hari/Jam/Cuaca + Tombol Auto Pill + Tombol Menu
 	var top_row := HBoxContainer.new()
-	top_row.add_theme_constant_override("separation", 8)
-	hud_v.add_child(top_row)
+	top_row.add_theme_constant_override("separation", 18)
+	top_bar.add_child(top_row)
 
-	_lbl_day_time = UiTheme.make_label("Hari 1 • 07:00 • ☀ Cerah", 18, UiTheme.COL_ACCENT_GOLD)
-	_lbl_day_time.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	top_row.add_child(_lbl_day_time)
+	# Jam & Hari
+	var time_v := VBoxContainer.new()
+	time_v.add_theme_constant_override("separation", 0)
+	top_row.add_child(time_v)
+	_lbl_clock = UiTheme.make_label("07.00", 30, Color.WHITE)
+	time_v.add_child(_lbl_clock)
+	_lbl_day_weather = UiTheme.make_label("HARI 1 • ☀ CERAH", 13, Color("#FFE0B2"))
+	time_v.add_child(_lbl_day_weather)
 
+	# Reputasi Warung
+	var rep_v := VBoxContainer.new()
+	rep_v.add_theme_constant_override("separation", 2)
+	top_row.add_child(rep_v)
+	rep_v.add_child(UiTheme.make_label("REPUTASI WARUNG", 12, Color("#FFE0B2")))
+	_lbl_stars = UiTheme.make_label("★★★★★ (4.7)", 18, UiTheme.COL_ACCENT_GOLD)
+	rep_v.add_child(_lbl_stars)
+
+	# Energi
+	var en_v := VBoxContainer.new()
+	en_v.custom_minimum_size = Vector2(130, 0)
+	en_v.add_theme_constant_override("separation", 5)
+	top_row.add_child(en_v)
+	en_v.add_child(UiTheme.make_label("ENERGI", 12, Color("#FFE0B2")))
+	_energy_bar = ProgressBar.new()
+	_energy_bar.custom_minimum_size = Vector2(125, 16)
+	_energy_bar.max_value = 100.0
+	_energy_bar.value = 100.0
+	_energy_bar.show_percentage = false
+	_energy_bar.add_theme_stylebox_override("background", UiTheme.make_panel(Color(0.15, 0.12, 0.1, 0.85), 6, Color(0, 0, 0, 0), 0, 0, 0))
+	_energy_bar.add_theme_stylebox_override("fill", UiTheme.make_panel(UiTheme.COL_ACCENT_GOLD, 6, Color(0, 0, 0, 0), 0, 0, 0))
+	en_v.add_child(_energy_bar)
+
+	# Level Warung
+	var lv_panel := PanelContainer.new()
+	lv_panel.add_theme_stylebox_override("panel", UiTheme.make_panel(Color(0.24, 0.17, 0.08, 0.88), 10, UiTheme.COL_ACCENT_GOLD, 1, 12, 4))
+	top_row.add_child(lv_panel)
+	_lbl_level = UiTheme.make_label("LV 1 • LABA: Rp 0", 15, UiTheme.COL_ACCENT_GOLD)
+	lv_panel.add_child(_lbl_level)
+
+	var spacer := Control.new()
+	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	top_row.add_child(spacer)
+
+	# Saldo Kas Besar
+	var cash_v := VBoxContainer.new()
+	cash_v.add_theme_constant_override("separation", 0)
+	top_row.add_child(cash_v)
+	_lbl_cash = UiTheme.make_label("Rp 250.000", 28, Color("#76FF03"), HORIZONTAL_ALIGNMENT_RIGHT)
+	cash_v.add_child(_lbl_cash)
+	_lbl_profit = UiTheme.make_label("Laba Hari Ini: Rp 0", 13, Color("#C8E6C9"), HORIZONTAL_ALIGNMENT_RIGHT)
+	cash_v.add_child(_lbl_profit)
+
+	# Pill Auto Melayani + Menu Hamburger
 	_btn_auto_pill = Button.new()
-	_btn_auto_pill.custom_minimum_size = Vector2(142, 38)
+	_btn_auto_pill.custom_minimum_size = Vector2(128, 44)
 	_btn_auto_pill.pressed.connect(_open_settings_menu)
 	top_row.add_child(_btn_auto_pill)
 
 	var btn_menu := Button.new()
-	btn_menu.text = "⚙ Menu"
-	btn_menu.custom_minimum_size = Vector2(104, 38)
-	UiTheme.style_button(btn_menu, Color("#35564A"), UiTheme.COL_CREAM, 10, 16)
+	btn_menu.text = "☰"
+	btn_menu.custom_minimum_size = Vector2(52, 44)
+	UiTheme.style_button(btn_menu, Color(0.2, 0.28, 0.24, 0.92), Color.WHITE, 10, 22)
 	btn_menu.pressed.connect(_open_settings_menu)
 	top_row.add_child(btn_menu)
 
-	# Baris kedua HUD: Kas, Laba Harian, Rating, Energi
-	var stats_row := HBoxContainer.new()
-	stats_row.add_theme_constant_override("separation", 10)
-	hud_v.add_child(stats_row)
+	# 3. PANEL KIRI TRANSLUCENT: DAPUR & RUMAH TANGGA
+	var left_panel := _create_shelf_panel("DAPUR & RUMAH TANGGA", "dapur")
+	left_panel.anchor_left = 0.0
+	left_panel.anchor_right = 0.0
+	left_panel.anchor_top = 0.0
+	left_panel.anchor_bottom = 0.0
+	left_panel.offset_left = 18
+	left_panel.offset_top = 92
+	left_panel.offset_right = 382
+	left_panel.offset_bottom = 358
+	add_child(left_panel)
 
-	_lbl_cash = UiTheme.make_label("💰 Rp 250.000", 20, Color.WHITE)
-	_lbl_cash.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	stats_row.add_child(_lbl_cash)
+	# 4. PANEL KANAN TRANSLUCENT: MINUMAN & CAMILAN
+	var right_panel := _create_shelf_panel("MINUMAN & CAMILAN", "minuman")
+	right_panel.anchor_left = 1.0
+	right_panel.anchor_right = 1.0
+	right_panel.anchor_top = 0.0
+	right_panel.anchor_bottom = 0.0
+	right_panel.offset_left = -382
+	right_panel.offset_top = 92
+	right_panel.offset_right = -18
+	right_panel.offset_bottom = 358
+	add_child(right_panel)
 
-	_lbl_profit = UiTheme.make_label("Laba: Rp 0", 16, UiTheme.COL_ACCENT_GREEN)
-	stats_row.add_child(_lbl_profit)
+	# 5. STICKY NOTE PESANAN (TENGAH ATAS)
+	_order_card = PanelContainer.new()
+	_order_card.anchor_left = 0.5
+	_order_card.anchor_right = 0.5
+	_order_card.anchor_top = 0.0
+	_order_card.anchor_bottom = 0.0
+	_order_card.offset_left = -168
+	_order_card.offset_top = 92
+	_order_card.offset_right = 168
+	_order_card.offset_bottom = 335
+	_order_card.add_theme_stylebox_override("panel", UiTheme.make_panel(Color("#FFF59D"), 12, Color("#F9A825"), 2, 14, 10))
+	add_child(_order_card)
 
-	_lbl_rating = UiTheme.make_label("★ 4.6", 17, UiTheme.COL_ACCENT_GOLD)
-	stats_row.add_child(_lbl_rating)
+	var ov := VBoxContainer.new()
+	ov.add_theme_constant_override("separation", 6)
+	_order_card.add_child(ov)
 
-	var energy_row := HBoxContainer.new()
-	energy_row.add_theme_constant_override("separation", 8)
-	hud_v.add_child(energy_row)
-	energy_row.add_child(UiTheme.make_label("⚡ Energi", 14, UiTheme.COL_WARM_SUB))
+	var o_hdr := HBoxContainer.new()
+	ov.add_child(o_hdr)
+	_order_title_lbl = UiTheme.make_label("📌 PESANAN", 17, Color("#4E342E"))
+	_order_title_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	o_hdr.add_child(_order_title_lbl)
 
-	_energy_bar = ProgressBar.new()
-	_energy_bar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_energy_bar.custom_minimum_size = Vector2(0, 16)
-	_energy_bar.max_value = 100.0
-	_energy_bar.value = 100.0
-	_energy_bar.show_percentage = false
-	_energy_bar.add_theme_stylebox_override("background", UiTheme.make_panel(Color("#121D18"), 6, Color(0, 0, 0, 0), 0, 0, 0))
-	_energy_bar.add_theme_stylebox_override("fill", UiTheme.make_panel(UiTheme.COL_ACCENT_BLUE, 6, Color(0, 0, 0, 0), 0, 0, 0))
-	energy_row.add_child(_energy_bar)
+	_queue_pill_lbl = UiTheme.make_label("Antre: 0/3", 13, Color("#BF360C"))
+	o_hdr.add_child(_queue_pill_lbl)
 
-	# 2. VISUAL WARUNG STAGE
-	var stage_margin := MarginContainer.new()
-	stage_margin.add_theme_constant_override("margin_left", 12)
-	stage_margin.add_theme_constant_override("margin_right", 12)
-	main_v.add_child(stage_margin)
+	_order_list_box = VBoxContainer.new()
+	_order_list_box.add_theme_constant_override("separation", 4)
+	ov.add_child(_order_list_box)
 
-	var stage := WarungStage.new()
-	stage_margin.add_child(stage)
+	_order_patience_bar = ProgressBar.new()
+	_order_patience_bar.custom_minimum_size = Vector2(0, 9)
+	_order_patience_bar.show_percentage = false
+	_order_patience_bar.add_theme_stylebox_override("background", UiTheme.make_panel(Color("#D7CCC8"), 4, Color(0, 0, 0, 0), 0, 0, 0))
+	_order_patience_bar.add_theme_stylebox_override("fill", UiTheme.make_panel(Color("#EF6C00"), 4, Color(0, 0, 0, 0), 0, 0, 0))
+	ov.add_child(_order_patience_bar)
 
-	# 3. ANTREAN PEMBELI SECTION
-	var q_header_m := MarginContainer.new()
-	q_header_m.add_theme_constant_override("margin_left", 16)
-	q_header_m.add_theme_constant_override("margin_right", 16)
-	main_v.add_child(q_header_m)
+	_order_auto_lbl = UiTheme.make_label("🤖 Auto Melayani aktif...", 13, Color("#1B5E20"))
+	_order_auto_lbl.visible = false
+	ov.add_child(_order_auto_lbl)
 
-	var q_hdr := HBoxContainer.new()
-	q_header_m.add_child(q_hdr)
-	_queue_header_lbl = UiTheme.make_label("👥 Antrean Pembeli (0/3) • Kasir Uang Pas", 18, UiTheme.COL_ACCENT_GOLD)
-	_queue_header_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	q_hdr.add_child(_queue_header_lbl)
+	_order_auto_bar = ProgressBar.new()
+	_order_auto_bar.custom_minimum_size = Vector2(0, 9)
+	_order_auto_bar.show_percentage = false
+	_order_auto_bar.visible = false
+	_order_auto_bar.add_theme_stylebox_override("background", UiTheme.make_panel(Color("#C8E6C9"), 4, Color(0, 0, 0, 0), 0, 0, 0))
+	_order_auto_bar.add_theme_stylebox_override("fill", UiTheme.make_panel(Color("#2E7D32"), 4, Color(0, 0, 0, 0), 0, 0, 0))
+	ov.add_child(_order_auto_bar)
 
-	var scroll := ScrollContainer.new()
-	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	main_v.add_child(scroll)
+	var o_btns := HBoxContainer.new()
+	o_btns.add_theme_constant_override("separation", 6)
+	ov.add_child(o_btns)
 
-	var q_margin := MarginContainer.new()
-	q_margin.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	q_margin.add_theme_constant_override("margin_left", 12)
-	q_margin.add_theme_constant_override("margin_right", 12)
-	q_margin.add_theme_constant_override("margin_bottom", 8)
-	scroll.add_child(q_margin)
+	_order_serve_btn = Button.new()
+	_order_serve_btn.text = "✅ Layani Uang Pas"
+	_order_serve_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_order_serve_btn.custom_minimum_size = Vector2(0, 38)
+	UiTheme.style_button(_order_serve_btn, UiTheme.COL_ACCENT_GREEN, Color.WHITE, 10, 14)
+	_order_serve_btn.pressed.connect(_on_serve_front_pressed)
+	o_btns.add_child(_order_serve_btn)
 
-	_queue_container = VBoxContainer.new()
-	_queue_container.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_queue_container.add_theme_constant_override("separation", 10)
-	q_margin.add_child(_queue_container)
+	_order_reject_btn = Button.new()
+	_order_reject_btn.text = "✕"
+	_order_reject_btn.custom_minimum_size = Vector2(40, 38)
+	UiTheme.style_button(_order_reject_btn, UiTheme.COL_ACCENT_RED, Color.WHITE, 10, 15)
+	_order_reject_btn.pressed.connect(_on_reject_front_pressed)
+	o_btns.add_child(_order_reject_btn)
 
-	# 4. BOTTOM ACTION BAR (HP WARUNG)
-	var nav_panel := PanelContainer.new()
-	nav_panel.add_theme_stylebox_override("panel", UiTheme.make_panel(UiTheme.COL_BG_PANEL, 0, UiTheme.COL_BORDER, 0, 10, 10))
-	main_v.add_child(nav_panel)
+	# 6. SUBTITLE DIALOG PELANGGAN (BAWAH TENGAH)
+	var dialog_panel := PanelContainer.new()
+	dialog_panel.anchor_left = 0.5
+	dialog_panel.anchor_right = 0.5
+	dialog_panel.anchor_top = 1.0
+	dialog_panel.anchor_bottom = 1.0
+	dialog_panel.offset_left = -280
+	dialog_panel.offset_top = -132
+	dialog_panel.offset_right = 280
+	dialog_panel.offset_bottom = -84
+	dialog_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	dialog_panel.add_theme_stylebox_override("panel", UiTheme.make_panel(Color(0.08, 0.06, 0.04, 0.72), 12, Color(1, 1, 1, 0.15), 1, 16, 6))
+	add_child(dialog_panel)
 
-	var nav_row := HBoxContainer.new()
-	nav_row.add_theme_constant_override("separation", 8)
-	nav_panel.add_child(nav_row)
+	_dialog_lbl = UiTheme.make_label("Menunggu pembeli datang ke warung...", 16, Color.WHITE, HORIZONTAL_ALIGNMENT_CENTER)
+	dialog_panel.add_child(_dialog_lbl)
+
+	# 7. BOTTOM ACTION DOCK (KULAKAN, STOK, LABA, UPGRADE, MISI)
+	var dock := HBoxContainer.new()
+	dock.anchor_left = 0.0
+	dock.anchor_right = 1.0
+	dock.anchor_top = 1.0
+	dock.anchor_bottom = 1.0
+	dock.offset_left = 22
+	dock.offset_right = -22
+	dock.offset_top = -72
+	dock.offset_bottom = -12
+	dock.add_theme_constant_override("separation", 12)
+	add_child(dock)
 
 	var tabs := [
-		["🛒\nKulakan", _open_kulakan_modal, Color("#2E7D32")],
-		["📦\nStok", _open_stok_modal, Color("#0277BD")],
-		["📊\nLaba", _open_laba_modal, Color("#F57C00")],
-		["⬆\nUpgrade", _open_upgrade_modal, Color("#6A1B9A")],
-		["🎯\nMisi", _open_misi_modal, Color("#00695C")],
+		["🛒  KULAKAN", _open_kulakan_modal, Color("#2E7D32")],
+		["📦  STOK & HARGA", _open_stok_modal, Color("#0277BD")],
+		["📊  LABA HARIAN", _open_laba_modal, Color("#EF6C00")],
+		["⬆  UPGRADE 3D", _open_upgrade_modal, Color("#6A1B9A")],
+		["🎯  MISI & ULASAN", _open_misi_modal, Color("#00695C")],
 	]
 	for t in tabs:
 		var b := Button.new()
 		b.text = str(t[0])
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		b.custom_minimum_size = Vector2(0, 66)
-		UiTheme.style_button(b, t[2], Color.WHITE, 12, 15)
+		b.custom_minimum_size = Vector2(0, 56)
+		UiTheme.style_button(b, t[2], Color.WHITE, 14, 16)
 		b.pressed.connect(func():
 			SoundManager.play_click()
 			t[1].call()
 		)
-		nav_row.add_child(b)
+		dock.add_child(b)
 
-	# Toast Notification Layer
+	# Toast
 	_toast_panel = PanelContainer.new()
 	_toast_panel.visible = false
 	_toast_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_toast_panel.set_anchors_preset(Control.PRESET_TOP_WIDE)
-	_toast_panel.offset_top = 116
-	_toast_panel.offset_left = 24
-	_toast_panel.offset_right = -24
-	_toast_panel.add_theme_stylebox_override("panel", UiTheme.make_panel(Color("#1B5E20"), 12, UiTheme.COL_ACCENT_GOLD, 2, 16, 10))
+	_toast_panel.anchor_left = 0.5
+	_toast_panel.anchor_right = 0.5
+	_toast_panel.offset_left = -240
+	_toast_panel.offset_right = 240
+	_toast_panel.offset_top = 84
+	_toast_panel.offset_bottom = 126
+	_toast_panel.add_theme_stylebox_override("panel", UiTheme.make_panel(Color("#1B5E20"), 12, UiTheme.COL_ACCENT_GOLD, 2, 16, 8))
 	add_child(_toast_panel)
-
-	_toast_lbl = UiTheme.make_label("", 17, Color.WHITE, HORIZONTAL_ALIGNMENT_CENTER)
+	_toast_lbl = UiTheme.make_label("", 15, Color.WHITE, HORIZONTAL_ALIGNMENT_CENTER)
 	_toast_panel.add_child(_toast_lbl)
 
 	# Modal Layer
@@ -217,6 +338,89 @@ func _build_ui() -> void:
 	_modal_layer.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_modal_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_modal_layer)
+
+func _create_shelf_panel(title: String, category: String) -> PanelContainer:
+	var panel := PanelContainer.new()
+	panel.add_theme_stylebox_override("panel", UiTheme.make_panel(Color(0.14, 0.1, 0.06, 0.72), 14, Color(0.85, 0.68, 0.42, 0.55), 1, 10, 8))
+
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 6)
+	panel.add_child(v)
+
+	var hdr := PanelContainer.new()
+	hdr.add_theme_stylebox_override("panel", UiTheme.make_panel(Color(0.28, 0.2, 0.1, 0.9), 8, Color(0.95, 0.78, 0.35, 0.7), 1, 10, 3))
+	hdr.add_child(UiTheme.make_label(title, 13, Color("#FFE082"), HORIZONTAL_ALIGNMENT_CENTER))
+	v.add_child(hdr)
+
+	var grid := GridContainer.new()
+	grid.columns = 3
+	grid.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	grid.add_theme_constant_override("h_separation", 6)
+	grid.add_theme_constant_override("v_separation", 6)
+	v.add_child(grid)
+
+	if category == "dapur":
+		_dapur_grid = grid
+	else:
+		_minuman_grid = grid
+
+	for pid in GameState.products.keys():
+		var p: Dictionary = GameState.products[pid]
+		if str(p["cat"]) != category:
+			continue
+		var tile := Button.new()
+		tile.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		tile.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		tile.custom_minimum_size = Vector2(104, 102)
+		UiTheme.style_button(tile, Color(0.2, 0.16, 0.12, 0.78), Color.WHITE, 10, 12)
+		tile.pressed.connect(_on_product_tile_pressed.bind(pid))
+		grid.add_child(tile)
+		_tile_buttons[pid] = tile
+
+		var tv := VBoxContainer.new()
+		tv.set_anchors_preset(Control.PRESET_FULL_RECT)
+		tv.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		tv.alignment = BoxContainer.ALIGNMENT_CENTER
+		tv.add_theme_constant_override("separation", 2)
+		tile.add_child(tv)
+
+		var tex := TextureRect.new()
+		tex.custom_minimum_size = Vector2(52, 52)
+		tex.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		tex.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		tex.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		if _icon_cache.has(pid):
+			tex.texture = _icon_cache[pid]
+		tv.add_child(tex)
+
+		var name_l := UiTheme.make_label(str(p["name"]), 12, Color.WHITE, HORIZONTAL_ALIGNMENT_CENTER)
+		name_l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		tv.add_child(name_l)
+
+		var price_l := UiTheme.make_label(UiTheme.format_rp(int(p["sell"])), 11, Color("#FFD54F"), HORIZONTAL_ALIGNMENT_CENTER)
+		price_l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		tv.add_child(price_l)
+		_price_badges[pid] = price_l
+
+		# Badge stok lingkaran di pojok kanan atas tile
+		var sb := Label.new()
+		sb.text = str(int(p["stock"]))
+		sb.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		sb.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		sb.anchor_left = 1.0
+		sb.anchor_right = 1.0
+		sb.offset_left = -28
+		sb.offset_top = 4
+		sb.offset_right = -4
+		sb.offset_bottom = 26
+		sb.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		sb.add_theme_font_size_override("font_size", 12)
+		sb.add_theme_color_override("font_color", Color.WHITE)
+		sb.add_theme_stylebox_override("normal", UiTheme.make_panel(Color("#1B262C"), 11, Color.WHITE, 1, 2, 1))
+		tile.add_child(sb)
+		_stock_badges[pid] = sb
+
+	return panel
 
 func _process(delta: float) -> void:
 	if _toast_timer > 0.0:
@@ -227,14 +431,14 @@ func _process(delta: float) -> void:
 	if _paused or _day_ended:
 		return
 
-	# Waktu warung berjalan (07:00 -> 21:00, 1 jam game ~ 12 detik nyata)
+	# Waktu warung berjalan (07.00 -> 21.00)
 	GameState.current_hour += delta / 12.0
 	if GameState.current_hour >= 21.0:
 		GameState.current_hour = 21.0
 		_trigger_end_day()
 		return
 
-	_lbl_day_time.text = "Hari %d • %s • %s" % [GameState.day, GameState.format_clock(), _weather_icon() + " " + GameState.weather]
+	_lbl_clock.text = GameState.format_clock()
 
 	# Spawn pembeli acak
 	_spawn_timer -= delta
@@ -243,17 +447,17 @@ func _process(delta: float) -> void:
 			_spawn_customer()
 		_spawn_timer = GameState.get_spawn_interval() * randf_range(0.8, 1.2)
 
-	# Update kesabaran pembeli
+	# Update kesabaran antrean
 	var left_indices: Array = []
 	for i in range(_queue.size()):
 		var c: Dictionary = _queue[i]
 		c["patience"] = float(c["patience"]) - delta
-		var uid: int = int(c["uid"])
-		if _patience_bars.has(uid) and is_instance_valid(_patience_bars[uid]):
-			var bar: ProgressBar = _patience_bars[uid]
-			bar.value = maxf(0.0, float(c["patience"]))
 		if float(c["patience"]) <= 0.0:
 			left_indices.append(i)
+
+	if not _queue.is_empty():
+		_order_patience_bar.max_value = float(_queue[0]["max_patience"])
+		_order_patience_bar.value = maxf(0.0, float(_queue[0]["patience"]))
 
 	if left_indices.size() > 0:
 		for idx in range(left_indices.size() - 1, -1, -1):
@@ -262,15 +466,14 @@ func _process(delta: float) -> void:
 			_queue.remove_at(left_indices[idx])
 			GameState.record_missed_customer(str(c_left["name"]), reason)
 			_show_toast("%s pergi (%s)!" % [str(c_left["name"]), reason], true)
-		_rebuild_queue_ui()
+		_sync_queue_views()
 		return
 
-	# FITUR AUTO MELAYANI PEMBELI (ketika toggle ON di Menu)
-	if GameState.auto_serve_enabled and _queue.size() > 0:
+	# FITUR AUTO MELAYANI PEMBELI (ON/OFF di Menu)
+	if GameState.auto_serve_enabled and not _queue.is_empty():
 		_process_auto_serve(delta)
 
 func _process_auto_serve(delta: float) -> void:
-	# Cari pembeli pertama di antrean yang stok pesanannya tersedia
 	var target_idx := -1
 	for i in range(_queue.size()):
 		if GameState.has_stock_for_order(_queue[i]["items"]):
@@ -279,9 +482,12 @@ func _process_auto_serve(delta: float) -> void:
 
 	if target_idx == -1:
 		_active_auto_uid = -1
+		_order_auto_lbl.visible = true
+		_order_auto_lbl.text = "🤖 Auto menunggu: stok pesanan habis!"
+		_order_auto_bar.visible = false
 		if not _low_stock_warned:
 			_low_stock_warned = true
-			_show_toast("Auto Melayani menunggu: stok pesanan habis, silakan Kulakan!", true)
+			_show_toast("Stok pesanan habis — buka Kulakan!", true)
 		return
 
 	_low_stock_warned = false
@@ -290,14 +496,16 @@ func _process_auto_serve(delta: float) -> void:
 	if _active_auto_uid != uid:
 		_active_auto_uid = uid
 		c["auto_progress"] = 0.0
-		_rebuild_queue_ui()
+		_rebuild_order_card()
 
 	var duration := GameState.get_auto_serve_duration()
 	c["auto_progress"] = float(c.get("auto_progress", 0.0)) + delta
-	if _auto_bars.has(uid) and is_instance_valid(_auto_bars[uid]):
-		var ab: ProgressBar = _auto_bars[uid]
-		ab.max_value = duration
-		ab.value = minf(duration, float(c["auto_progress"]))
+	if target_idx == 0:
+		_order_auto_lbl.visible = true
+		_order_auto_lbl.text = "🤖 Auto Melayani Pembeli (uang pas)..."
+		_order_auto_bar.visible = true
+		_order_auto_bar.max_value = duration
+		_order_auto_bar.value = minf(duration, float(c["auto_progress"]))
 
 	if float(c["auto_progress"]) >= duration:
 		_active_auto_uid = -1
@@ -315,23 +523,74 @@ func _spawn_customer() -> void:
 		if pid in chosen_ids:
 			continue
 		chosen_ids.append(pid)
-		order_items.append({"id": pid, "qty": randi_range(1, 2)})
+		order_items.append({"id": pid, "qty": randi_range(1, 2), "filled": 0})
 
-	var max_p := randf_range(24.0, 34.0) * GameState.get_patience_multiplier()
-	var customer := {
+	var max_p := randf_range(26.0, 36.0) * GameState.get_patience_multiplier()
+	_queue.append({
 		"uid": _next_uid,
 		"name": str(profile["name"]),
-		"icon": str(profile["icon"]),
+		"greet": str(profile["greet"]),
 		"color": str(profile["color"]),
 		"items": order_items,
 		"patience": max_p,
 		"max_patience": max_p,
 		"auto_progress": 0.0,
-	}
+	})
 	_next_uid += 1
-	_queue.append(customer)
 	SoundManager.play_customer()
-	_rebuild_queue_ui()
+	_sync_queue_views()
+
+func _on_product_tile_pressed(pid: String) -> void:
+	if _queue.is_empty():
+		SoundManager.play_click()
+		return
+	var front: Dictionary = _queue[0]
+	var matched := false
+	for entry in front["items"]:
+		if str(entry["id"]) == pid and int(entry["filled"]) < int(entry["qty"]):
+			if int(GameState.products[pid]["stock"]) <= int(entry["filled"]):
+				SoundManager.play_error()
+				_show_toast("Stok %s tidak cukup! Buka Kulakan." % str(GameState.products[pid]["name"]), true)
+				return
+			entry["filled"] = int(entry["filled"]) + 1
+			matched = true
+			SoundManager.play_click()
+			break
+
+	if not matched:
+		SoundManager.play_error()
+		_show_toast("Pembeli tidak memesan %s!" % str(GameState.products[pid]["name"]), true)
+		return
+
+	# Cek apakah semua item pesanan sudah terisi
+	var all_done := true
+	for entry in front["items"]:
+		if int(entry["filled"]) < int(entry["qty"]):
+			all_done = false
+			break
+
+	if all_done:
+		_serve_customer_by_uid(int(front["uid"]), false)
+	else:
+		_rebuild_order_card()
+
+func _on_serve_front_pressed() -> void:
+	if _queue.is_empty():
+		return
+	var front: Dictionary = _queue[0]
+	if GameState.has_stock_for_order(front["items"]):
+		_serve_customer_by_uid(int(front["uid"]), false)
+	else:
+		SoundManager.play_click()
+		_open_kulakan_modal()
+
+func _on_reject_front_pressed() -> void:
+	if _queue.is_empty():
+		return
+	var front: Dictionary = _queue[0]
+	_queue.remove_at(0)
+	GameState.record_missed_customer(str(front["name"]), "pesanan ditolak")
+	_sync_queue_views()
 
 func _serve_customer_by_uid(uid: int, is_auto: bool) -> void:
 	for i in range(_queue.size()):
@@ -339,160 +598,133 @@ func _serve_customer_by_uid(uid: int, is_auto: bool) -> void:
 			var c: Dictionary = _queue[i]
 			if GameState.process_sale(str(c["name"]), c["items"], is_auto):
 				_queue.remove_at(i)
-				_rebuild_queue_ui()
+				_sync_queue_views()
 			return
 
-func _dismiss_customer_by_uid(uid: int) -> void:
-	for i in range(_queue.size()):
-		if int(_queue[i]["uid"]) == uid:
-			var c: Dictionary = _queue[i]
-			_queue.remove_at(i)
-			GameState.record_missed_customer(str(c["name"]), "pesanan ditolak")
-			_rebuild_queue_ui()
-			return
+func _sync_queue_views() -> void:
+	if _world_3d != null:
+		_world_3d.sync_customers(_queue)
+	_rebuild_order_card()
+	_refresh_shelf_tiles()
 
-func _rebuild_queue_ui() -> void:
-	_patience_bars.clear()
-	_auto_bars.clear()
-	for child in _queue_container.get_children():
+func _rebuild_order_card() -> void:
+	for child in _order_list_box.get_children():
 		child.queue_free()
 
-	_queue_header_lbl.text = "👥 Antrean Pembeli (%d/%d) • Kasir Uang Pas" % [_queue.size(), GameState.get_max_queue_size()]
+	_queue_pill_lbl.text = "Antre: %d/%d" % [_queue.size(), GameState.get_max_queue_size()]
 
 	if _queue.is_empty():
-		var empty_card := PanelContainer.new()
-		empty_card.add_theme_stylebox_override("panel", UiTheme.make_panel(UiTheme.COL_BG_PANEL, 14, UiTheme.COL_BORDER, 1, 18, 22))
-		_queue_container.add_child(empty_card)
-		empty_card.add_child(UiTheme.make_label("Menunggu pembeli datang ke warung...", 18, UiTheme.COL_WARM_SUB, HORIZONTAL_ALIGNMENT_CENTER))
+		_order_title_lbl.text = "📌 PESANAN"
+		_order_list_box.add_child(UiTheme.make_label("Belum ada pembeli di kasir.", 14, Color("#6D4C41"), HORIZONTAL_ALIGNMENT_CENTER))
+		_order_patience_bar.value = 0
+		_order_auto_lbl.visible = false
+		_order_auto_bar.visible = false
+		_order_serve_btn.disabled = true
+		_order_serve_btn.text = "Menunggu Pembeli..."
+		_order_reject_btn.disabled = true
+		_dialog_lbl.text = "Warung %s buka! Menunggu pembeli datang..." % GameState.warung_name
 		return
 
-	for c in _queue:
-		var uid: int = int(c["uid"])
-		var has_stock := GameState.has_stock_for_order(c["items"])
-		var total_price := GameState.get_order_total(c["items"])
-		var is_auto_target := GameState.auto_serve_enabled and _active_auto_uid == uid and has_stock
+	var front: Dictionary = _queue[0]
+	var has_stock := GameState.has_stock_for_order(front["items"])
+	var total := GameState.get_order_total(front["items"])
 
-		var border_col := UiTheme.COL_ACCENT_GREEN if is_auto_target else (UiTheme.COL_BORDER if has_stock else UiTheme.COL_ACCENT_RED)
-		var card := PanelContainer.new()
-		card.add_theme_stylebox_override("panel", UiTheme.make_panel(UiTheme.COL_BG_CARD, 16, border_col, 2, 16, 12))
-		_queue_container.add_child(card)
+	_order_title_lbl.text = "📌 PESANAN (%s)" % str(front["name"])
+	_dialog_lbl.text = "%s: \"%s\"" % [str(front["name"]), str(front["greet"])]
 
-		var cv := VBoxContainer.new()
-		cv.add_theme_constant_override("separation", 8)
-		card.add_child(cv)
+	for entry in front["items"]:
+		var pid: String = str(entry["id"])
+		var qty: int = int(entry["qty"])
+		var filled: int = int(entry["filled"])
+		var p: Dictionary = GameState.products[pid]
+		var enough := int(p["stock"]) >= qty
 
-		# Baris nama pembeli + total uang pas
-		var top := HBoxContainer.new()
-		top.add_theme_constant_override("separation", 10)
-		cv.add_child(top)
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", 6)
+		_order_list_box.add_child(row)
 
-		var name_lbl := UiTheme.make_label("%s %s" % [str(c["icon"]), str(c["name"])], 21, Color.WHITE)
-		name_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		top.add_child(name_lbl)
+		var icon_r := TextureRect.new()
+		icon_r.custom_minimum_size = Vector2(24, 24)
+		icon_r.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		icon_r.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		if _icon_cache.has(pid):
+			icon_r.texture = _icon_cache[pid]
+		row.add_child(icon_r)
 
-		var price_lbl := UiTheme.make_label("%s (Uang Pas)" % UiTheme.format_rp(total_price), 18, UiTheme.COL_ACCENT_GOLD)
-		top.add_child(price_lbl)
+		var name_l := UiTheme.make_label(str(p["name"]), 15, Color("#3E2723") if enough else Color("#C62828"))
+		name_l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.add_child(name_l)
 
-		# Daftar barang pesanan
-		var items_flow := HFlowContainer.new()
-		items_flow.add_theme_constant_override("h_separation", 8)
-		items_flow.add_theme_constant_override("v_separation", 6)
-		cv.add_child(items_flow)
+		var cnt_txt := "%d/%d" % [filled, qty] if enough else "HABIS!"
+		row.add_child(UiTheme.make_label(cnt_txt, 15, Color("#2E7D32") if filled >= qty else Color("#C62828")))
 
-		for entry in c["items"]:
-			var pid: String = str(entry["id"])
-			var qty: int = int(entry["qty"])
-			var p: Dictionary = GameState.products[pid]
-			var enough := int(p["stock"]) >= qty
-			var chip := PanelContainer.new()
-			var chip_bg := Color("#1E3B2F") if enough else Color("#5C1F1F")
-			chip.add_theme_stylebox_override("panel", UiTheme.make_panel(chip_bg, 8, Color(0, 0, 0, 0), 0, 10, 5))
-			var status_txt := "" if enough else " (Habis!)"
-			chip.add_child(UiTheme.make_label("%s %s x%d%s" % [str(p["icon"]), str(p["name"]), qty, status_txt], 15, Color.WHITE if enough else Color("#FFCDD2")))
-			items_flow.add_child(chip)
+	_order_serve_btn.disabled = false
+	_order_reject_btn.disabled = false
+	if has_stock:
+		_order_serve_btn.text = "✅ Layani Pas (%s)" % UiTheme.format_rp(total)
+		UiTheme.style_button(_order_serve_btn, UiTheme.COL_ACCENT_GREEN, Color.WHITE, 10, 14)
+	else:
+		_order_serve_btn.text = "🛒 Stok Habis → Kulakan"
+		UiTheme.style_button(_order_serve_btn, UiTheme.COL_ACCENT_ORANGE, Color.WHITE, 10, 13)
 
-		# Bar Kesabaran
-		var p_bar := ProgressBar.new()
-		p_bar.custom_minimum_size = Vector2(0, 10)
-		p_bar.max_value = float(c["max_patience"])
-		p_bar.value = float(c["patience"])
-		p_bar.show_percentage = false
-		p_bar.add_theme_stylebox_override("background", UiTheme.make_panel(Color("#121D18"), 5, Color(0, 0, 0, 0), 0, 0, 0))
-		p_bar.add_theme_stylebox_override("fill", UiTheme.make_panel(UiTheme.COL_ACCENT_ORANGE, 5, Color(0, 0, 0, 0), 0, 0, 0))
-		cv.add_child(p_bar)
-		_patience_bars[uid] = p_bar
+	if not GameState.auto_serve_enabled:
+		_order_auto_lbl.visible = false
+		_order_auto_bar.visible = false
 
-		# Indikator Auto Melayani Pembeli jika aktif pada pembeli ini
-		if is_auto_target:
-			var auto_row := VBoxContainer.new()
-			auto_row.add_theme_constant_override("separation", 4)
-			cv.add_child(auto_row)
-			auto_row.add_child(UiTheme.make_label("🤖 Auto Melayani Pembeli sedang memproses uang pas...", 14, UiTheme.COL_ACCENT_GREEN))
-			var a_bar := ProgressBar.new()
-			a_bar.custom_minimum_size = Vector2(0, 10)
-			a_bar.max_value = GameState.get_auto_serve_duration()
-			a_bar.value = float(c.get("auto_progress", 0.0))
-			a_bar.show_percentage = false
-			a_bar.add_theme_stylebox_override("background", UiTheme.make_panel(Color("#121D18"), 5, Color(0, 0, 0, 0), 0, 0, 0))
-			a_bar.add_theme_stylebox_override("fill", UiTheme.make_panel(UiTheme.COL_ACCENT_GREEN, 5, Color(0, 0, 0, 0), 0, 0, 0))
-			auto_row.add_child(a_bar)
-			_auto_bars[uid] = a_bar
+func _refresh_shelf_tiles() -> void:
+	var wanted_ids := {}
+	if not _queue.is_empty():
+		for entry in _queue[0]["items"]:
+			if int(entry["filled"]) < int(entry["qty"]):
+				wanted_ids[str(entry["id"])] = true
 
-		# Tombol Aksi Manual
-		var act_row := HBoxContainer.new()
-		act_row.add_theme_constant_override("separation", 8)
-		cv.add_child(act_row)
+	for pid in GameState.products.keys():
+		var p: Dictionary = GameState.products[pid]
+		var stock := int(p["stock"])
+		if _stock_badges.has(pid):
+			var sb: Label = _stock_badges[pid]
+			sb.text = str(stock)
+			var bcol := Color("#C62828") if stock <= 0 else (Color("#EF6C00") if stock <= 2 else Color("#1B262C"))
+			sb.add_theme_stylebox_override("normal", UiTheme.make_panel(bcol, 11, Color.WHITE, 1, 2, 1))
+		if _price_badges.has(pid):
+			_price_badges[pid].text = UiTheme.format_rp(int(p["sell"]))
+		if _tile_buttons.has(pid):
+			var btn: Button = _tile_buttons[pid]
+			if wanted_ids.has(pid):
+				UiTheme.style_button(btn, Color(0.18, 0.42, 0.25, 0.92), Color.WHITE, 10, 12)
+			else:
+				UiTheme.style_button(btn, Color(0.2, 0.16, 0.12, 0.78), Color.WHITE, 10, 12)
 
-		if has_stock:
-			var btn_serve := Button.new()
-			btn_serve.text = "✅ Layani Sekarang (%s)" % UiTheme.format_rp(total_price)
-			btn_serve.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-			btn_serve.custom_minimum_size = Vector2(0, 48)
-			UiTheme.style_button(btn_serve, UiTheme.COL_ACCENT_GREEN, Color.WHITE, 12, 17)
-			btn_serve.pressed.connect(_serve_customer_by_uid.bind(uid, false))
-			act_row.add_child(btn_serve)
-		else:
-			var btn_restock := Button.new()
-			btn_restock.text = "🛒 Stok Habis — Buka Kulakan"
-			btn_restock.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-			btn_restock.custom_minimum_size = Vector2(0, 48)
-			UiTheme.style_button(btn_restock, UiTheme.COL_ACCENT_ORANGE, Color.WHITE, 12, 16)
-			btn_restock.pressed.connect(func():
-				SoundManager.play_click()
-				_open_kulakan_modal()
-			)
-			act_row.add_child(btn_restock)
-
-			var btn_reject := Button.new()
-			btn_reject.text = "Tolak"
-			btn_reject.custom_minimum_size = Vector2(96, 48)
-			UiTheme.style_button(btn_reject, Color("#5C2B2B"), Color.WHITE, 12, 16)
-			btn_reject.pressed.connect(_dismiss_customer_by_uid.bind(uid))
-			act_row.add_child(btn_reject)
-
-func _refresh_hud() -> void:
+func _refresh_all() -> void:
 	if _lbl_cash == null:
 		return
-	_lbl_day_time.text = "Hari %d • %s • %s" % [GameState.day, GameState.format_clock(), _weather_icon() + " " + GameState.weather]
-	_lbl_cash.text = "💰 " + UiTheme.format_rp(GameState.cash)
-	var net := GameState.get_today_net_profit()
-	_lbl_profit.text = "Laba: " + UiTheme.format_rp(net)
-	_lbl_profit.add_theme_color_override("font_color", UiTheme.COL_ACCENT_GREEN if net >= 0 else UiTheme.COL_ACCENT_RED)
-	_lbl_rating.text = "★ %.1f" % GameState.rating
+	_lbl_clock.text = GameState.format_clock()
+	_lbl_day_weather.text = "HARI %d • %s %s" % [GameState.day, _weather_icon(), GameState.weather.to_upper()]
+	var full_stars := clampi(int(round(GameState.rating)), 1, 5)
+	_lbl_stars.text = "%s (%.1f)" % ["★".repeat(full_stars) + "☆".repeat(5 - full_stars), GameState.rating]
 	_energy_bar.value = GameState.energy
+	_lbl_level.text = "LV %d • %s" % [GameState.get_warung_level(), GameState.warung_name]
+	_lbl_cash.text = UiTheme.format_rp(GameState.cash)
+	var net := GameState.get_today_net_profit()
+	_lbl_profit.text = "Laba Hari Ini: " + UiTheme.format_rp(net)
+	_lbl_profit.add_theme_color_override("font_color", Color("#A5D6A7") if net >= 0 else Color("#FFCDD2"))
 
 	if GameState.auto_serve_enabled:
 		_btn_auto_pill.text = "🤖 AUTO: ON"
-		UiTheme.style_button(_btn_auto_pill, UiTheme.COL_ACCENT_GREEN, Color.WHITE, 10, 15)
+		UiTheme.style_button(_btn_auto_pill, UiTheme.COL_ACCENT_GREEN, Color.WHITE, 10, 14)
 	else:
 		_btn_auto_pill.text = "🤖 AUTO: OFF"
-		UiTheme.style_button(_btn_auto_pill, Color("#3F4C46"), UiTheme.COL_WARM_SUB, 10, 15)
+		UiTheme.style_button(_btn_auto_pill, Color(0.25, 0.28, 0.27, 0.9), UiTheme.COL_WARM_SUB, 10, 14)
+
+	if _world_3d != null:
+		_world_3d.refresh_visual_state()
+	_refresh_shelf_tiles()
+	_rebuild_order_card()
 
 func _on_auto_serve_changed(_enabled: bool) -> void:
 	_active_auto_uid = -1
 	_low_stock_warned = false
-	_refresh_hud()
-	_rebuild_queue_ui()
+	_refresh_all()
 
 func _on_sale_completed(customer_name: String, total_price: int, is_auto: bool) -> void:
 	var prefix := "🤖 Auto: " if is_auto else "✅ "
@@ -501,9 +733,9 @@ func _on_sale_completed(customer_name: String, total_price: int, is_auto: bool) 
 func _show_toast(msg: String, is_error: bool) -> void:
 	_toast_lbl.text = msg
 	var bg_col := Color("#8E2424") if is_error else Color("#1B5E20")
-	_toast_panel.add_theme_stylebox_override("panel", UiTheme.make_panel(bg_col, 12, UiTheme.COL_ACCENT_GOLD, 2, 16, 10))
+	_toast_panel.add_theme_stylebox_override("panel", UiTheme.make_panel(bg_col, 12, UiTheme.COL_ACCENT_GOLD, 2, 16, 8))
 	_toast_panel.visible = true
-	_toast_timer = 2.6
+	_toast_timer = 2.5
 
 func _weather_icon() -> String:
 	match GameState.weather:
@@ -515,7 +747,7 @@ func _weather_icon() -> String:
 			return "☀"
 
 # =========================================================
-# MENU & PENGATURAN OVERLAY (TOGGLE AUTO MELAYANI PEMBELI)
+# MENU & PENGATURAN (TOGGLE AUTO MELAYANI PEMBELI)
 # =========================================================
 func _open_settings_menu() -> void:
 	SoundManager.play_click()
@@ -525,7 +757,7 @@ func _open_settings_menu() -> void:
 	overlay.in_game_mode = true
 	overlay.closed.connect(func():
 		_paused = false
-		_rebuild_queue_ui()
+		_refresh_all()
 	)
 	overlay.request_end_day.connect(_trigger_end_day)
 	overlay.request_main_menu.connect(func():
@@ -533,9 +765,6 @@ func _open_settings_menu() -> void:
 	)
 	_modal_layer.add_child(overlay)
 
-# =========================================================
-# HELPER MODAL UMUM (HP WARUNG)
-# =========================================================
 func _clear_modals() -> void:
 	for child in _modal_layer.get_children():
 		child.queue_free()
@@ -546,20 +775,20 @@ func _create_modal_shell(title_text: String) -> VBoxContainer:
 
 	var dim := ColorRect.new()
 	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
-	dim.color = Color(0.03, 0.06, 0.05, 0.8)
+	dim.color = Color(0.03, 0.06, 0.05, 0.78)
 	dim.mouse_filter = Control.MOUSE_FILTER_STOP
 	_modal_layer.add_child(dim)
 
 	var margin := MarginContainer.new()
 	margin.set_anchors_preset(Control.PRESET_FULL_RECT)
-	margin.add_theme_constant_override("margin_left", 18)
-	margin.add_theme_constant_override("margin_right", 18)
-	margin.add_theme_constant_override("margin_top", 46)
-	margin.add_theme_constant_override("margin_bottom", 46)
+	margin.add_theme_constant_override("margin_left", 140)
+	margin.add_theme_constant_override("margin_right", 140)
+	margin.add_theme_constant_override("margin_top", 38)
+	margin.add_theme_constant_override("margin_bottom", 38)
 	dim.add_child(margin)
 
 	var card := PanelContainer.new()
-	card.add_theme_stylebox_override("panel", UiTheme.make_panel(UiTheme.COL_BG_PANEL, 20, UiTheme.COL_BORDER, 2, 18, 18))
+	card.add_theme_stylebox_override("panel", UiTheme.make_panel(UiTheme.COL_BG_PANEL, 18, UiTheme.COL_BORDER, 2, 20, 16))
 	margin.add_child(card)
 
 	var outer := VBoxContainer.new()
@@ -574,13 +803,13 @@ func _create_modal_shell(title_text: String) -> VBoxContainer:
 
 	var btn_x := Button.new()
 	btn_x.text = "✕ Tutup"
-	btn_x.custom_minimum_size = Vector2(110, 44)
-	UiTheme.style_button(btn_x, Color("#3B4D45"), Color.WHITE, 10, 17)
+	btn_x.custom_minimum_size = Vector2(110, 42)
+	UiTheme.style_button(btn_x, Color("#3B4D45"), Color.WHITE, 10, 16)
 	btn_x.pressed.connect(func():
 		SoundManager.play_click()
 		_clear_modals()
 		_paused = false
-		_rebuild_queue_ui()
+		_refresh_all()
 	)
 	hdr.add_child(btn_x)
 
@@ -596,12 +825,18 @@ func _create_modal_shell(title_text: String) -> VBoxContainer:
 	return content
 
 # =========================================================
-# 1. MODAL KULAKAN (BELANJA STOK GROSIR)
+# 1. KULAKAN GROSIR
 # =========================================================
 func _open_kulakan_modal() -> void:
 	var content := _create_modal_shell("🛒 Belanja Kulakan Grosir")
 	var max_s := GameState.get_max_stock_per_item()
-	content.add_child(UiTheme.make_label("Saldo Kas: %s • Maks Stok/Barang: %d" % [UiTheme.format_rp(GameState.cash), max_s], 16, UiTheme.COL_WARM_SUB))
+	content.add_child(UiTheme.make_label("Saldo Kas: %s  •  Maks Stok/Barang: %d" % [UiTheme.format_rp(GameState.cash), max_s], 16, UiTheme.COL_WARM_SUB))
+
+	var grid := GridContainer.new()
+	grid.columns = 2
+	grid.add_theme_constant_override("h_separation", 10)
+	grid.add_theme_constant_override("v_separation", 10)
+	content.add_child(grid)
 
 	for pid in GameState.products.keys():
 		var p: Dictionary = GameState.products[pid]
@@ -609,33 +844,44 @@ func _open_kulakan_modal() -> void:
 		var stock := int(p["stock"])
 
 		var row_card := PanelContainer.new()
+		row_card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		var b_col := UiTheme.COL_ACCENT_RED if stock <= 2 else UiTheme.COL_BORDER
-		row_card.add_theme_stylebox_override("panel", UiTheme.make_panel(UiTheme.COL_BG_CARD, 14, b_col, 1, 14, 10))
-		content.add_child(row_card)
+		row_card.add_theme_stylebox_override("panel", UiTheme.make_panel(UiTheme.COL_BG_CARD, 12, b_col, 1, 12, 10))
+		grid.add_child(row_card)
 
 		var rv := VBoxContainer.new()
 		rv.add_theme_constant_override("separation", 6)
 		row_card.add_child(rv)
 
 		var top := HBoxContainer.new()
+		top.add_theme_constant_override("separation", 8)
 		rv.add_child(top)
-		var name_l := UiTheme.make_label("%s %s" % [str(p["icon"]), str(p["name"])], 19, Color.WHITE)
+
+		var ir := TextureRect.new()
+		ir.custom_minimum_size = Vector2(32, 32)
+		ir.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		ir.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		if _icon_cache.has(pid):
+			ir.texture = _icon_cache[pid]
+		top.add_child(ir)
+
+		var name_l := UiTheme.make_label(str(p["name"]), 17, Color.WHITE)
 		name_l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		top.add_child(name_l)
-		top.add_child(UiTheme.make_label("Stok: %d/%d" % [stock, max_s], 16, UiTheme.COL_ACCENT_RED if stock <= 2 else UiTheme.COL_ACCENT_GREEN))
+		top.add_child(UiTheme.make_label("Stok %d/%d" % [stock, max_s], 14, UiTheme.COL_ACCENT_RED if stock <= 2 else UiTheme.COL_ACCENT_GREEN))
 
-		rv.add_child(UiTheme.make_label("Modal Kulak: %s  •  Harga Jual: %s" % [UiTheme.format_rp(buy_p), UiTheme.format_rp(int(p["sell"]))], 15, UiTheme.COL_WARM_SUB))
+		rv.add_child(UiTheme.make_label("Kulak: %s  |  Jual: %s" % [UiTheme.format_rp(buy_p), UiTheme.format_rp(int(p["sell"]))], 14, UiTheme.COL_WARM_SUB))
 
 		var btns := HBoxContainer.new()
-		btns.add_theme_constant_override("separation", 8)
+		btns.add_theme_constant_override("separation", 6)
 		rv.add_child(btns)
 
 		for qty in [5, 10]:
 			var b := Button.new()
 			b.text = "+%d (%s)" % [qty, UiTheme.format_rp(buy_p * qty)]
 			b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-			b.custom_minimum_size = Vector2(0, 42)
-			UiTheme.style_button(b, UiTheme.COL_ACCENT_GREEN, Color.WHITE, 10, 14)
+			b.custom_minimum_size = Vector2(0, 36)
+			UiTheme.style_button(b, UiTheme.COL_ACCENT_GREEN, Color.WHITE, 8, 12)
 			b.pressed.connect(func():
 				if GameState.buy_stock(pid, qty):
 					_open_kulakan_modal()
@@ -644,10 +890,10 @@ func _open_kulakan_modal() -> void:
 
 		var fill_qty := max_s - stock
 		var b_full := Button.new()
-		b_full.text = "Penuh (+%d)" % fill_qty if fill_qty > 0 else "Penuh"
+		b_full.text = "Penuh"
 		b_full.disabled = fill_qty <= 0
-		b_full.custom_minimum_size = Vector2(130, 42)
-		UiTheme.style_button(b_full, UiTheme.COL_ACCENT_ORANGE, Color.WHITE, 10, 14)
+		b_full.custom_minimum_size = Vector2(78, 36)
+		UiTheme.style_button(b_full, UiTheme.COL_ACCENT_ORANGE, Color.WHITE, 8, 12)
 		b_full.pressed.connect(func():
 			if GameState.buy_stock(pid, fill_qty):
 				_open_kulakan_modal()
@@ -655,11 +901,17 @@ func _open_kulakan_modal() -> void:
 		btns.add_child(b_full)
 
 # =========================================================
-# 2. MODAL STOK & ATUR HARGA JUAL
+# 2. STOK & ATUR HARGA JUAL
 # =========================================================
 func _open_stok_modal() -> void:
 	var content := _create_modal_shell("📦 Stok & Atur Harga Jual")
-	content.add_child(UiTheme.make_label("Atur margin untung tiap barang. Harga terlalu mahal bisa menurunkan rating warung.", 15, UiTheme.COL_WARM_SUB))
+	content.add_child(UiTheme.make_label("Atur harga jual tiap barang. Harga terlalu mahal menurunkan reputasi warung.", 15, UiTheme.COL_WARM_SUB))
+
+	var grid := GridContainer.new()
+	grid.columns = 2
+	grid.add_theme_constant_override("h_separation", 10)
+	grid.add_theme_constant_override("v_separation", 8)
+	content.add_child(grid)
 
 	for pid in GameState.products.keys():
 		var p: Dictionary = GameState.products[pid]
@@ -669,121 +921,106 @@ func _open_stok_modal() -> void:
 		var status := "Pas"
 		var status_col := UiTheme.COL_ACCENT_GREEN
 		if sell_p > int(round(float(buy_p) * 1.45)):
-			status = "Agak Mahal"
+			status = "Mahal"
 			status_col = UiTheme.COL_ACCENT_RED
 		elif margin <= 500:
 			status = "Murah"
 			status_col = UiTheme.COL_ACCENT_BLUE
 
 		var card := PanelContainer.new()
-		card.add_theme_stylebox_override("panel", UiTheme.make_panel(UiTheme.COL_BG_CARD, 14, UiTheme.COL_BORDER, 1, 14, 10))
-		content.add_child(card)
+		card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		card.add_theme_stylebox_override("panel", UiTheme.make_panel(UiTheme.COL_BG_CARD, 12, UiTheme.COL_BORDER, 1, 12, 8))
+		grid.add_child(card)
 
 		var row := HBoxContainer.new()
-		row.add_theme_constant_override("separation", 8)
+		row.add_theme_constant_override("separation", 6)
 		card.add_child(row)
 
-		var info_v := VBoxContainer.new()
-		info_v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		row.add_child(info_v)
-		info_v.add_child(UiTheme.make_label("%s %s (Stok: %d)" % [str(p["icon"]), str(p["name"]), int(p["stock"])], 18, Color.WHITE))
-		info_v.add_child(UiTheme.make_label("Jual: %s • Untung: +%s (%s)" % [UiTheme.format_rp(sell_p), UiTheme.format_rp(margin), status], 15, status_col))
+		var iv := VBoxContainer.new()
+		iv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.add_child(iv)
+		iv.add_child(UiTheme.make_label("%s (Stok: %d)" % [str(p["name"]), int(p["stock"])], 16, Color.WHITE))
+		iv.add_child(UiTheme.make_label("%s (+%s • %s)" % [UiTheme.format_rp(sell_p), UiTheme.format_rp(margin), status], 13, status_col))
 
-		var btn_min := Button.new()
-		btn_min.text = "-500"
-		btn_min.custom_minimum_size = Vector2(76, 44)
-		UiTheme.style_button(btn_min, Color("#455A64"), Color.WHITE, 10, 15)
-		btn_min.pressed.connect(func():
+		var b_min := Button.new()
+		b_min.text = "-500"
+		b_min.custom_minimum_size = Vector2(64, 38)
+		UiTheme.style_button(b_min, Color("#455A64"), Color.WHITE, 8, 13)
+		b_min.pressed.connect(func():
 			SoundManager.play_click()
 			GameState.set_sell_price(pid, sell_p - 500)
 			_open_stok_modal()
 		)
-		row.add_child(btn_min)
+		row.add_child(b_min)
 
-		var btn_plus := Button.new()
-		btn_plus.text = "+500"
-		btn_plus.custom_minimum_size = Vector2(76, 44)
-		UiTheme.style_button(btn_plus, UiTheme.COL_ACCENT_GREEN, Color.WHITE, 10, 15)
-		btn_plus.pressed.connect(func():
+		var b_plus := Button.new()
+		b_plus.text = "+500"
+		b_plus.custom_minimum_size = Vector2(64, 38)
+		UiTheme.style_button(b_plus, UiTheme.COL_ACCENT_GREEN, Color.WHITE, 8, 13)
+		b_plus.pressed.connect(func():
 			SoundManager.play_click()
 			GameState.set_sell_price(pid, sell_p + 500)
 			_open_stok_modal()
 		)
-		row.add_child(btn_plus)
+		row.add_child(b_plus)
 
 # =========================================================
-# 3. MODAL BUKU KAS & LABA HARIAN
+# 3. BUKU KAS & LABA HARIAN
 # =========================================================
 func _open_laba_modal() -> void:
 	var content := _create_modal_shell("📊 Buku Kas & Laba Harian")
 
 	var sum_card := PanelContainer.new()
-	sum_card.add_theme_stylebox_override("panel", UiTheme.make_panel(UiTheme.COL_BG_CARD, 14, UiTheme.COL_ACCENT_GOLD, 1, 16, 14))
+	sum_card.add_theme_stylebox_override("panel", UiTheme.make_panel(UiTheme.COL_BG_CARD, 14, UiTheme.COL_ACCENT_GOLD, 1, 16, 12))
 	content.add_child(sum_card)
 
 	var sv := VBoxContainer.new()
-	sv.add_theme_constant_override("separation", 6)
+	sv.add_theme_constant_override("separation", 5)
 	sum_card.add_child(sv)
-	sv.add_child(UiTheme.make_label("Ringkasan Hari ke-%d" % GameState.day, 20, UiTheme.COL_ACCENT_GOLD))
-	sv.add_child(UiTheme.make_label("Pembeli Dilayani: %d  •  Terlewat: %d" % [GameState.today_served, GameState.today_missed], 16, UiTheme.COL_CREAM))
-	sv.add_child(UiTheme.make_label("Omzet Penjualan: +%s" % UiTheme.format_rp(GameState.today_revenue), 17, UiTheme.COL_ACCENT_GREEN))
-	sv.add_child(UiTheme.make_label("HPP Barang Terjual: -%s" % UiTheme.format_rp(GameState.today_cogs), 16, UiTheme.COL_WARM_SUB))
-	sv.add_child(UiTheme.make_label("Belanja Kulakan Hari Ini: -%s" % UiTheme.format_rp(GameState.today_restock_cost), 16, UiTheme.COL_WARM_SUB))
-	sv.add_child(UiTheme.make_label("Estimasi Sewa & Listrik: -%s" % UiTheme.format_rp(GameState.daily_rent), 16, UiTheme.COL_WARM_SUB))
-
+	sv.add_child(UiTheme.make_label("Ringkasan Hari ke-%d" % GameState.day, 19, UiTheme.COL_ACCENT_GOLD))
+	sv.add_child(UiTheme.make_label("Pembeli Dilayani: %d  •  Terlewat: %d" % [GameState.today_served, GameState.today_missed], 15, UiTheme.COL_CREAM))
+	sv.add_child(UiTheme.make_label("Omzet Penjualan: +%s   |   HPP Barang: -%s" % [UiTheme.format_rp(GameState.today_revenue), UiTheme.format_rp(GameState.today_cogs)], 16, UiTheme.COL_ACCENT_GREEN))
+	sv.add_child(UiTheme.make_label("Belanja Kulakan: -%s   |   Sewa & Listrik: -%s" % [UiTheme.format_rp(GameState.today_restock_cost), UiTheme.format_rp(GameState.daily_rent)], 15, UiTheme.COL_WARM_SUB))
 	var net := GameState.get_today_net_profit()
-	sv.add_child(UiTheme.make_label("Laba Bersih Hari Ini: %s" % UiTheme.format_rp(net), 21, UiTheme.COL_ACCENT_GREEN if net >= 0 else UiTheme.COL_ACCENT_RED))
+	sv.add_child(UiTheme.make_label("Laba Bersih Hari Ini: %s" % UiTheme.format_rp(net), 20, UiTheme.COL_ACCENT_GREEN if net >= 0 else UiTheme.COL_ACCENT_RED))
 
-	# Riwayat Laba Harian
-	content.add_child(UiTheme.make_label("Riwayat Laba Harian", 19, UiTheme.COL_ACCENT_GOLD))
+	content.add_child(UiTheme.make_label("Riwayat Laba Harian", 18, UiTheme.COL_ACCENT_GOLD))
 	if GameState.daily_history.is_empty():
-		content.add_child(UiTheme.make_label("Belum ada hari yang selesai. Tutup warung di jam 21:00 atau lewat Menu.", 15, UiTheme.COL_WARM_SUB))
+		content.add_child(UiTheme.make_label("Belum ada hari yang selesai. Tutup warung di jam 21.00 atau lewat Menu ☰.", 14, UiTheme.COL_WARM_SUB))
 	else:
 		for i in range(GameState.daily_history.size() - 1, -1, -1):
 			var h: Dictionary = GameState.daily_history[i]
 			var h_net := int(h.get("net_profit", 0))
-			var h_card := PanelContainer.new()
-			h_card.add_theme_stylebox_override("panel", UiTheme.make_panel(UiTheme.COL_BG_CARD, 10, UiTheme.COL_BORDER, 1, 12, 8))
-			content.add_child(h_card)
-			h_card.add_child(UiTheme.make_label(
-				"Hari %d • Omzet %s • Laba Bersih %s • %d pembeli" % [
-					int(h["day"]), UiTheme.format_rp(int(h["revenue"])), UiTheme.format_rp(h_net), int(h["served"])
-				],
+			content.add_child(UiTheme.make_label(
+				"Hari %d • Omzet %s • Laba Bersih %s • %d pembeli" % [int(h["day"]), UiTheme.format_rp(int(h["revenue"])), UiTheme.format_rp(h_net), int(h["served"])],
 				15,
 				UiTheme.COL_ACCENT_GREEN if h_net >= 0 else UiTheme.COL_ACCENT_RED
 			))
 
-	# Transaksi Terbaru
-	content.add_child(UiTheme.make_label("Catatan Transaksi Terbaru", 19, UiTheme.COL_ACCENT_GOLD))
+	content.add_child(UiTheme.make_label("Transaksi Terbaru", 18, UiTheme.COL_ACCENT_GOLD))
 	for tx in GameState.recent_transactions:
 		var amt := int(tx["amount"])
-		var tx_lbl := UiTheme.make_label(
-			"[%s] %s  →  %s" % [str(tx["time"]), str(tx["label"]), UiTheme.format_rp(amt)],
-			15,
-			UiTheme.COL_ACCENT_GREEN if amt >= 0 else Color("#EF9A9A")
-		)
-		content.add_child(tx_lbl)
+		content.add_child(UiTheme.make_label("[%s] %s → %s" % [str(tx["time"]), str(tx["label"]), UiTheme.format_rp(amt)], 14, UiTheme.COL_ACCENT_GREEN if amt >= 0 else Color("#EF9A9A")))
 
 # =========================================================
-# 4. MODAL UPGRADE WARUNG & KOPI ENERGI
+# 4. UPGRADE WARUNG 3D
 # =========================================================
 func _open_upgrade_modal() -> void:
-	var content := _create_modal_shell("⬆ Upgrade Fasilitas Warung")
-	content.add_child(UiTheme.make_label("Saldo Kas: %s" % UiTheme.format_rp(GameState.cash), 17, UiTheme.COL_ACCENT_GOLD))
+	var content := _create_modal_shell("⬆ Upgrade Fasilitas Warung 3D")
+	content.add_child(UiTheme.make_label("Saldo Kas: %s (Upgrade langsung muncul di model 3D warung!)" % UiTheme.format_rp(GameState.cash), 16, UiTheme.COL_ACCENT_GOLD))
 
-	# Kopi Penjaga
 	var coffee_card := PanelContainer.new()
-	coffee_card.add_theme_stylebox_override("panel", UiTheme.make_panel(Color("#3E2723"), 14, UiTheme.COL_ACCENT_ORANGE, 1, 14, 12))
+	coffee_card.add_theme_stylebox_override("panel", UiTheme.make_panel(Color("#3E2723"), 12, UiTheme.COL_ACCENT_ORANGE, 1, 14, 10))
 	content.add_child(coffee_card)
 	var crow := HBoxContainer.new()
 	coffee_card.add_child(crow)
-	var clbl := UiTheme.make_label("☕ Kopi Penjaga\nPulihkan +45% Energi", 17, Color.WHITE)
+	var clbl := UiTheme.make_label("☕ Kopi Penjaga — Pulihkan +45% Energi", 16, Color.WHITE)
 	clbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	crow.add_child(clbl)
 	var cbtn := Button.new()
 	cbtn.text = "Beli Rp 10.000"
-	cbtn.custom_minimum_size = Vector2(160, 48)
-	UiTheme.style_button(cbtn, UiTheme.COL_ACCENT_ORANGE, Color.WHITE, 10, 15)
+	cbtn.custom_minimum_size = Vector2(150, 42)
+	UiTheme.style_button(cbtn, UiTheme.COL_ACCENT_ORANGE, Color.WHITE, 10, 14)
 	cbtn.pressed.connect(func():
 		if GameState.drink_coffee_boost():
 			_open_upgrade_modal()
@@ -797,28 +1034,26 @@ func _open_upgrade_modal() -> void:
 		var cost := GameState.get_upgrade_cost(uid)
 
 		var card := PanelContainer.new()
-		card.add_theme_stylebox_override("panel", UiTheme.make_panel(UiTheme.COL_BG_CARD, 14, UiTheme.COL_BORDER, 1, 14, 12))
+		card.add_theme_stylebox_override("panel", UiTheme.make_panel(UiTheme.COL_BG_CARD, 12, UiTheme.COL_BORDER, 1, 14, 10))
 		content.add_child(card)
-
 		var row := HBoxContainer.new()
-		row.add_theme_constant_override("separation", 10)
 		card.add_child(row)
 
 		var iv := VBoxContainer.new()
 		iv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		row.add_child(iv)
-		iv.add_child(UiTheme.make_label("%s %s (Lv.%d/%d)" % [str(u["icon"]), str(u["name"]), lv, max_lv], 19, Color.WHITE))
-		iv.add_child(UiTheme.make_label(str(u["desc"]), 15, UiTheme.COL_WARM_SUB))
+		iv.add_child(UiTheme.make_label("%s %s (Lv.%d/%d)" % [str(u["icon"]), str(u["name"]), lv, max_lv], 17, Color.WHITE))
+		iv.add_child(UiTheme.make_label(str(u["desc"]), 14, UiTheme.COL_WARM_SUB))
 
 		var b := Button.new()
-		b.custom_minimum_size = Vector2(150, 48)
+		b.custom_minimum_size = Vector2(146, 42)
 		if lv >= max_lv:
 			b.text = "MAKSIMAL"
 			b.disabled = true
-			UiTheme.style_button(b, Color("#394640"), UiTheme.COL_WARM_SUB, 10, 15)
+			UiTheme.style_button(b, Color("#394640"), UiTheme.COL_WARM_SUB, 10, 14)
 		else:
 			b.text = UiTheme.format_rp(cost)
-			UiTheme.style_button(b, UiTheme.COL_ACCENT_GREEN, Color.WHITE, 10, 15)
+			UiTheme.style_button(b, UiTheme.COL_ACCENT_GREEN, Color.WHITE, 10, 14)
 			b.pressed.connect(func():
 				if GameState.buy_upgrade(uid):
 					_open_upgrade_modal()
@@ -826,11 +1061,11 @@ func _open_upgrade_modal() -> void:
 		row.add_child(b)
 
 # =========================================================
-# 5. MODAL MISI HARIAN & ULASAN PELANGGAN
+# 5. MISI & ULASAN
 # =========================================================
 func _open_misi_modal() -> void:
 	var content := _create_modal_shell("🎯 Misi Harian & Ulasan")
-	content.add_child(UiTheme.make_label("Misi Hari ke-%d" % GameState.day, 19, UiTheme.COL_ACCENT_GOLD))
+	content.add_child(UiTheme.make_label("Misi Hari ke-%d" % GameState.day, 18, UiTheme.COL_ACCENT_GOLD))
 
 	for i in range(GameState.missions.size()):
 		var m: Dictionary = GameState.missions[i]
@@ -842,25 +1077,24 @@ func _open_misi_modal() -> void:
 		var card := PanelContainer.new()
 		card.add_theme_stylebox_override("panel", UiTheme.make_panel(UiTheme.COL_BG_CARD, 12, UiTheme.COL_ACCENT_GREEN if done else UiTheme.COL_BORDER, 1, 14, 10))
 		content.add_child(card)
-
 		var row := HBoxContainer.new()
 		card.add_child(row)
 
 		var iv := VBoxContainer.new()
 		iv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		row.add_child(iv)
-		iv.add_child(UiTheme.make_label(str(m["title"]), 17, Color.WHITE))
-		iv.add_child(UiTheme.make_label("Progres: %d / %d  •  Hadiah: %s" % [mini(prog, target), target, UiTheme.format_rp(int(m["reward"]))], 14, UiTheme.COL_WARM_SUB))
+		iv.add_child(UiTheme.make_label(str(m["title"]), 16, Color.WHITE))
+		iv.add_child(UiTheme.make_label("Progres: %d/%d • Hadiah: %s" % [mini(prog, target), target, UiTheme.format_rp(int(m["reward"]))], 14, UiTheme.COL_WARM_SUB))
 
 		var b := Button.new()
-		b.custom_minimum_size = Vector2(126, 44)
+		b.custom_minimum_size = Vector2(120, 40)
 		if claimed:
 			b.text = "✓ Selesai"
 			b.disabled = true
 			UiTheme.style_button(b, Color("#394640"), UiTheme.COL_WARM_SUB, 10, 14)
 		elif done:
 			b.text = "Klaim!"
-			UiTheme.style_button(b, UiTheme.COL_ACCENT_GOLD, Color("#1A1A1A"), 10, 16)
+			UiTheme.style_button(b, UiTheme.COL_ACCENT_GOLD, Color("#1A1A1A"), 10, 15)
 			b.pressed.connect(func():
 				if GameState.claim_mission(i):
 					_open_misi_modal()
@@ -871,21 +1105,18 @@ func _open_misi_modal() -> void:
 			UiTheme.style_button(b, Color("#394640"), UiTheme.COL_WARM_SUB, 10, 14)
 		row.add_child(b)
 
-	content.add_child(UiTheme.make_label("Ulasan Pelanggan (Rating ★ %.1f)" % GameState.rating, 19, UiTheme.COL_ACCENT_GOLD))
+	content.add_child(UiTheme.make_label("Ulasan Pelanggan (Rating ★ %.1f)" % GameState.rating, 18, UiTheme.COL_ACCENT_GOLD))
 	for r in GameState.reviews:
 		var rcard := PanelContainer.new()
 		rcard.add_theme_stylebox_override("panel", UiTheme.make_panel(UiTheme.COL_BG_CARD, 10, UiTheme.COL_BORDER, 1, 12, 8))
 		content.add_child(rcard)
 		var rv := VBoxContainer.new()
 		rcard.add_child(rv)
-		var stars := "★".repeat(int(r.get("stars", 5)))
-		rv.add_child(UiTheme.make_label("%s  %s" % [str(r["author"]), stars], 16, UiTheme.COL_ACCENT_GOLD))
-		var t_lbl := UiTheme.make_label(str(r["text"]), 15, UiTheme.COL_CREAM)
-		t_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		rv.add_child(t_lbl)
+		rv.add_child(UiTheme.make_label("%s  %s" % [str(r["author"]), "★".repeat(int(r.get("stars", 5)))], 15, UiTheme.COL_ACCENT_GOLD))
+		rv.add_child(UiTheme.make_label(str(r["text"]), 14, UiTheme.COL_CREAM))
 
 # =========================================================
-# 6. REKAP AKHIR HARI (LABA HARIAN)
+# 6. REKAP AKHIR HARI
 # =========================================================
 func _trigger_end_day() -> void:
 	if _day_ended:
@@ -894,14 +1125,14 @@ func _trigger_end_day() -> void:
 	_paused = true
 	_queue.clear()
 	_active_auto_uid = -1
-	_rebuild_queue_ui()
+	_sync_queue_views()
 
 	var summary := GameState.end_current_day()
 	_clear_modals()
 
 	var dim := ColorRect.new()
 	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
-	dim.color = Color(0.03, 0.06, 0.05, 0.86)
+	dim.color = Color(0.03, 0.06, 0.05, 0.84)
 	dim.mouse_filter = Control.MOUSE_FILTER_STOP
 	_modal_layer.add_child(dim)
 
@@ -910,29 +1141,26 @@ func _trigger_end_day() -> void:
 	dim.add_child(center)
 
 	var card := PanelContainer.new()
-	card.custom_minimum_size = Vector2(610, 0)
-	card.add_theme_stylebox_override("panel", UiTheme.make_panel(UiTheme.COL_BG_PANEL, 20, UiTheme.COL_ACCENT_GOLD, 2, 24, 24))
+	card.custom_minimum_size = Vector2(640, 0)
+	card.add_theme_stylebox_override("panel", UiTheme.make_panel(UiTheme.COL_BG_PANEL, 18, UiTheme.COL_ACCENT_GOLD, 2, 24, 20))
 	center.add_child(card)
 
 	var v := VBoxContainer.new()
-	v.add_theme_constant_override("separation", 12)
+	v.add_theme_constant_override("separation", 10)
 	card.add_child(v)
 
-	v.add_child(UiTheme.make_label("🌙 Rekap Warung Hari ke-%d" % int(summary["day"]), 28, UiTheme.COL_ACCENT_GOLD, HORIZONTAL_ALIGNMENT_CENTER))
-	v.add_child(UiTheme.make_label("Pembeli Dilayani: %d  |  Terlewat: %d" % [int(summary["served"]), int(summary["missed"])], 18, UiTheme.COL_CREAM, HORIZONTAL_ALIGNMENT_CENTER))
-	v.add_child(UiTheme.make_label("Omzet Penjualan: +%s" % UiTheme.format_rp(int(summary["revenue"])), 19, UiTheme.COL_ACCENT_GREEN))
-	v.add_child(UiTheme.make_label("HPP Barang Terjual: -%s" % UiTheme.format_rp(int(summary["cogs"])), 17, UiTheme.COL_WARM_SUB))
-	v.add_child(UiTheme.make_label("Belanja Kulakan: -%s" % UiTheme.format_rp(int(summary["restock"])), 17, UiTheme.COL_WARM_SUB))
-	v.add_child(UiTheme.make_label("Sewa & Listrik Harian: -%s" % UiTheme.format_rp(int(summary["rent"])), 17, UiTheme.COL_WARM_SUB))
-
+	v.add_child(UiTheme.make_label("🌙 Rekap Warung Hari ke-%d" % int(summary["day"]), 26, UiTheme.COL_ACCENT_GOLD, HORIZONTAL_ALIGNMENT_CENTER))
+	v.add_child(UiTheme.make_label("Pembeli Dilayani: %d  |  Terlewat: %d" % [int(summary["served"]), int(summary["missed"])], 17, UiTheme.COL_CREAM, HORIZONTAL_ALIGNMENT_CENTER))
+	v.add_child(UiTheme.make_label("Omzet Penjualan: +%s   |   HPP: -%s" % [UiTheme.format_rp(int(summary["revenue"])), UiTheme.format_rp(int(summary["cogs"]))], 17, UiTheme.COL_ACCENT_GREEN))
+	v.add_child(UiTheme.make_label("Belanja Kulakan: -%s   |   Sewa & Listrik: -%s" % [UiTheme.format_rp(int(summary["restock"])), UiTheme.format_rp(int(summary["rent"]))], 16, UiTheme.COL_WARM_SUB))
 	var net := int(summary["net_profit"])
-	v.add_child(UiTheme.make_label("Laba Bersih Hari Ini: %s" % UiTheme.format_rp(net), 24, UiTheme.COL_ACCENT_GREEN if net >= 0 else UiTheme.COL_ACCENT_RED))
-	v.add_child(UiTheme.make_label("Saldo Kas Sekarang: %s  •  Rating ★ %.1f" % [UiTheme.format_rp(int(summary["cash_after"])), float(summary["rating"])], 18, Color.WHITE))
+	v.add_child(UiTheme.make_label("Laba Bersih Hari Ini: %s" % UiTheme.format_rp(net), 22, UiTheme.COL_ACCENT_GREEN if net >= 0 else UiTheme.COL_ACCENT_RED))
+	v.add_child(UiTheme.make_label("Saldo Kas: %s  •  Rating ★ %.1f" % [UiTheme.format_rp(int(summary["cash_after"])), float(summary["rating"])], 17, Color.WHITE))
 
 	var btn_next := Button.new()
 	btn_next.text = "☀  Buka Warung Hari ke-%d" % (int(summary["day"]) + 1)
-	btn_next.custom_minimum_size = Vector2(0, 60)
-	UiTheme.style_button(btn_next, UiTheme.COL_ACCENT_GREEN, Color.WHITE, 14, 21)
+	btn_next.custom_minimum_size = Vector2(0, 54)
+	UiTheme.style_button(btn_next, UiTheme.COL_ACCENT_GREEN, Color.WHITE, 14, 20)
 	btn_next.pressed.connect(func():
 		SoundManager.play_click()
 		GameState.start_next_day()
@@ -940,7 +1168,7 @@ func _trigger_end_day() -> void:
 		_day_ended = false
 		_paused = false
 		_spawn_timer = 1.2
-		_refresh_hud()
+		_refresh_all()
 		_spawn_customer()
 	)
 	v.add_child(btn_next)

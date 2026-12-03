@@ -13,140 +13,151 @@ func _ready() -> void:
 	_refresh_ui()
 	GameState.state_changed.connect(_refresh_ui)
 
-func _build_ui() -> void:
-	var bg := ColorRect.new()
-	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
-	bg.color = UiTheme.COL_BG_DARK
-	add_child(bg)
+func _exit_tree() -> void:
+	if GameState.state_changed.is_connected(_refresh_ui):
+		GameState.state_changed.disconnect(_refresh_ui)
 
-	var scroll := ScrollContainer.new()
-	scroll.set_anchors_preset(Control.PRESET_FULL_RECT)
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	add_child(scroll)
+func _build_ui() -> void:
+	# Latar 3D Warung live sebagai background Menu Utama
+	var svc := SubViewportContainer.new()
+	svc.set_anchors_preset(Control.PRESET_FULL_RECT)
+	svc.stretch = true
+	add_child(svc)
+
+	var sv := SubViewport.new()
+	sv.handle_input_locally = false
+	sv.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	svc.add_child(sv)
+
+	var world := Warung3DWorld.new()
+	sv.add_child(world)
+
+	var tint := ColorRect.new()
+	tint.set_anchors_preset(Control.PRESET_FULL_RECT)
+	tint.color = Color(0.06, 0.11, 0.09, 0.62)
+	add_child(tint)
 
 	var margin := MarginContainer.new()
-	margin.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	margin.add_theme_constant_override("margin_left", 28)
-	margin.add_theme_constant_override("margin_right", 28)
-	margin.add_theme_constant_override("margin_top", 36)
-	margin.add_theme_constant_override("margin_bottom", 36)
-	scroll.add_child(margin)
+	margin.set_anchors_preset(Control.PRESET_FULL_RECT)
+	margin.add_theme_constant_override("margin_left", 42)
+	margin.add_theme_constant_override("margin_right", 42)
+	margin.add_theme_constant_override("margin_top", 28)
+	margin.add_theme_constant_override("margin_bottom", 28)
+	add_child(margin)
 
 	var root := VBoxContainer.new()
-	root.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	root.add_theme_constant_override("separation", 18)
 	margin.add_child(root)
 
-	# Banner Header
+	# Header Banner
 	var banner := PanelContainer.new()
-	banner.add_theme_stylebox_override("panel", UiTheme.make_panel(Color("#BF360C"), 22, UiTheme.COL_ACCENT_GOLD, 3, 22, 22))
+	banner.add_theme_stylebox_override("panel", UiTheme.make_panel(Color(0.75, 0.22, 0.05, 0.92), 18, UiTheme.COL_ACCENT_GOLD, 2, 24, 14))
 	root.add_child(banner)
 
-	var b_box := VBoxContainer.new()
-	b_box.add_theme_constant_override("separation", 6)
-	banner.add_child(b_box)
-	b_box.add_child(UiTheme.make_label("🏪 WAROENG SIMULATOR", 34, Color.WHITE, HORIZONTAL_ALIGNMENT_CENTER))
-	b_box.add_child(UiTheme.make_label("Kelola warung kelontong, kulakan, laba harian & auto kasir!", 17, Color("#FFE0B2"), HORIZONTAL_ALIGNMENT_CENTER))
+	var b_row := HBoxContainer.new()
+	banner.add_child(b_row)
+	var b_col := VBoxContainer.new()
+	b_col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	b_row.add_child(b_col)
+	b_col.add_child(UiTheme.make_label("🏪 WAROENG SIMULATOR 3D", 32, Color.WHITE))
+	b_col.add_child(UiTheme.make_label("Simulasi Warung Kelontong Indonesia • Kasir Uang Pas • Auto Melayani Pembeli", 16, Color("#FFE0B2")))
 
-	# Nama Warung Card
-	var name_card := PanelContainer.new()
-	name_card.add_theme_stylebox_override("panel", UiTheme.make_panel(UiTheme.COL_BG_PANEL, 16, UiTheme.COL_BORDER, 1, 18, 16))
-	root.add_child(name_card)
+	# 2 Kolom Landscape
+	var cols := HBoxContainer.new()
+	cols.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	cols.add_theme_constant_override("separation", 22)
+	root.add_child(cols)
 
-	var n_box := VBoxContainer.new()
-	n_box.add_theme_constant_override("separation", 8)
-	name_card.add_child(n_box)
-	n_box.add_child(UiTheme.make_label("Nama Warung Kamu", 18, UiTheme.COL_ACCENT_GOLD))
+	# Kolom Kiri: Nama Warung + Pilih Penjaga
+	var left_card := PanelContainer.new()
+	left_card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	left_card.add_theme_stylebox_override("panel", UiTheme.make_panel(Color(0.11, 0.19, 0.15, 0.9), 18, UiTheme.COL_BORDER, 2, 20, 18))
+	cols.add_child(left_card)
 
+	var lv := VBoxContainer.new()
+	lv.add_theme_constant_override("separation", 12)
+	left_card.add_child(lv)
+
+	lv.add_child(UiTheme.make_label("Nama Warung Kamu", 18, UiTheme.COL_ACCENT_GOLD))
 	_name_input = LineEdit.new()
 	_name_input.text = GameState.warung_name
 	_name_input.placeholder_text = "Contoh: Waroeng Berkah"
 	_name_input.max_length = 24
-	_name_input.custom_minimum_size = Vector2(0, 48)
-	_name_input.add_theme_font_size_override("font_size", 20)
-	_name_input.add_theme_stylebox_override("normal", UiTheme.make_panel(UiTheme.COL_BG_CARD, 10, UiTheme.COL_BORDER, 1, 14, 8))
+	_name_input.custom_minimum_size = Vector2(0, 44)
+	_name_input.add_theme_font_size_override("font_size", 19)
+	_name_input.add_theme_stylebox_override("normal", UiTheme.make_panel(UiTheme.COL_BG_CARD, 10, UiTheme.COL_BORDER, 1, 14, 6))
 	_name_input.text_changed.connect(func(new_text: String):
 		var trimmed := new_text.strip_edges()
 		if trimmed != "":
 			GameState.warung_name = trimmed
 	)
-	n_box.add_child(_name_input)
+	lv.add_child(_name_input)
 
-	# Pilih Penjaga Card
-	var penjaga_card := PanelContainer.new()
-	penjaga_card.add_theme_stylebox_override("panel", UiTheme.make_panel(UiTheme.COL_BG_PANEL, 16, UiTheme.COL_BORDER, 1, 18, 16))
-	root.add_child(penjaga_card)
-
-	var p_box := VBoxContainer.new()
-	p_box.add_theme_constant_override("separation", 10)
-	penjaga_card.add_child(p_box)
-	p_box.add_child(UiTheme.make_label("Pilih Penjaga Warung", 18, UiTheme.COL_ACCENT_GOLD))
-
+	lv.add_child(UiTheme.make_label("Pilih Penjaga Warung", 18, UiTheme.COL_ACCENT_GOLD))
 	var grid := GridContainer.new()
 	grid.columns = 2
+	grid.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	grid.add_theme_constant_override("h_separation", 10)
 	grid.add_theme_constant_override("v_separation", 10)
-	p_box.add_child(grid)
+	lv.add_child(grid)
 
 	for pid in GameState.PENJAGA_LIST.keys():
 		var info: Dictionary = GameState.PENJAGA_LIST[pid]
 		var btn := Button.new()
 		btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		btn.custom_minimum_size = Vector2(0, 92)
+		btn.size_flags_vertical = Control.SIZE_EXPAND_FILL
 		btn.text = "%s\n%s\n(%s)" % [str(info["name"]), str(info["title"]), str(info["bonus_desc"])]
 		btn.pressed.connect(_on_select_penjaga.bind(pid))
 		grid.add_child(btn)
 		_penjaga_buttons[pid] = btn
 
-	# Status Auto Melayani Pembeli
-	var status_card := PanelContainer.new()
-	status_card.add_theme_stylebox_override("panel", UiTheme.make_panel(UiTheme.COL_BG_PANEL, 16, UiTheme.COL_BORDER, 1, 18, 14))
-	root.add_child(status_card)
+	# Kolom Kanan: Mulai, Auto Melayani Status, Pengaturan, Reset
+	var right_card := PanelContainer.new()
+	right_card.custom_minimum_size = Vector2(450, 0)
+	right_card.add_theme_stylebox_override("panel", UiTheme.make_panel(Color(0.11, 0.19, 0.15, 0.9), 18, UiTheme.COL_BORDER, 2, 22, 20))
+	cols.add_child(right_card)
 
-	var s_row := HBoxContainer.new()
-	status_card.add_child(s_row)
-	_auto_status_lbl = UiTheme.make_label("🤖 Auto Melayani Pembeli: OFF", 19, UiTheme.COL_CREAM)
-	_auto_status_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	s_row.add_child(_auto_status_lbl)
+	var rv := VBoxContainer.new()
+	rv.add_theme_constant_override("separation", 14)
+	right_card.add_child(rv)
 
-	var quick_menu_btn := Button.new()
-	quick_menu_btn.text = "⚙ Atur"
-	quick_menu_btn.custom_minimum_size = Vector2(120, 44)
-	UiTheme.style_button(quick_menu_btn, Color("#35564A"), UiTheme.COL_CREAM, 10, 17)
-	quick_menu_btn.pressed.connect(_open_settings)
-	s_row.add_child(quick_menu_btn)
+	rv.add_child(UiTheme.make_label("Siap Buka Warung?", 22, UiTheme.COL_ACCENT_GOLD))
 
-	# CTA Mulai / Lanjutkan
+	var status_box := PanelContainer.new()
+	status_box.add_theme_stylebox_override("panel", UiTheme.make_panel(UiTheme.COL_BG_CARD, 12, UiTheme.COL_BORDER, 1, 14, 12))
+	rv.add_child(status_box)
+	_auto_status_lbl = UiTheme.make_label("🤖 Auto Melayani Pembeli: OFF", 18, UiTheme.COL_CREAM, HORIZONTAL_ALIGNMENT_CENTER)
+	status_box.add_child(_auto_status_lbl)
+
 	_start_btn = Button.new()
-	_start_btn.custom_minimum_size = Vector2(0, 66)
-	UiTheme.style_button(_start_btn, UiTheme.COL_ACCENT_GREEN, Color.WHITE, 16, 24)
+	_start_btn.custom_minimum_size = Vector2(0, 68)
+	UiTheme.style_button(_start_btn, UiTheme.COL_ACCENT_GREEN, Color.WHITE, 14, 22)
 	_start_btn.pressed.connect(_on_start_pressed)
-	root.add_child(_start_btn)
+	rv.add_child(_start_btn)
 
-	# Tombol Menu & Pengaturan
 	var settings_btn := Button.new()
-	settings_btn.text = "⚙  Menu & Pengaturan (Auto Melayani)"
+	settings_btn.text = "⚙  Menu & Pengaturan (Toggle Auto)"
 	settings_btn.custom_minimum_size = Vector2(0, 56)
-	UiTheme.style_button(settings_btn, UiTheme.COL_ACCENT_ORANGE, Color.WHITE, 14, 20)
+	UiTheme.style_button(settings_btn, UiTheme.COL_ACCENT_ORANGE, Color.WHITE, 12, 18)
 	settings_btn.pressed.connect(_open_settings)
-	root.add_child(settings_btn)
+	rv.add_child(settings_btn)
 
-	# Tombol Reset
+	var spacer := Control.new()
+	spacer.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	rv.add_child(spacer)
+
 	_reset_btn = Button.new()
 	_reset_btn.text = "🔄 Mulai Ulang dari Hari 1"
-	_reset_btn.custom_minimum_size = Vector2(0, 48)
-	UiTheme.style_button(_reset_btn, Color("#3D2B2B"), UiTheme.COL_WARM_SUB, 12, 17)
+	_reset_btn.custom_minimum_size = Vector2(0, 46)
+	UiTheme.style_button(_reset_btn, Color("#4A2B2B"), UiTheme.COL_WARM_SUB, 12, 16)
 	_reset_btn.pressed.connect(_on_reset_pressed)
-	root.add_child(_reset_btn)
-
-	var foot := UiTheme.make_label("Sistem Kasir Uang Pas • Tanpa Kembalian • Godot 4.3", 14, UiTheme.COL_WARM_SUB, HORIZONTAL_ALIGNMENT_CENTER)
-	root.add_child(foot)
+	rv.add_child(_reset_btn)
 
 func _refresh_ui() -> void:
 	if _start_btn == null:
 		return
 	if GameState.has_save and (GameState.day > 1 or GameState.today_served > 0):
-		_start_btn.text = "▶  Lanjutkan Warung (Hari %d • %s)" % [GameState.day, UiTheme.format_rp(GameState.cash)]
+		_start_btn.text = "▶  Lanjutkan Hari %d (%s)" % [GameState.day, UiTheme.format_rp(GameState.cash)]
 	else:
 		_start_btn.text = "▶  Buka Warung Sekarang"
 
@@ -188,12 +199,12 @@ func _on_reset_pressed() -> void:
 	SoundManager.play_click()
 	if not _reset_confirm:
 		_reset_confirm = true
-		_reset_btn.text = "⚠ Tekan sekali lagi untuk hapus semua progres!"
-		UiTheme.style_button(_reset_btn, UiTheme.COL_ACCENT_RED, Color.WHITE, 12, 17)
+		_reset_btn.text = "⚠ Tekan lagi untuk hapus semua progres!"
+		UiTheme.style_button(_reset_btn, UiTheme.COL_ACCENT_RED, Color.WHITE, 12, 16)
 		return
 	_reset_confirm = false
 	GameState.reset_game()
 	_name_input.text = GameState.warung_name
 	_reset_btn.text = "🔄 Mulai Ulang dari Hari 1"
-	UiTheme.style_button(_reset_btn, Color("#3D2B2B"), UiTheme.COL_WARM_SUB, 12, 17)
+	UiTheme.style_button(_reset_btn, Color("#4A2B2B"), UiTheme.COL_WARM_SUB, 12, 16)
 	_refresh_ui()
